@@ -1,0 +1,32 @@
+type ActivationCodes {
+  id: Int
+  activation_code: String
+  type: Int
+  activated: Boolean
+  blogger_id: Int
+  user_account: String
+
+  blogger: Blogger
+}
+
+input ActivationCodesInput {
+  activation_code: String
+  type: Int
+  activated: Boolean
+  blogger_id: Int
+  user_account: String
+}
+
+extend type Query {
+  listActivationCodes(
+    activation_code: String
+    type: Int
+    activated: Boolean
+    blogger_id: Int
+  ): [ActivationCodes]
+}
+
+extend type Mutation {
+  createActivationCodes(fields: ActivationCodesInput!): ActivationCodes
+  updatePromoActivationStatus(activation_code: String!, user_account: String!): ActivationCodes
+}

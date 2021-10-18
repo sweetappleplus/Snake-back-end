@@ -1,0 +1,17 @@
+type Blogger {
+  id: Int
+  account: String
+}
+
+input BloggerInput {
+  account: String
+}
+
+extend type Query {
+  getBlogger(id: Int!): Blogger
+  listBloggers: [Blogger]
+}
+
+extend type Mutation {
+  createBlogger(fields: BloggerInput!): Blogger
+}

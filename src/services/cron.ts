@@ -1,0 +1,27 @@
+// import cron from "node-cron"
+import db from "../database/models"
+import { activationCodesGeneration } from "./activationCodesGeneration"
+
+export const runCodesGeneration = async (): Promise<void> => {
+  let dataExist
+  dataExist = await db.ActivationCodes.findAll()
+  if (dataExist.length === 0) {
+    //here you can specify the quantity of activation codes of type 1
+
+    activationCodesGeneration(100, 1, 1)
+
+    //here you can specify the quantity of bloggers with activation codes of type 2
+
+    let bloggersQuantity = 10
+    for (let i = 2; i <= bloggersQuantity + 1; i++) {
+      activationCodesGeneration(40, 2, i)
+    }
+  }
+}
+
+// export const Cron = () => {
+//   run()
+//   cron.schedule("* */12 * * *", () => {
+//     run()
+//   })
+// }
