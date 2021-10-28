@@ -1,0 +1,18 @@
+type Snake {
+  id: Int
+  address: String
+  tvl: Int
+}
+
+input SnakeInput {
+  address: String
+  tvl: Int
+}
+
+extend type Query {
+  getSnake(id: Int!, address: String): Snake
+}
+
+extend type Mutation {
+  createOrUpdateSnake(fields: SnakeInput): Snake
+}

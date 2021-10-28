@@ -1,5 +1,7 @@
 import schema from "./schema.gql"
 import activationCodes from "./activationCodes.gql"
 import bloggers from "./bloggers.gql"
+import game from "./game.gql"
+import snake from "./snake.gql"
 
-export const typeDefs = [schema, activationCodes, bloggers]
+export const typeDefs = [schema, activationCodes, bloggers, game, snake]
