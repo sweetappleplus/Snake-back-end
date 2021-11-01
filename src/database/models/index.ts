@@ -4,6 +4,7 @@ import ActivationCodes from "./ActivationCodes"
 import Bloggers from "./Bloggers"
 import Game from "./Game"
 import Snake from "./Snake"
+import Person from "./Person"
 import { runCodesGeneration } from "../../services/cron"
 import { fillBloggersTable } from "../../services/fillSystemTables"
 
@@ -36,7 +37,7 @@ const sequelize = new Sequelize(
   }
 )
 
-var models = [ActivationCodes, Bloggers, Game, Snake]
+var models = [Person, ActivationCodes, Bloggers, Game, Snake]
 
 // Initialize models
 models.forEach((model) => {

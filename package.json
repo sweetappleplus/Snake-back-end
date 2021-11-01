@@ -6,10 +6,12 @@
   "author": "Stanislav Kazikin <kazikinstas@gmail.com>",
   "license": "MIT",
   "dependencies": {
-    "apollo-server-express": "^3.3.0",
+    "apollo-server-express": "2.20.0",
     "cors": "^2.8.5",
     "crypto": "^1.0.1",
     "dotenv": "^10.0.0",
+    "eth-sig-util": "^3.0.1",
+    "ethereumjs-util": "^7.1.3",
     "express": "^4.17.1",
     "express-graphql": "^0.12.0",
     "fs": "^0.0.1-security",
