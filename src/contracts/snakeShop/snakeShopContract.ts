@@ -31,6 +31,6 @@ export const snakeShopContracts = [
     snakeShopContractMain,
     contractTitle: "snakeShopContractMain",
     event: "BuySnake",
-    startBlock: 11545114,
+    startBlock: 12300000,
   },
 ]

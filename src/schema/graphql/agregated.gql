@@ -1,7 +1,5 @@
 type Agregated {
   id: Int
-  methodId: Int
-  method: Method
   chainId: Int
   chain: Chain
   day: Date
@@ -12,7 +10,6 @@ type Agregated {
 
 input AgregatedInput {
   id: Int
-  methodId: Int
   chainId: Int
   day: Date
   totalUniqueUsers: Int
@@ -21,8 +18,8 @@ input AgregatedInput {
 }
 
 extend type Query {
-  getUsersDayInfo(day: Date!, chainId: Int, methodId: Int): [Agregated]
-  getInfoByRange(dayFrom: Date!, dayTo: Date!, chainId: Int, methodId: Int): [Agregated]
+  getUsersDayInfo(day: Date!, chainId: Int): [Agregated]
+  getInfoByRange(dayFrom: Date!, dayTo: Date!, chainId: Int): [Agregated]
 }
 
 extend type Mutation {

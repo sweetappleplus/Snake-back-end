@@ -8,4 +8,14 @@ import agregated from "./agregated.gql"
 import snakeShop from "./snakeShop.gql"
 import chain from "./chain.gql"
 
-export const typeDefs = [schema, activationCodes, bloggers, game, snake, user, snakeShop, chain]
+export const typeDefs = [
+  schema,
+  activationCodes,
+  bloggers,
+  game,
+  snake,
+  user,
+  chain,
+  agregated,
+  snakeShop,
+]

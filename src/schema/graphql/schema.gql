@@ -1,5 +1,7 @@
 directive @auth(requires: Role = UNKNOWN) on OBJECT | FIELD_DEFINITION
 
+scalar Date
+
 enum Role {
   USER
   UNKNOWN

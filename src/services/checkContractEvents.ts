@@ -77,8 +77,18 @@ export const checkContractEvents = async (
   for (let idx = startFromBlock; idx < latestBlock; idx += 4000) {
     const temp = await checkEvents(network, chainId, contract, event, idx, idx + 4000)
 
+    console.log(temp)
+
     switch (contractTitle) {
-      case "snakeShopContractMain" || "snakeShopContractTest":
+      case "snakeShopContractMain":
+        if (temp.length !== 0) {
+          let arr = formatedSnakeShopData(temp)
+          db.SnakeShop.bulkCreate(arr, { ignoreDuplicates: true })
+        } else {
+          console.log("Object is empty")
+        }
+        break
+      case "snakeShopContractTest":
         if (temp.length !== 0) {
           let arr = formatedSnakeShopData(temp)
           db.SnakeShop.bulkCreate(arr, { ignoreDuplicates: true })
