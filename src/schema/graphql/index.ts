@@ -5,4 +5,4 @@ import game from "./game.gql"
 import snake from "./snake.gql"
 import user from "./user.gql"
 
-export const typeDefs = [schema, activationCodes, bloggers, game, snake, user]
+export const typeDefs = [schema, activationCodes, bloggers, game, snake]
