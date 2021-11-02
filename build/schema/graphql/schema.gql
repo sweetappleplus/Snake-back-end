@@ -1,3 +1,10 @@
+directive @auth(requires: Role = UNKNOWN) on OBJECT | FIELD_DEFINITION
+
+enum Role {
+  USER
+  UNKNOWN
+}
+
 type Query {
   _: Boolean
 }

@@ -4,6 +4,7 @@ type ActivationCodes {
   type: Int
   activated: Boolean
   blogger_id: Int
+  user_account: String
 
   blogger: Blogger
 }
@@ -13,6 +14,7 @@ input ActivationCodesInput {
   type: Int
   activated: Boolean
   blogger_id: Int
+  user_account: String
 }
 
 extend type Query {
@@ -26,4 +28,5 @@ extend type Query {
 
 extend type Mutation {
   createActivationCodes(fields: ActivationCodesInput!): ActivationCodes
+  updatePromoActivationStatus(activation_code: String!, user_account: String!): ActivationCodes
 }
