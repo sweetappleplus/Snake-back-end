@@ -1,0 +1,32 @@
+type SnakeShop {
+  id: Int
+  blockNumber: Int
+  transactionHash: String
+  snakeType: String
+  buyer: String
+  token: String
+  tokenAmount: String
+  snakeAmount: String
+  purchaseTime: Date
+  chainId: Int
+}
+
+input SnakeShopInput {
+  blockNumber: Int
+  transactionHash: String
+  snakeType: String
+  buyer: String
+  token: String
+  tokenAmount: String
+  snakeAmount: String
+  purchaseTime: Date
+  chainId: Int
+}
+
+extend type Query {
+  getSnakeAmount(buyer: String!): [SnakeShop]
+}
+
+extend type Mutation {
+  createBuySnake(fields: SnakeShopInput!): SnakeShop
+}

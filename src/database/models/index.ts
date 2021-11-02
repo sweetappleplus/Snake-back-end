@@ -5,8 +5,12 @@ import Bloggers from "./Bloggers"
 import Game from "./Game"
 import Snake from "./Snake"
 import Person from "./Person"
-import { runCodesGeneration } from "../../services/cron"
-import { fillBloggersTable } from "../../services/fillSystemTables"
+import Agregated from "./Agregated"
+import Chain from "./Chain"
+import SnakeShop from "./SnakeShop"
+import StartBlock from "./StartBlock"
+import { runCodesGeneration, run, cron } from "../../services/cron"
+import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
 
 let db: any = {}
 
@@ -18,10 +22,10 @@ const sequelize = new Sequelize(
     host: process.env.POSTGRES_HOST,
     port: 5432,
     dialect: "postgres",
-    ssl: true,
-    dialectOptions: {
-      ssl: { require: true, rejectUnauthorized: false },
-    },
+    // ssl: true,
+    // dialectOptions: {
+    //   ssl: { require: true, rejectUnauthorized: false },
+    // },
     query: {
       raw: true,
     },
@@ -37,7 +41,17 @@ const sequelize = new Sequelize(
   }
 )
 
-var models = [Person, ActivationCodes, Bloggers, Game, Snake]
+var models = [
+  StartBlock,
+  SnakeShop,
+  Chain,
+  Agregated,
+  Person,
+  ActivationCodes,
+  Bloggers,
+  Game,
+  Snake,
+]
 
 // Initialize models
 models.forEach((model) => {
@@ -52,11 +66,11 @@ Object.keys(db).forEach((key) => {
   }
 })
 
-sequelize.sync()
-// sequelize.sync().then(() => {
-//   fillBloggersTable()
-//   // runCodesGeneration()
-// })
+// sequelize.sync()
+sequelize.sync().then(() => {
+  fillSystemTables()
+  run()
+})
 
 db.sequelize = sequelize
 db.Sequelize = Sequelize

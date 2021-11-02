@@ -1,0 +1,16 @@
+type Chain {
+  id: Int
+  chainTitle: String
+}
+
+input ChainInput {
+  chainTitle: String
+}
+
+extend type Query {
+  getChain(id: Int!): Chain
+}
+
+extend type Mutation {
+  createChain(fields: ChainInput!): Chain
+}
