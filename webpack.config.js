@@ -1,39 +1,34 @@
-const path = require('path');
-const {CheckerPlugin} = require('awesome-typescript-loader');
-var nodeExternals = require('webpack-node-externals');
+const path = require("path")
+const { CheckerPlugin } = require("awesome-typescript-loader")
+var nodeExternals = require("webpack-node-externals")
 //nunca olvides de colocar target node en webpack
-//node externals pior el error de aws-sdk 
+//node externals pior el error de aws-sdk
 module.exports = {
-  mode: 'production',
-  entry: './src/index.ts',
-  target:'node',
-  externals: [nodeExternals(),{ knex: 'commonjs knex' }],
+  mode: "production",
+  entry: "./src/index.ts",
+  target: "node",
+  externals: [nodeExternals(), { knex: "commonjs knex" }],
   output: {
-    path: path.resolve(__dirname, 'build'),
-    filename: 'server.js'
+    path: path.resolve(__dirname, "build"),
+    filename: "server.js",
   },
   resolve: {
-    extensions: [ ".mjs",'.js', '.ts','.(graphql|gql)'],
-    modules: [
-        'src',
-    ]
+    extensions: [".mjs", ".js", ".ts", ".(graphql|gql)"],
+    modules: ["src"],
   },
-    module:{
-        rules:[
-          {
-              test: /\.(graphql|gql)$/,
-              exclude: /node_modules/,
-              loader: 'graphql-tag/loader'
-          },
-          {
-              test: /\.ts$/,
-              exclude: /node_modules/,
-              loader: 'awesome-typescript-loader'
-          }
-        ]
-    },
-    plugins:[
-      new CheckerPlugin(),
-    ]
-    
-  };
+  module: {
+    rules: [
+      {
+        test: /\.(graphql|gql)$/,
+        exclude: /node_modules/,
+        loader: "graphql-tag/loader",
+      },
+      {
+        test: /\.ts$/,
+        exclude: /node_modules/,
+        loader: "awesome-typescript-loader",
+      },
+    ],
+  },
+  plugins: [new CheckerPlugin()],
+}
