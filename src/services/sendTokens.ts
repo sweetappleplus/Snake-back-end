@@ -1,7 +1,7 @@
 //@ts-nocheck
 import Web3 from "web3"
 import bep20ABI from "../const/abi/bep20ABI.json"
-import snakeShopABI from "../const/abi/snakeShopABI.json"
+import snakeShopABI from "../contracts/snakeShop/snakeShopABI.json"
 import { networks } from "../const/CONST"
 const busdAddress = "0xa8DB53d0c2960f7Fcc9D7464092aBf741aE8B71d" //contract
 const systemAddress = "0xEF63437Ee75706Cfb522fA85B4E199c0132aB968" //account

@@ -1,6 +1,7 @@
-// import cron from "node-cron"
+import cron from "node-cron"
 import db from "../database/models"
 import { activationCodesGeneration } from "./activationCodesGeneration"
+import { writeSnakeShopContracts } from "./saveData"
 
 export const runCodesGeneration = async (): Promise<void> => {
   let dataExist
@@ -19,9 +20,13 @@ export const runCodesGeneration = async (): Promise<void> => {
   }
 }
 
-// export const Cron = () => {
-//   run()
-//   cron.schedule("* */12 * * *", () => {
-//     run()
-//   })
-// }
+export const run = () => {
+  writeSnakeShopContracts()
+}
+
+export const Cron = () => {
+  run()
+  cron.schedule("* */12 * * *", () => {
+    run()
+  })
+}

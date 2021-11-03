@@ -47,3 +47,12 @@ export const fillBloggersTable = (): void => {
 
   db.Bloggers.bulkCreate(bloggers, { ignoreDuplicates: true })
 }
+
+export const fillSystemTables = async () => {
+  const chains = [
+    { id: 56, chainTitle: "Binance Main" },
+    { id: 97, chainTitle: "Binance Testnet" },
+  ]
+
+  await db.Chain.bulkCreate(chains, { ignoreDuplicates: true })
+}
