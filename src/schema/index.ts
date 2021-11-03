@@ -59,9 +59,9 @@ class AuthDirectives extends SchemaDirectiveVisitor {
 const schema: GraphQLSchema = makeExecutableSchema({
   typeDefs,
   resolvers,
-  schemaDirectives: {
-    auth: AuthDirectives,
-  },
+  // schemaDirectives: {
+  //   auth: AuthDirectives,
+  // },
 })
 
 export default schema
