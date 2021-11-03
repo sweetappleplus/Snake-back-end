@@ -15,11 +15,11 @@ import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTa
 let db: any = {}
 
 const sequelize = new Sequelize(
-  process.env.POSTGRES_DB,
-  process.env.POSTGRES_USER,
-  process.env.POSTGRES_PASSWORD,
+  process.env.POSTGRES_DB || "snake",
+  process.env.POSTGRES_USER || "postgres",
+  process.env.POSTGRES_PASSWORD || "PostgreSQL",
   {
-    host: process.env.POSTGRES_HOST,
+    host: process.env.POSTGRES_HOST || "localhost",
     port: 5432,
     dialect: "postgres",
     ssl: true,
