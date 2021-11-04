@@ -1,25 +1,20 @@
 type Agregated {
   id: Int
   chainId: Int
+  time: Date
+  totalSnakeAmount: Int
+
   chain: Chain
-  day: Date
-  totalUniqueUsers: Int
-  usersPerDay: Int
-  newUsersPerDay: Int
 }
 
 input AgregatedInput {
-  id: Int
   chainId: Int
-  day: Date
-  totalUniqueUsers: Int
-  usersPerDay: Int
-  newUsersPerDay: Int
+  time: Date
+  totalSnakeAmount: Int
 }
 
 extend type Query {
-  getUsersDayInfo(day: Date!, chainId: Int): [Agregated]
-  getInfoByRange(dayFrom: Date!, dayTo: Date!, chainId: Int): [Agregated]
+  getSnakeAmountByRange(time: Date!): [Agregated]
 }
 
 extend type Mutation {

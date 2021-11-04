@@ -32,5 +32,10 @@ export default (sequelize: Model) => {
       timestamps: false,
     }
   )
+
+  SnakeShop.associate = function (models: any) {
+    SnakeShop.belongsTo(models.Chain, { foreignKey: "chainId", as: "chain" })
+  }
+
   return SnakeShop
 }

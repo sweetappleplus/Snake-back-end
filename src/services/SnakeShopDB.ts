@@ -3,76 +3,47 @@ import { Sequelize, Op } from "sequelize"
 import db from "../database/models"
 
 export const writeSnakeShopToAgregated = async () => {
-  const dates = await db.SnakeShop.findAll({
-    attributes: [[Sequelize.fn("DISTINCT", Sequelize.col("timestamp")), "timestamp"]],
-    order: [["timestamp", "ASC"]],
+  const chains = await db.SnakeShop.findAll({
+    attributes: [[Sequelize.fn("DISTINCT", Sequelize.col("chainId")), "chainId"]],
   })
 
-  for (const date of dates) {
-    const chains = await db.SnakeShop.findAll({
-      attributes: [[Sequelize.fn("DISTINCT", Sequelize.col("chainId")), "chainId"]],
-      where: { timestamp: date.timestamp },
+  for (const chain of chains) {
+    const dates = await db.SnakeShop.findAll({
+      order: [["purchaseTime", "ASC"]],
+      where: { chainId: chain.chainId },
     })
 
-    for (const chain of chains) {
-      const totalUniqueUsers = await db.SnakeShop.findAll({
-        attributes: [[Sequelize.fn("DISTINCT", Sequelize.col("user")), "user"]],
-        where: { timestamp: { [Op.lt]: date.timestamp }, chainId: chain.chainId },
-      })
-        .then((result) => {
-          const users = result.map((event) => event.user)
-          return users
-        })
-        .catch((err) => {
-          console.error(err)
-        })
+    let agregated = []
 
-      const usersPerDay = await db.SnakeShop.findAll({
-        attributes: [[Sequelize.fn("DISTINCT", Sequelize.col("user")), "user"]],
-        where: {
-          timestamp: date.timestamp,
-          chainId: chain.chainId,
-        },
-      })
-        .then((result) => {
-          const users = result.map((event) => event.user)
-          return users
-        })
-        .catch((err) => {
-          console.error(err)
-        })
-
-      let newUsersPerDay = []
-
-      for (let i = 0; i < usersPerDay.length; i++) {
-        if (!totalUniqueUsers.includes(usersPerDay[i])) {
-          newUsersPerDay.push(usersPerDay[i])
-        }
+    dates.forEach((element) => {
+      const date = element.purchaseTime.setHours(element.purchaseTime.getHours(), 0, 0, 0)
+      const a = agregated.find((item) => item.purchaseTime === date)
+      if (!a) {
+        agregated.push({ ...element, purchaseTime: date })
+      } else {
+        a.snakeAmount = +a.snakeAmount + Number(element.snakeAmount)
       }
+    })
 
+    for (const obj of agregated) {
       await db.Agregated.findOne({
-        where: { methodId: date.methodId, chainId: chain.chainId, day: date.timestamp },
+        where: { chainId: chain.chainId, time: obj.purchaseTime },
       }).then(async (result) => {
         if (result == null) {
           await db.Agregated.create({
             chainId: chain.chainId,
-            day: date.timestamp,
-            totalUniqueUsers: totalUniqueUsers.length + newUsersPerDay.length,
-            usersPerDay: usersPerDay.length,
-            newUsersPerDay: newUsersPerDay.length,
+            time: obj.purchaseTime,
+            totalSnakeAmount: obj.snakeAmount,
           })
         } else {
           await db.Agregated.update(
             {
-              totalUniqueUsers: totalUniqueUsers.length + newUsersPerDay.length,
-              usersPerDay: usersPerDay.length,
-              newUsersPerDay: newUsersPerDay.length,
+              totalSnakeAmount: obj.snakeAmount,
             },
             {
               where: {
-                methodId: date.methodId,
                 chainId: chain.chainId,
-                day: date.timestamp,
+                time: obj.purchaseTime,
               },
             }
           )

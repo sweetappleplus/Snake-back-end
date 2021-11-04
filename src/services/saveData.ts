@@ -27,8 +27,8 @@ export const writeSnakeShopContracts = async () => {
       if (iteration <= objLength - 1) {
         callback(iteration)
       } else {
-        // resolve(writeSnakeShopToAgregated())
-        resolve(console.log("written"))
+        resolve(writeSnakeShopToAgregated())
+        // resolve(console.log("written"))
       }
     }
 

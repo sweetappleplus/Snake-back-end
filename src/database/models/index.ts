@@ -68,7 +68,7 @@ Object.keys(db).forEach((key) => {
 
 // sequelize.sync()
 sequelize.sync().then(() => {
-  fillSystemTables()
+  // fillSystemTables()
   run()
 })
 

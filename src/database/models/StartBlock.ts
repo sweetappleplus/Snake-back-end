@@ -22,7 +22,7 @@ export default (sequelize: Model) => {
       },
     },
     {
-      tableName: "startBlock",
+      tableName: "start_block",
       timestamps: false,
     }
   )

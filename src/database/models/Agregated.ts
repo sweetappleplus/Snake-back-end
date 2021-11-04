@@ -14,10 +14,8 @@ export default (sequelize: Model) => {
         allowNull: false,
         field: "id",
       },
-      day: { type: DataType.DATEONLY, field: "day" },
-      totalUniqueUsers: { type: DataType.INTEGER, field: "totalUniqueUsers" },
-      usersPerDay: { type: DataType.INTEGER, field: "usersPerDay" },
-      newUsersPerDay: { type: DataType.INTEGER, field: "newUsersPerDay" },
+      time: { type: DataType.DATE, field: "time" },
+      totalSnakeAmount: { type: DataType.INTEGER, field: "totalSnakeAmount" },
       chainId: { type: DataType.INTEGER, field: "chainId" },
     },
     {
