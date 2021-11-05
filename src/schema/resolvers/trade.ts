@@ -1,0 +1,101 @@
+import db from "../../database/models";
+import { checkForDifferent } from '../../utils/checkForDifferent'
+import { Parameters } from './resolver.types';
+import { Op } from 'sequelize'
+import { isSupportChainId } from '../../utils/isSupportChainId';
+import { checkError } from '../../utils/checkError'
+
+const resolvers = {
+  Query: {
+    listTrades: async (parent: any, args: any, ctx: any) => {
+      const idPerson = args.idPerson;
+      const parameters: Parameters = {
+        include: [
+          'personSend', 'personNotify', 'sellAsset', 'buyAsset', 
+          {
+            model: db.Advert,
+            as: 'advert',
+            include: ['sellAsset', 'buyAsset']
+          }
+        ],
+        order: [
+          ['id', 'DESC'],
+        ],
+      };
+
+      if(idPerson) {
+        isSupportChainId(args.chainId)
+        parameters.where = { 
+          chainId: args.chainId,
+          [Op.or]: [
+            {idPerson: idPerson},
+            {idNotifyUser: idPerson}
+          ]
+        }
+      }
+
+      const trades = await db.Trade.findAll(parameters);
+      return trades;
+    },
+    getTrade: async (parent: any, args: any, ctx: any) => {
+      const trade = await db.Trade.findByPk(args.id, {
+        include: ['personSend', 'personNotify', 'sellAsset', 'buyAsset']
+      });
+      return trade;
+    },
+  },
+  Mutation: {
+    createTrade: async (parent: any, args: any, ctx: any) => {
+      const { idSellAsset, idBuyAsset } = args.fields;
+      const diff = checkForDifferent(idSellAsset, idBuyAsset);
+      if(!diff) {
+        const createTrade = await db.Trade.create({
+          ...args.fields,
+          createdAt: new Date().getTime().toString()
+        })
+        return checkError(createTrade);
+      } else {
+        return new Error('id assets id need be different')
+      }
+    },
+    editTrade: async (parent: any, args: any, ctx: any) => {
+      const { id } = args;
+      const { idSellAsset, idBuyAsset } = args.fields;
+
+      const trade = await db.Trade.findByPk(id, {
+        include: ['personSend', 'personNotify', 'sellAsset', 'buyAsset']
+      });
+
+      const { idSellAsset: idSellAssetTrade, idBuyAsset: idBuyAssetTrade } = trade.dataValues
+      const idAssets = [idSellAssetTrade, idBuyAssetTrade]
+
+      let diff = idBuyAsset === undefined || idBuyAsset === undefined ? false : checkForDifferent(idSellAsset, idBuyAsset);
+      diff = idAssets.includes(idSellAsset) ? false : idAssets.includes(idBuyAsset)
+      
+      if(!diff) {
+        const newTrade = await db.Trade.update({
+          ...args.fields
+          }, { 
+            where: { id 
+            },
+            returning: true,
+            plain: true,
+        })
+        return checkError(newTrade)[1].dataValues;
+      } else {
+        return new Error('id assets id need be different')
+      }
+    },
+    deleteTrade: async (parent: any, args: any, ctx: any) => {
+      const { id } = args;
+      const deleteTrade = await db.Trade.destroy({
+        where: {
+          id
+        }
+      });
+      return checkError(deleteTrade);
+    },
+  },
+};
+
+export default resolvers;

@@ -1,0 +1,17 @@
+type Status {
+    id: Int
+    name: String
+}
+
+input StatusInput {
+    name: String
+}
+
+extend type Query {
+    status(id: Int!): Status @auth(requires: USER)
+    statuses: [Status] @auth(requires: USER)
+}
+
+extend type Mutation {
+    createStatus(fields: StatusInput!): Status @auth(requires: USER)
+}

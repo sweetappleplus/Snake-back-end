@@ -1,0 +1,51 @@
+type Trade {
+    id: Int
+    idPerson: Int
+    idAdvert: Int
+    idSellAsset: Int
+    idBuyAsset: Int
+    sellAssetAddress: String
+    buyAssetAddress: String
+    sellAmount: Float
+    buyAmount: Float
+    sendETHTo: String
+    deadline: Date
+    idNotifyUser: Int
+    idTradeContract: Int
+    statusTrade: String
+    chainId: Int!
+
+    personSend: User
+    personNotify: User
+    sellAsset: Asset
+    buyAsset: Asset
+    advert: Advert
+}
+
+input TradeInput {
+    idPerson: Int
+    idSellAsset: Int
+    idAdvert: Int
+    idBuyAsset: Int
+    sellAssetAddress: String
+    buyAssetAddress: String
+    sellAmount: Float
+    buyAmount: Float
+    sendETHTo: String
+    deadline: Date
+    idNotifyUser: Int
+    idTradeContract: Int
+    statusTrade: String
+    chainId: Int
+}
+
+extend type Query {
+    listTrades(idPerson: Int, chainId: Int!): [Trade] @auth(requires: UNKNOWN)
+    getTrade(id: Int!): Trade @auth(requires: UNKNOWN)
+}
+
+extend type Mutation {
+    createTrade(fields: TradeInput!): Trade @auth(requires: USER)
+    editTrade(id: Int!, fields: TradeInput!): Trade @auth(requires: USER)
+    deleteTrade(id: Int!): Trade @auth(requires: USER)
+}

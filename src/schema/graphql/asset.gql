@@ -1,0 +1,23 @@
+type Asset {
+    id: Int
+    name: String
+    address: String
+    chainId: Int
+    fullName: String
+}
+
+input AssetInput {
+    name: String
+    address: String
+    chainId: Int
+    fullName: String
+}
+
+extend type Query {
+    asset(id: Int!): Asset @auth(requires: USER)
+    assets(chainId: Int): [Asset] @auth(requires: UNKNOWN)
+}
+
+extend type Mutation {
+    createAsset(fields: AssetInput!): Asset @auth(requires: USER)
+}

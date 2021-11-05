@@ -7,6 +7,13 @@ import user from "./user.gql"
 import agregated from "./agregated.gql"
 import snakeShop from "./snakeShop.gql"
 import chain from "./chain.gql"
+import advert from "./advert.gql"
+import asset from "./asset.gql"
+import status from "./status.gql"
+import trade from "./trade.gql"
+import message from "./message.gql"
+import chat from "./chat.gql"
+import stats from "./stats.gql"
 
 export const typeDefs = [
   schema,
@@ -18,4 +25,11 @@ export const typeDefs = [
   chain,
   agregated,
   snakeShop,
+  advert,
+  asset,
+  status,
+  trade,
+  message,
+  chat,
+  stats,
 ]

@@ -1,0 +1,25 @@
+type Chat {
+  id: Int
+  idAdvert: Int
+  idOwnerAdvert: Int
+  idParticipant: Int
+
+  advert: Advert
+  owner: User
+  participant: User
+  message: Message
+}
+
+input ChatInput {
+  idAdvert: Int
+  idOwnerAdvert: Int
+}
+
+extend type Query {
+  listChats(idPerson: Int): [Chat] @auth(requires: USER)
+  getChat(id: Int): Chat @auth(requires: USER)
+}
+
+extend type Mutation {
+  createChat(idAdvert: Int!, idParticipant: Int!): Chat @auth(requires: USER)
+}
