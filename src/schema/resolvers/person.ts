@@ -47,9 +47,7 @@ const resolvers = {
     },
     authUser: async (parent: any, args: any, ctx: any) => {
       const { publicAddress, signature } = args
-
       if (!publicAddress) return { error: "Request should have publicAddress" }
-
       const getToken = async () => {
         const nonce = Math.floor(Math.random() * 10000)
         await db.Person.update(
@@ -62,7 +60,7 @@ const resolvers = {
         const token = jwt.sign(
           {
             payload: {
-              id: user?.dataValues?.id,
+              id: user?.id,
               publicAddress,
             },
           },
@@ -71,12 +69,15 @@ const resolvers = {
             algorithm: config.algorithms[0],
           }
         )
-        const id = user.dataValues.id
+
+        const id = user.id
+
         const data = { token, id }
+
         return { ...data }
       }
-
       const user = await db.Person.findOne({ where: { publicAddress } })
+
       if (user === null) {
         await db.Person.create({
           name: args.fields.name,
@@ -94,7 +95,7 @@ const resolvers = {
           {
             type: "uint32",
             name: "A number",
-            value: user.dataValues.nonce,
+            value: user.nonce,
           },
         ]
 
@@ -103,8 +104,7 @@ const resolvers = {
           sig: signature,
         })
 
-        if (user.dataValues.publicAddress.toLowerCase() === address.toLowerCase()) return getToken()
-        // return getToken()
+        if (user.publicAddress.toLowerCase() === address.toLowerCase()) return getToken()
       }
     },
     checkUser: async (parent: any, args: any, ctx: any) => {

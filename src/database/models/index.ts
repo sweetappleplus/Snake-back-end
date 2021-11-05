@@ -76,11 +76,11 @@ Object.keys(db).forEach((key) => {
   }
 })
 
-// sequelize.sync()
-sequelize.sync().then(() => {
-  // fillSystemTables()
-  run()
-})
+sequelize.sync()
+// sequelize.sync().then(() => {
+//   // fillSystemTables()
+//   run()
+// })
 
 db.sequelize = sequelize
 db.Sequelize = Sequelize
