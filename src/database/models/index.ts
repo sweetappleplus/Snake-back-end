@@ -11,6 +11,11 @@ import SnakeShop from "./SnakeShop"
 import StartBlock from "./StartBlock"
 import { runCodesGeneration, run, cron } from "../../services/cron"
 import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
+import Asset from "./Asset"
+import Advert from "./Advert"
+import Trade from "./Trade"
+import Message from "./Message"
+import Chat from "./Chat"
 
 let db: any = {}
 
@@ -51,6 +56,11 @@ var models = [
   Bloggers,
   Game,
   Snake,
+  Asset,
+  Advert,
+  Trade,
+  Message,
+  Chat,
 ]
 
 // Initialize models

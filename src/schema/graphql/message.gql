@@ -1,0 +1,28 @@
+type Message {
+    id: Int
+    idSender: Int
+    text: String
+    time: Date
+    idChat: Int
+
+    sender: User
+}
+
+input MessageInput {
+    idSender: Int
+    text: String
+    idChat: Int
+}
+
+extend type Query {
+    listMessage: [Message] @auth(requires: USER)
+    listMessageChat(idChat: Int): [Message] @auth(requires: USER)
+}
+
+extend type Mutation {
+    createMessage(fields: MessageInput!): Message @auth(requires: USER)
+}
+
+extend type Subscription {
+    newMessage: Message
+}
