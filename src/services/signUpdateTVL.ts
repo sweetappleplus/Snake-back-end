@@ -1,0 +1,129 @@
+//@ts-nocheck
+require("dotenv").config()
+import Web3 from "web3"
+import * as ethUtil from "ethereumjs-util"
+import * as ethSignUtil from "eth-sig-util"
+import NFTManagerABI from "../const/abi/NFTManagerABI.json"
+
+const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
+const providerUrl = "https://data-seed-prebsc-1-s1.binance.org:8545/"
+const web3 = new Web3(providerUrl)
+
+const NFTManagerAddress = "0x4aAB2e111425cccB66F459cAcE71e518E75dbDed"
+
+const NFTManager = new web3.eth.Contract(NFTManagerABI, NFTManagerAddress)
+
+async function getSignData(address, snakeId, TVL, value) {
+  const chainId = await web3.eth.net.getId()
+  const nonce = await NFTManager.methods.nonces(address).call()
+  console.log(chainId)
+  const EIP712Domain = [
+    { name: "name", type: "string" },
+    { name: "version", type: "string" },
+    { name: "chainId", type: "uint256" },
+    { name: "verifyingContract", type: "address" },
+  ]
+
+  const domain = {
+    name: "NFTManager",
+    version: "1",
+    chainId,
+    verifyingContract: NFTManagerAddress,
+  }
+
+  const UpdateTVLBySign = [
+    { name: "snakeId", type: "uint256" },
+    { name: "TVL", type: "uint256" },
+    { name: "value", type: "bool" },
+    { name: "nonce", type: "uint256" },
+    { name: "deadline", type: "uint256" },
+  ]
+  //keccak256("UpdateTVLBySign(uint256 snakeId,uint256 TVL,bool value,uint256 nonce,uint256 deadline)")
+
+  const message = {
+    snakeId,
+    TVL,
+    value,
+    nonce,
+    deadline: "2000000000",
+  }
+
+  const rawData = {
+    types: {
+      EIP712Domain,
+      UpdateTVLBySign,
+    },
+    domain,
+    primaryType: "UpdateTVLBySign",
+    message,
+  }
+
+  //   const data = JSON.stringify(rawData)
+  const key = Buffer.from(pk, "hex")
+  console.log(key)
+  console.log("rawData", rawData)
+  let res = ethSignUtil.signTypedData_v4(key, { data: rawData })
+  let signature = await parseSignature(res)
+
+  let r = ethUtil.bufferToHex(signature.r)
+  let s = ethUtil.bufferToHex(signature.s)
+  let v = signature.v
+
+  return {
+    r,
+    s,
+    v,
+  }
+}
+
+async function parseSignature(signature) {
+  var r = signature.substring(2, 66)
+  var s = signature.substring(66, 130)
+  var v = signature.substring(130, 132)
+
+  return {
+    r: "0x" + r,
+    s: "0x" + s,
+    v: parseInt(v, 16),
+  }
+}
+
+// test function
+async function callBySign(address, snakeId, TVL, value, v, r, s) {
+  const chainId = await web3.eth.net.getId()
+  const tx = NFTManager.methods.updateTVLBySign(snakeId, TVL, value, "2000000000", v, r, s)
+  const gas = await tx.estimateGas({ from: address })
+  const gasPrice = await web3.eth.getGasPrice()
+  const data = tx.encodeABI()
+  const nonce = await web3.eth.getTransactionCount(address)
+
+  const signedTx = await web3.eth.accounts.signTransaction(
+    {
+      to: NFTManagerAddress,
+      data,
+      gas,
+      gasPrice,
+      nonce,
+      chainId,
+    },
+    "4376b2663098b146f518070dd360c009673f6e94b3d738c6908c6aad594c1bca"
+  )
+
+  return await web3.eth.sendSignedTransaction(signedTx.rawTransaction)
+}
+
+getSignData("0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66", "1", "10", "true").then((res) => {
+  console.log("res", res)
+  callBySign(
+    "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
+    "1",
+    "10",
+    "true",
+    res.v,
+    res.r,
+    res.s
+  ).then(console.log)
+})
+// console.log(signParams)
+// let result = await callBySign(signParams)
+// console.log(result)
