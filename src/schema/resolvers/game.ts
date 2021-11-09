@@ -6,8 +6,8 @@ const resolvers = {
     getGameState: async (parent: any, args: any, ctx: any) => {
       const game = await db.Game.findOne({
         include: ["snake"],
-        raw: true,
-        nest: true,
+        // raw: true,
+        // nest: true,
         where: {
           ...args,
         },
@@ -28,7 +28,10 @@ const resolvers = {
         const newGame = await db.Game.create({ ...args.fields })
         return newGame
       } else {
-        const updateGame = await db.Game.update({ ...args.fields, where: { snake_id } })
+        const updateGame = await db.Game.update({
+          ...args.fields,
+          where: { snake_id },
+        })
         return updateGame
       }
     },

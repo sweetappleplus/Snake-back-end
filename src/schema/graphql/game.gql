@@ -4,20 +4,34 @@ type Game {
   snake_id: Int
   score: Int
   bonus_score: Int
+  start_time: Date
+  duration: Int
+  tvl_delta: Int
+  confirmed: Boolean
+  hash: String
 
   snake: Snake
 }
 
 input GameInput {
-  id: Int
   address: String
   snake_id: Int
   score: Int
   bonus_score: Int
+  start_time: Date
+  duration: Int
+  tvl_delta: Int
+  confirmed: Boolean
+  hash: String
 }
 
 extend type Query {
-  getGameState(address: String, snake_id: Int, score: Int, bonus_score: Int): [Game]
+  getGameState(
+    address: String
+    snake_id: Int
+    score: Int
+    bonus_score: Int
+  ): [Game]
 }
 
 extend type Mutation {

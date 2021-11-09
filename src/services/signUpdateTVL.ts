@@ -91,7 +91,15 @@ async function parseSignature(signature) {
 // test function
 async function callBySign(address, snakeId, TVL, value, v, r, s) {
   const chainId = await web3.eth.net.getId()
-  const tx = NFTManager.methods.updateTVLBySign(snakeId, TVL, value, "2000000000", v, r, s)
+  const tx = NFTManager.methods.updateTVLBySign(
+    snakeId,
+    TVL,
+    value,
+    "2000000000",
+    v,
+    r,
+    s
+  )
   const gas = await tx.estimateGas({ from: address })
   const gasPrice = await web3.eth.getGasPrice()
   const data = tx.encodeABI()
@@ -112,18 +120,18 @@ async function callBySign(address, snakeId, TVL, value, v, r, s) {
   return await web3.eth.sendSignedTransaction(signedTx.rawTransaction)
 }
 
-getSignData("0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66", "1", "10", "true").then((res) => {
-  console.log("res", res)
-  callBySign(
-    "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
-    "1",
-    "10",
-    "true",
-    res.v,
-    res.r,
-    res.s
-  ).then(console.log)
-})
+// getSignData("0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66", "1", "10", "true").then((res) => {
+//   console.log("res", res)
+//   callBySign(
+//     "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
+//     "1",
+//     "10",
+//     "true",
+//     res.v,
+//     res.r,
+//     res.s
+//   ).then(console.log)
+// })
 // console.log(signParams)
 // let result = await callBySign(signParams)
 // console.log(result)

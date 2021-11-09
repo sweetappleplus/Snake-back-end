@@ -17,7 +17,20 @@ export default (sequelize: Model) => {
       address: { type: DataType.STRING, field: "address" },
       snake_id: { type: DataType.INTEGER, field: "snake_id" },
       score: { type: DataType.INTEGER, defaultValue: 0, field: "score" },
-      bonus_score: { type: DataType.INTEGER, defaultValue: 0, field: "bonus_score" },
+      bonus_score: {
+        type: DataType.INTEGER,
+        defaultValue: 0,
+        field: "bonus_score",
+      },
+      start_time: { type: DataType.DATE, field: "start_time" },
+      duration: { type: DataType.INTEGER, field: "duration" },
+      tvl_delta: { type: DataType.INTEGER, field: "tvl_delta" },
+      confirmed: {
+        type: DataType.BOOLEAN,
+        defaultValue: false,
+        field: "confirmed",
+      },
+      hash: { type: DataType.STRING, field: "hash" },
     },
     {
       tableName: "game",

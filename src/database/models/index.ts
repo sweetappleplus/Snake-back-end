@@ -10,7 +10,10 @@ import Chain from "./Chain"
 import SnakeShop from "./SnakeShop"
 import StartBlock from "./StartBlock"
 import { runCodesGeneration, run, cron } from "../../services/cron"
-import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
+import {
+  fillBloggersTable,
+  fillSystemTables,
+} from "../../services/fillSystemTables"
 import Asset from "./Asset"
 import Advert from "./Advert"
 import Trade from "./Trade"
@@ -27,13 +30,14 @@ const sequelize = new Sequelize(
     host: process.env.POSTGRES_HOST || "localhost",
     port: 5432,
     dialect: "postgres",
-    ssl: true,
-    dialectOptions: {
-      ssl: { require: true, rejectUnauthorized: false },
-    },
-    query: {
-      raw: true,
-    },
+    // ssl: true,
+    // dialectOptions: {
+    //   ssl: { require: true, rejectUnauthorized: false },
+    // },
+    // query: {
+    //   raw: true,
+    //   nest: true,
+    // },
     define: {
       freezeTableName: true,
     },

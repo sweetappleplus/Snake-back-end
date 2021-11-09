@@ -1,39 +1,39 @@
 type Advert {
-    id: Int
-    idSellAsset: Int
-    idBuyAsset: Int
-    price: Float
-    minAmount: Float
-    maxAmount: Float
-    idPerson: Int
-    userTokenAddress: String
-    chainId: Int
-    isArchived: Boolean
+  id: Int
+  idSellAsset: Int
+  idBuyAsset: Int
+  price: Float
+  minAmount: Float
+  maxAmount: Float
+  idPerson: Int
+  userTokenAddress: String
+  chainId: Int
+  isArchived: Boolean
 
-    person: User
-    sellAsset: Asset
-    buyAsset: Asset
+  person: User
+  sellAsset: Asset
+  buyAsset: Asset
 }
 
 input AdvertInput {
-    idSellAsset: Int!
-    idBuyAsset: Int!
-    price: Float!
-    minAmount: Float!
-    maxAmount: Float!
-    idPerson: Int
-    chainId: Int
-    isArchived: Boolean
+  idSellAsset: Int!
+  idBuyAsset: Int!
+  price: Float!
+  minAmount: Float!
+  maxAmount: Float!
+  idPerson: Int
+  chainId: Int
+  isArchived: Boolean
 }
 
 extend type Query {
-    listAdverts(chainId: Int!): [Advert] @auth(requires: UNKNOWN)
-    getAdvert(id: Int!): Advert @auth(requires: UNKNOWN)
-    myAdverts(idUser: Int!, chainId: Int!): [Advert] @auth(requires: USER)
+  listAdverts(chainId: Int!): [Advert] @auth(requires: UNKNOWN)
+  getAdvert(id: Int!): Advert @auth(requires: UNKNOWN)
+  myAdverts(idUser: Int!, chainId: Int!): [Advert] @auth(requires: USER)
 }
 
 extend type Mutation {
-    createAdvert(fields: AdvertInput!): Advert @auth(requires: USER)
-    editAdvert(id: Int!, fields: AdvertInput!): Advert @auth(requires: USER)
-    deleteAdvert(id: Int!, isArchived: Boolean!): Advert @auth(requires: USER)
+  createAdvert(fields: AdvertInput!): Advert @auth(requires: USER)
+  editAdvert(id: Int!, fields: AdvertInput!): Advert @auth(requires: USER)
+  deleteAdvert(id: Int!, isArchived: Boolean!): Advert @auth(requires: USER)
 }
