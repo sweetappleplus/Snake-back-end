@@ -31,9 +31,15 @@ extend type Query {
     snake_id: String
     score: Int
     bonus_score: Int
+    start_time: Date
+    duration: Int
+    tvl_delta: Int
+    confirmed: Boolean
+    hash: String
   ): [Game]
 }
 
 extend type Mutation {
-  createOrUpdateGameState(fields: GameInput): Game
+  createGame(fields: GameInput): Game
+  updateEndGame(fields: GameInput): Game
 }

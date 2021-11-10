@@ -17,28 +17,54 @@ const resolvers = {
   },
 
   Mutation: {
-    createOrUpdateGameState: async (parent: any, args: any, ctx: any) => {
+    createGame: async (parent: any, args: any, ctx: any) => {
       const { snake_id } = args.fields
       const start_time = new Date()
-      const snake = await db.Game.findOne({
+      let score = 0
+
+      const game = await db.Game.findAll({
+        order: [["id", "DESC"]],
         where: {
-          // ...args.fields,
           snake_id,
         },
       })
-      if (!snake) {
-        const newGame = await db.Game.create({ ...args.fields, start_time })
-        return newGame
+
+      if (!game) {
+        score = -args.fields.score
       } else {
-        const updateGame = await db.Game.update(
-          { ...args.fields, start_time },
-          {
-            where: { snake_id },
-            // where: { ...args.fields },
-          }
-        )
-        return updateGame
+        score = game[0].score - args.fields.score
       }
+
+      const newGame = await db.Game.create({
+        ...args.fields,
+        start_time,
+        score,
+      })
+      return newGame
+    },
+    updateEndGame: async (parent: any, args: any, ctx: any) => {
+      const { snake_id } = args.fields
+
+      const game = await db.Game.findAll({
+        order: [["id", "DESC"]],
+        where: {
+          snake_id,
+        },
+      })
+
+      const endTime: any = new Date()
+
+      const duration = endTime - game[0].start_time
+
+      const score = game[0].score + args.fields.score
+
+      const updateGame = await db.Game.update(
+        { score, duration },
+        {
+          where: { id: game[0].id },
+        }
+      )
+      return updateGame
     },
   },
 }
