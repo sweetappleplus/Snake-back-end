@@ -6,6 +6,8 @@
   "author": "Stanislav Kazikin <kazikinstas@gmail.com>",
   "license": "MIT",
   "dependencies": {
+    "@graphql-tools/schema": "^8.3.1",
+    "@graphql-tools/utils": "^8.5.3",
     "apollo-server-express": "2.20.0",
     "cors": "^2.8.5",
     "crypto": "^1.0.1",
@@ -17,7 +19,6 @@
     "fs": "^0.0.1-security",
     "graphql": "^15.6.1",
     "graphql-import-node": "^0.0.4",
-    "graphql-tools": "^8.2.0",
     "http": "^0.0.1-security",
     "jsonwebtoken": "^8.5.1",
     "ncp": "^2.0.0",

@@ -1,7 +1,7 @@
 type Game {
   id: Int
   address: String
-  snake_id: Int
+  snake_id: String
   score: Int
   bonus_score: Int
   start_time: Date
@@ -15,7 +15,7 @@ type Game {
 
 input GameInput {
   address: String
-  snake_id: Int
+  snake_id: String
   score: Int
   bonus_score: Int
   start_time: Date
@@ -28,7 +28,7 @@ input GameInput {
 extend type Query {
   getGameState(
     address: String
-    snake_id: Int
+    snake_id: String
     score: Int
     bonus_score: Int
   ): [Game]

@@ -1,16 +1,18 @@
 type Snake {
   id: Int
   address: String
+  snake_id: String
   tvl: Int
 }
 
 input SnakeInput {
   address: String
+  snake_id: String
   tvl: Int
 }
 
 extend type Query {
-  getSnake(id: Int!, address: String): Snake
+  getSnake(snake_id: String!, address: String): Snake
 }
 
 extend type Mutation {

@@ -1,13 +1,18 @@
 // @ts-nocheck
 import "graphql-import-node"
 import { makeExecutableSchema } from "@graphql-tools/schema"
-// import { makeExecutableSchema, SchemaDirectiveVisitor } from "graphql-tools"
-import { defaultFieldResolver, GraphQLSchema, GraphQLScalarType, Kind } from "graphql"
+import { SchemaDirectiveVisitor } from "@graphql-tools/utils"
+import {
+  defaultFieldResolver,
+  GraphQLSchema,
+  GraphQLScalarType,
+  Kind,
+} from "graphql"
 
 import { resolvers } from "./resolvers"
 import { typeDefs } from "./graphql"
 
-// import { decode } from "../utils/getToken"
+import { decode } from "../utils/getToken"
 
 // class AuthDirectives extends SchemaDirectiveVisitor {
 //   visitObject(type: any) {
@@ -29,7 +34,8 @@ import { typeDefs } from "./graphql"
 //       const { resolve = defaultFieldResolver } = field
 
 //       field.resolve = async function (...args: any) {
-//         const requiredRole = field._requiredAuthRole || objectType._requiredAuthRole
+//         const requiredRole =
+//           field._requiredAuthRole || objectType._requiredAuthRole
 
 //         if (!requiredRole) {
 //           console.log("Haven`t role")
