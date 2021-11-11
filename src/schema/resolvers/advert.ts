@@ -22,10 +22,10 @@ const resolvers = {
     myAdverts: async (parent: any, args: any, ctx: any) => {
       isSupportChainId(args.chainId)
 
-      const isUser = await isCheckUser(ctx.req.headers.token, args.idUser)
-      if (!isUser) {
-        throw new Error("not user")
-      }
+      // const isUser = await isCheckUser(ctx.req.headers.token, args.idUser)
+      // if (!isUser) {
+      //   throw new Error("not user")
+      // }
       const adverts = await db.Advert.findAll({
         include: ["person", "sellAsset", "buyAsset"],
         order: [["id", "DESC"]],
