@@ -92,7 +92,7 @@ export async function getSnakeTVL(snakeId) {
 
 let snakeId = "18000"
 
-getSnakeTVL(snakeId).then((res) => console.log(res))
+// getSnakeTVL(snakeId).then((res) => console.log(res))
 
 // getSignData("0xfE30e0d804b3a16Be7daBCe94026e5d4B86b45d3", "18000", 10).then(
 //   (res) =>
