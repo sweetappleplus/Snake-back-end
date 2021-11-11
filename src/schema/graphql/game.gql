@@ -6,7 +6,7 @@ type Game {
   bonus_score: Int
   start_time: Date
   duration: Int
-  tvl_delta: Int
+  tvl: Int
   confirmed: Boolean
   hash: String
 
@@ -20,7 +20,7 @@ input GameInput {
   bonus_score: Int
   start_time: Date
   duration: Int
-  tvl_delta: Int
+  tvl: Int
   confirmed: Boolean
   hash: String
 }
@@ -33,7 +33,7 @@ extend type Query {
     bonus_score: Int
     start_time: Date
     duration: Int
-    tvl_delta: Int
+    tvl: Int
     confirmed: Boolean
     hash: String
   ): [Game]
@@ -42,4 +42,5 @@ extend type Query {
 extend type Mutation {
   createGame(fields: GameInput): Game
   updateEndGame(fields: GameInput): Game
+  updateConfirmed(fields: GameInput): Game
 }

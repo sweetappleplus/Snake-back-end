@@ -1,24 +1,27 @@
 import { Op } from "sequelize"
 import db from "../../database/models"
+import { getSnakeTVL } from "../../services/nftManagerMethods"
 
 const resolvers = {
   Query: {
     getGameState: async (parent: any, args: any, ctx: any) => {
-      const game = await db.Game.findOne({
-        // include: ["snake"],
-        // raw: true,
-        // nest: true,
+      const { snake_id } = args
+
+      const game = await db.Game.findAll({
+        order: [["id", "DESC"]],
         where: {
-          ...args,
+          snake_id,
         },
       })
-      return game
+
+      return game[0]
     },
   },
 
   Mutation: {
     createGame: async (parent: any, args: any, ctx: any) => {
       const { snake_id } = args.fields
+      const tvl = await getSnakeTVL(snake_id)
       const start_time = new Date()
       let score = 0
 
@@ -30,7 +33,7 @@ const resolvers = {
       })
 
       if (!game) {
-        score = -args.fields.score
+        score = tvl - args.fields.score
       } else {
         score = game[0].score - args.fields.score
       }
@@ -39,6 +42,7 @@ const resolvers = {
         ...args.fields,
         start_time,
         score,
+        tvl,
       })
       return newGame
     },
@@ -58,8 +62,28 @@ const resolvers = {
 
       const score = game[0].score + args.fields.score
 
+      const tvl = score
+
       const updateGame = await db.Game.update(
-        { score, duration },
+        { score, duration, tvl },
+        {
+          where: { id: game[0].id },
+        }
+      )
+      return updateGame
+    },
+    updateConfirmed: async (parent: any, args: any, ctx: any) => {
+      const { snake_id } = args.fields
+
+      const game = await db.Game.findAll({
+        order: [["id", "DESC"]],
+        where: {
+          snake_id,
+        },
+      })
+
+      const updateGame = await db.Game.update(
+        { confirmed: true },
         {
           where: { id: game[0].id },
         }

@@ -55,7 +55,7 @@
     "webpack-node-externals": "^3.0.0"
   },
   "scripts": {
-    "start:try": "nodemon ./src/services/signUpdateTVL.ts",
+    "start:try": "nodemon ./src/services/nftManagerMethods.ts",
     "start": "node ./build/server.js",
     "build": "tsc -p . && webpack --config webpack.config.js && ncp src/schema build/schema",
     "start:dev": "npm run build:dev",

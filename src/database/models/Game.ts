@@ -24,7 +24,7 @@ export default (sequelize: Model) => {
       },
       start_time: { type: DataType.DATE, field: "start_time" },
       duration: { type: DataType.INTEGER, field: "duration" },
-      tvl_delta: { type: DataType.INTEGER, field: "tvl_delta" },
+      tvl: { type: DataType.INTEGER, field: "tvl" },
       confirmed: {
         type: DataType.BOOLEAN,
         defaultValue: false,
