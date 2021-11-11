@@ -22,10 +22,7 @@ const resolvers = {
     myAdverts: async (parent: any, args: any, ctx: any) => {
       isSupportChainId(args.chainId)
 
-      const isUser = await isCheckUser(
-        ctx.req.headers.authorization,
-        args.idUser
-      )
+      const isUser = await isCheckUser(ctx.req.headers.token, args.idUser)
       if (!isUser) {
         throw new Error("not user")
       }
