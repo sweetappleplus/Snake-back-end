@@ -9,6 +9,7 @@ type Advert {
   userTokenAddress: String
   chainId: Int
   isArchived: Boolean
+  nft_id: String
 
   person: User
   sellAsset: Asset
@@ -24,6 +25,7 @@ input AdvertInput {
   idPerson: Int
   chainId: Int
   isArchived: Boolean
+  nft_id: String
 }
 
 extend type Query {

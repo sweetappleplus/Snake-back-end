@@ -58,6 +58,7 @@ const resolvers = {
         idPerson,
         userTokenAddress,
         chainId,
+        nft_id,
       } = args.fields
       const diff = checkForDifferent(idSellAsset, idBuyAsset)
       if (!diff) {
@@ -70,6 +71,7 @@ const resolvers = {
           idPerson,
           userTokenAddress,
           chainId,
+          nft_id,
           isArchived: false,
           createdAt: new Date().getTime().toString(),
         })
@@ -88,6 +90,7 @@ const resolvers = {
         maxAmount,
         idPerson,
         userTokenAddress,
+        nft_id,
       } = args.fields
       const diff = checkForDifferent(idSellAsset, idBuyAsset)
       if (!diff) {
@@ -100,6 +103,7 @@ const resolvers = {
             maxAmount,
             idPerson,
             userTokenAddress,
+            nft_id,
           },
           {
             where: { id },
