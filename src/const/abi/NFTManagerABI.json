@@ -70,50 +70,6 @@
 		"inputs": [
 			{
 				"indexed": true,
-				"internalType": "address",
-				"name": "receiver",
-				"type": "address"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
-			}
-		],
-		"name": "Rescue",
-		"type": "event"
-	},
-	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": true,
-				"internalType": "address",
-				"name": "receiver",
-				"type": "address"
-			},
-			{
-				"indexed": true,
-				"internalType": "address",
-				"name": "token",
-				"type": "address"
-			},
-			{
-				"indexed": false,
-				"internalType": "uint256",
-				"name": "amount",
-				"type": "uint256"
-			}
-		],
-		"name": "RescueToken",
-		"type": "event"
-	},
-	{
-		"anonymous": false,
-		"inputs": [
-			{
-				"indexed": false,
 				"internalType": "bool",
 				"name": "useWeightedRates",
 				"type": "bool"
@@ -331,12 +287,12 @@
 				"components": [
 					{
 						"internalType": "uint256",
-						"name": "PurchaseAmount",
+						"name": "PurchasingAmount",
 						"type": "uint256"
 					},
 					{
 						"internalType": "uint256",
-						"name": "PurchaseTime",
+						"name": "PurchasingTime",
 						"type": "uint256"
 					},
 					{
@@ -354,12 +310,12 @@
 				"components": [
 					{
 						"internalType": "uint256",
-						"name": "PurchaseAmount",
+						"name": "PurchasingAmount",
 						"type": "uint256"
 					},
 					{
 						"internalType": "uint256",
-						"name": "PurchaseTime",
+						"name": "PurchasingTime",
 						"type": "uint256"
 					},
 					{
@@ -381,9 +337,9 @@
 		"anonymous": false,
 		"inputs": [
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "address",
-				"name": "_router",
+				"name": "router",
 				"type": "address"
 			}
 		],
@@ -485,7 +441,7 @@
 				"components": [
 					{
 						"internalType": "uint256",
-						"name": "TypeId",
+						"name": "Type",
 						"type": "uint256"
 					},
 					{
@@ -500,12 +456,32 @@
 					},
 					{
 						"internalType": "uint256",
-						"name": "TVL",
+						"name": "StakeAmount",
 						"type": "uint256"
 					},
 					{
 						"internalType": "uint256",
-						"name": "Nonce",
+						"name": "TimesFeeded",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "TimesFeededMoreThanTreshold",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "PreviousFeededTime",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "LastFeededTime",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "TimesRateUpdated",
 						"type": "uint256"
 					}
 				],
@@ -518,7 +494,7 @@
 				"components": [
 					{
 						"internalType": "uint256",
-						"name": "TypeId",
+						"name": "Type",
 						"type": "uint256"
 					},
 					{
@@ -533,12 +509,32 @@
 					},
 					{
 						"internalType": "uint256",
-						"name": "TVL",
+						"name": "StakeAmount",
 						"type": "uint256"
 					},
 					{
 						"internalType": "uint256",
-						"name": "Nonce",
+						"name": "TimesFeeded",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "TimesFeededMoreThanTreshold",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "PreviousFeededTime",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "LastFeededTime",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "TimesRateUpdated",
 						"type": "uint256"
 					}
 				],
@@ -555,7 +551,7 @@
 		"anonymous": false,
 		"inputs": [
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "address",
 				"name": "token",
 				"type": "address"
@@ -656,7 +652,7 @@
 		"anonymous": false,
 		"inputs": [
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "address",
 				"name": "token",
 				"type": "address"
@@ -664,7 +660,7 @@
 			{
 				"indexed": false,
 				"internalType": "uint256",
-				"name": "rate",
+				"name": "newRate",
 				"type": "uint256"
 			}
 		],
@@ -796,6 +792,32 @@
 		"type": "function"
 	},
 	{
+		"inputs": [],
+		"name": "baseRate",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "bonusRate",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
 		"inputs": [
 			{
 				"internalType": "uint256",
@@ -820,12 +842,12 @@
 		"outputs": [
 			{
 				"internalType": "uint256",
-				"name": "PurchaseAmount",
+				"name": "PurchasingAmount",
 				"type": "uint256"
 			},
 			{
 				"internalType": "uint256",
-				"name": "PurchaseTime",
+				"name": "PurchasingTime",
 				"type": "uint256"
 			},
 			{
@@ -1010,12 +1032,12 @@
 				"components": [
 					{
 						"internalType": "uint256",
-						"name": "PurchaseAmount",
+						"name": "PurchasingAmount",
 						"type": "uint256"
 					},
 					{
 						"internalType": "uint256",
-						"name": "PurchaseTime",
+						"name": "PurchasingTime",
 						"type": "uint256"
 					},
 					{
@@ -1027,6 +1049,30 @@
 				"internalType": "struct EggStatsStruct.EggStats",
 				"name": "",
 				"type": "tuple"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "purchaseToken",
+				"type": "address"
+			},
+			{
+				"internalType": "uint256",
+				"name": "purchaseTokenAmount",
+				"type": "uint256"
+			}
+		],
+		"name": "getSnakeEquivalentAmount",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "snakeEquivalentAmount",
+				"type": "uint256"
 			}
 		],
 		"stateMutability": "view",
@@ -1087,7 +1133,7 @@
 				"components": [
 					{
 						"internalType": "uint256",
-						"name": "TypeId",
+						"name": "Type",
 						"type": "uint256"
 					},
 					{
@@ -1102,12 +1148,32 @@
 					},
 					{
 						"internalType": "uint256",
-						"name": "TVL",
+						"name": "StakeAmount",
 						"type": "uint256"
 					},
 					{
 						"internalType": "uint256",
-						"name": "Nonce",
+						"name": "TimesFeeded",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "TimesFeededMoreThanTreshold",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "PreviousFeededTime",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "LastFeededTime",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "TimesRateUpdated",
 						"type": "uint256"
 					}
 				],
@@ -1128,15 +1194,15 @@
 			},
 			{
 				"internalType": "uint256",
-				"name": "amount",
+				"name": "snakeTokenAmount",
 				"type": "uint256"
 			}
 		],
-		"name": "getTokenPriceConverted",
+		"name": "getTokenEquivalentAmount",
 		"outputs": [
 			{
 				"internalType": "uint256",
-				"name": "equivalentAmount",
+				"name": "tokenEquivalentAmount",
 				"type": "uint256"
 			}
 		],
@@ -1170,6 +1236,57 @@
 				"internalType": "bool",
 				"name": "",
 				"type": "bool"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "snakeId",
+				"type": "uint256"
+			}
+		],
+		"name": "isFeeded",
+		"outputs": [
+			{
+				"internalType": "bool",
+				"name": "",
+				"type": "bool"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "snakeId",
+				"type": "uint256"
+			}
+		],
+		"name": "isRateReadyForUpdate",
+		"outputs": [
+			{
+				"internalType": "bool",
+				"name": "",
+				"type": "bool"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "maxRate",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
 			}
 		],
 		"stateMutability": "view",
@@ -1222,48 +1339,20 @@
 	},
 	{
 		"inputs": [],
+		"name": "percentPrecision",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
 		"name": "renounceOwnership",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "address",
-				"name": "_to",
-				"type": "address"
-			},
-			{
-				"internalType": "contract IBEP20",
-				"name": "_token",
-				"type": "address"
-			},
-			{
-				"internalType": "uint256",
-				"name": "_amount",
-				"type": "uint256"
-			}
-		],
-		"name": "rescue",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "address payable",
-				"name": "_to",
-				"type": "address"
-			},
-			{
-				"internalType": "uint256",
-				"name": "_amount",
-				"type": "uint256"
-			}
-		],
-		"name": "rescue",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -1295,6 +1384,19 @@
 		"type": "function"
 	},
 	{
+		"inputs": [],
+		"name": "snakeToken",
+		"outputs": [
+			{
+				"internalType": "address",
+				"name": "",
+				"type": "address"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
 		"inputs": [
 			{
 				"internalType": "uint256",
@@ -1306,7 +1408,7 @@
 		"outputs": [
 			{
 				"internalType": "uint256",
-				"name": "TypeId",
+				"name": "Type",
 				"type": "uint256"
 			},
 			{
@@ -1321,12 +1423,32 @@
 			},
 			{
 				"internalType": "uint256",
-				"name": "TVL",
+				"name": "StakeAmount",
 				"type": "uint256"
 			},
 			{
 				"internalType": "uint256",
-				"name": "Nonce",
+				"name": "TimesFeeded",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "TimesFeededMoreThanTreshold",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "PreviousFeededTime",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "LastFeededTime",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "TimesRateUpdated",
 				"type": "uint256"
 			}
 		],
@@ -1414,6 +1536,19 @@
 		"type": "function"
 	},
 	{
+		"inputs": [],
+		"name": "treshold",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
 		"inputs": [
 			{
 				"internalType": "address",
@@ -1493,6 +1628,32 @@
 		"inputs": [
 			{
 				"internalType": "uint256",
+				"name": "_baseRate",
+				"type": "uint256"
+			}
+		],
+		"name": "updateBaseRate",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "_bonusRate",
+				"type": "uint256"
+			}
+		],
+		"name": "updateBonusRate",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
 				"name": "id",
 				"type": "uint256"
 			},
@@ -1550,12 +1711,12 @@
 				"components": [
 					{
 						"internalType": "uint256",
-						"name": "PurchaseAmount",
+						"name": "PurchasingAmount",
 						"type": "uint256"
 					},
 					{
 						"internalType": "uint256",
-						"name": "PurchaseTime",
+						"name": "PurchasingTime",
 						"type": "uint256"
 					},
 					{
@@ -1570,6 +1731,32 @@
 			}
 		],
 		"name": "updateEggStats",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "_maxRate",
+				"type": "uint256"
+			}
+		],
+		"name": "updateMaxRate",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "snakeId",
+				"type": "uint256"
+			}
+		],
+		"name": "updateRate",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -1651,7 +1838,7 @@
 				"components": [
 					{
 						"internalType": "uint256",
-						"name": "TypeId",
+						"name": "Type",
 						"type": "uint256"
 					},
 					{
@@ -1666,12 +1853,32 @@
 					},
 					{
 						"internalType": "uint256",
-						"name": "TVL",
+						"name": "StakeAmount",
 						"type": "uint256"
 					},
 					{
 						"internalType": "uint256",
-						"name": "Nonce",
+						"name": "TimesFeeded",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "TimesFeededMoreThanTreshold",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "PreviousFeededTime",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "LastFeededTime",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "TimesRateUpdated",
 						"type": "uint256"
 					}
 				],
@@ -1770,24 +1977,6 @@
 	{
 		"inputs": [
 			{
-				"internalType": "uint256",
-				"name": "snakeId",
-				"type": "uint256"
-			},
-			{
-				"internalType": "uint256",
-				"name": "rate",
-				"type": "uint256"
-			}
-		],
-		"name": "updateStakeRate",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
 				"internalType": "address",
 				"name": "_stakingManager",
 				"type": "address"
@@ -1812,6 +2001,19 @@
 			}
 		],
 		"name": "updateTokenWeightedExchangeRate",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "_treshold",
+				"type": "uint256"
+			}
+		],
+		"name": "updateTreshold",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
