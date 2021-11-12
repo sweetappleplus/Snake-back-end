@@ -29,7 +29,7 @@ input AdvertInput {
 extend type Query {
   listAdverts(chainId: Int!): [Advert] @auth(requires: UNKNOWN)
   getAdvert(id: Int!): Advert @auth(requires: UNKNOWN)
-  myAdverts(idUser: Int!, chainId: Int!): [Advert]
+  myAdverts(idUser: Int!, chainId: Int!): [Advert] @auth(requires: USER)
 }
 
 extend type Mutation {

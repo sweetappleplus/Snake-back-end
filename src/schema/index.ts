@@ -41,6 +41,7 @@ class AuthDirectives extends SchemaDirectiveVisitor {
           console.log("Haven`t role")
         }
         const context = args[2].req.headers.authorization
+
         const token = decode(context)
 
         if (token) {

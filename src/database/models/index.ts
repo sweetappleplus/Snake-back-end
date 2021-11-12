@@ -30,10 +30,10 @@ const sequelize = new Sequelize(
     host: process.env.POSTGRES_HOST || "localhost",
     port: 5432,
     dialect: "postgres",
-    ssl: true,
-    dialectOptions: {
-      ssl: { require: true, rejectUnauthorized: false },
-    },
+    // ssl: true,
+    // dialectOptions: {
+    //   ssl: { require: true, rejectUnauthorized: false },
+    // },
     // query: {
     //   raw: true,
     //   nest: true,
