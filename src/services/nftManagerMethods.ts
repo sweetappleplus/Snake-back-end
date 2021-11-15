@@ -3,13 +3,13 @@ require("dotenv").config()
 import Web3 from "web3"
 import * as ethUtil from "ethereumjs-util"
 import * as ethSignUtil from "eth-sig-util"
-import NFTManagerABI from "../const/abi/NFTManagerABI.json"
+import NFTManagerABI from "../const/abi/nftManagerABI.json"
 
 const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
 const providerUrl = "https://data-seed-prebsc-1-s1.binance.org:8545/"
 const web3 = new Web3(providerUrl)
 
-const NFTManagerAddress = "0xf2a5E6313a53b72f6Aa593D2BBcD3b2202d653f3"
+const NFTManagerAddress = "0x4F4976434e1dee602aF221c5f834BD2f5D4Fe95a"
 
 const NFTManager = new web3.eth.Contract(NFTManagerABI, NFTManagerAddress)
 
@@ -31,8 +31,8 @@ async function getSignData(address, snakeId, amount) {
   }
 
   const UpdateStakeAmountBySign = [
-    { name: "snakeId", type: "uint256" },
-    { name: "amount", type: "uint256" },
+    { name: "snakeId", type: "uint" },
+    { name: "amount", type: "int" },
     { name: "nonce", type: "uint256" },
     { name: "deadline", type: "uint256" },
   ]
@@ -85,25 +85,26 @@ async function parseSignature(signature) {
   }
 }
 
-export async function getSnakeTVL(snakeId) {
+export async function getSnakeStats(snakeId) {
   const stats = await NFTManager.methods.getSnakeStats(snakeId).call()
   return stats.TVL
 }
 
-let snakeId = "18000"
-
 // getSnakeTVL(snakeId).then((res) => console.log(res))
 
-// getSignData("0xfE30e0d804b3a16Be7daBCe94026e5d4B86b45d3", "18000", 10).then(
-//   (res) =>
-//     callBySign(
-//       "0xfE30e0d804b3a16Be7daBCe94026e5d4B86b45d3",
-//       "18000",
-//       10,
-//       res.v,
-//       res.r,
-//       res.s
-//     ).then(console.log)
+// getSignData(
+//   "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
+//   "8",
+//   "10000000000000000000"
+// ).then((res) =>
+//   callBySign(
+//     "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
+//     "8",
+//     "10000000000000000000",
+//     res.v,
+//     res.r,
+//     res.s
+//   ).then(console.log)
 // )
 
 //----------------------------------------------------------------
@@ -132,7 +133,7 @@ async function callBySign(address, snakeId, TVL, v, r, s) {
       nonce,
       chainId,
     },
-    "73ca804ddf8bf0b129a1186e5fefad86c12c19f57c6e6fc36beae838ce65505c" //pk Antona
+    "4376b2663098b146f518070dd360c009673f6e94b3d738c6908c6aad594c1bca"
   )
 
   return await web3.eth.sendSignedTransaction(signedTx.rawTransaction)

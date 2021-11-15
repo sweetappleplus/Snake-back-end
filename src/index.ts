@@ -7,7 +7,7 @@ import cors from "cors"
 import schema from "./schema"
 import models from "./database/models"
 
-const PORT = process.env.PORT || 3000
+const PORT = process.env.PORT || 4000
 
 const app: Application = express()
 

@@ -1,10 +1,10 @@
 import { Op } from "sequelize"
 import db from "../../database/models"
-import { getSnakeTVL } from "../../services/nftManagerMethods"
+import { getSnakeStats } from "../../services/nftManagerMethods"
 
 const resolvers = {
   Query: {
-    getGameState: async (parent: any, args: any, ctx: any) => {
+    getLastGameState: async (parent: any, args: any, ctx: any) => {
       const { snake_id } = args
 
       const game = await db.Game.findAll({
@@ -16,12 +16,44 @@ const resolvers = {
 
       return game[0]
     },
+    gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
+      const { address, snake_id } = args
+
+      const games = await db.Game.findAll({
+        where: {
+          address,
+          snake_id,
+        },
+      })
+
+      console.log(games.length)
+
+      return games.length
+    },
+    gamesQuantityBySnake: async (parent: any, args: any, ctx: any) => {
+      const { snake_id } = args
+
+      const games = await db.Game.findAll({
+        where: {
+          snake_id,
+        },
+      })
+
+      console.log(games.length)
+
+      return games.length
+    },
   },
 
   Mutation: {
     createGame: async (parent: any, args: any, ctx: any) => {
+      console.log("resolver")
+
       const { snake_id } = args.fields
-      const tvl = await getSnakeTVL(snake_id)
+
+      const tvl = await getSnakeStats(snake_id)
+      console.log("tvl-----------------", tvl)
+
       const start_time = new Date()
       let score = 0
 

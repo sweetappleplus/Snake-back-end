@@ -59,7 +59,7 @@ var models = [
   ActivationCodes,
   Bloggers,
   Game,
-  Snake,
+  // Snake,
   Asset,
   Advert,
   Trade,

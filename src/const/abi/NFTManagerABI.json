@@ -3,7 +3,7 @@
 		"inputs": [
 			{
 				"internalType": "address",
-				"name": "_stakingManager",
+				"name": "_stakingPool",
 				"type": "address"
 			},
 			{
@@ -82,13 +82,13 @@
 		"anonymous": false,
 		"inputs": [
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "address",
 				"name": "value",
 				"type": "address"
 			},
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "bool",
 				"name": "allowance",
 				"type": "bool"
@@ -101,13 +101,13 @@
 		"anonymous": false,
 		"inputs": [
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "address",
 				"name": "token",
 				"type": "address"
 			},
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "bool",
 				"name": "allowance",
 				"type": "bool"
@@ -183,6 +183,19 @@
 			}
 		],
 		"name": "UpdateArtifactProprties",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"internalType": "address",
+				"name": "newCustodian",
+				"type": "address"
+			}
+		],
+		"name": "UpdateCustodian",
 		"type": "event"
 	},
 	{
@@ -287,6 +300,11 @@
 				"components": [
 					{
 						"internalType": "uint256",
+						"name": "Id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
 						"name": "PurchasingAmount",
 						"type": "uint256"
 					},
@@ -308,6 +326,11 @@
 			},
 			{
 				"components": [
+					{
+						"internalType": "uint256",
+						"name": "Id",
+						"type": "uint256"
+					},
 					{
 						"internalType": "uint256",
 						"name": "PurchasingAmount",
@@ -350,13 +373,26 @@
 		"anonymous": false,
 		"inputs": [
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "address",
 				"name": "_snakeEggsNFT",
 				"type": "address"
 			}
 		],
 		"name": "UpdateSnakeEggsNFT",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
+				"internalType": "address",
+				"name": "_snakeEggsShop",
+				"type": "address"
+			}
+		],
+		"name": "UpdateSnakeEggsShop",
 		"type": "event"
 	},
 	{
@@ -441,6 +477,11 @@
 				"components": [
 					{
 						"internalType": "uint256",
+						"name": "Id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
 						"name": "Type",
 						"type": "uint256"
 					},
@@ -492,6 +533,11 @@
 			},
 			{
 				"components": [
+					{
+						"internalType": "uint256",
+						"name": "Id",
+						"type": "uint256"
+					},
 					{
 						"internalType": "uint256",
 						"name": "Type",
@@ -564,7 +610,7 @@
 		"anonymous": false,
 		"inputs": [
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "address",
 				"name": "_snakesNFT",
 				"type": "address"
@@ -639,13 +685,13 @@
 		"anonymous": false,
 		"inputs": [
 			{
-				"indexed": false,
+				"indexed": true,
 				"internalType": "address",
-				"name": "_stakingManager",
+				"name": "_stakingPool",
 				"type": "address"
 			}
 		],
-		"name": "UpdateStakingManager",
+		"name": "UpdateStakingPool",
 		"type": "event"
 	},
 	{
@@ -818,6 +864,19 @@
 		"type": "function"
 	},
 	{
+		"inputs": [],
+		"name": "custodian",
+		"outputs": [
+			{
+				"internalType": "address",
+				"name": "",
+				"type": "address"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
 		"inputs": [
 			{
 				"internalType": "uint256",
@@ -840,6 +899,11 @@
 		],
 		"name": "eggs",
 		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "Id",
+				"type": "uint256"
+			},
 			{
 				"internalType": "uint256",
 				"name": "PurchasingAmount",
@@ -1032,6 +1096,11 @@
 				"components": [
 					{
 						"internalType": "uint256",
+						"name": "Id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
 						"name": "PurchasingAmount",
 						"type": "uint256"
 					},
@@ -1131,6 +1200,11 @@
 		"outputs": [
 			{
 				"components": [
+					{
+						"internalType": "uint256",
+						"name": "Id",
+						"type": "uint256"
+					},
 					{
 						"internalType": "uint256",
 						"name": "Type",
@@ -1385,6 +1459,19 @@
 	},
 	{
 		"inputs": [],
+		"name": "snakeEggsShop",
+		"outputs": [
+			{
+				"internalType": "address",
+				"name": "",
+				"type": "address"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
 		"name": "snakeToken",
 		"outputs": [
 			{
@@ -1406,6 +1493,11 @@
 		],
 		"name": "snakes",
 		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "Id",
+				"type": "uint256"
+			},
 			{
 				"internalType": "uint256",
 				"name": "Type",
@@ -1504,10 +1596,10 @@
 	},
 	{
 		"inputs": [],
-		"name": "stakingManager",
+		"name": "stakingPool",
 		"outputs": [
 			{
-				"internalType": "contract IStakingManager",
+				"internalType": "contract ILockStakingRewardsPool",
 				"name": "",
 				"type": "address"
 			}
@@ -1653,6 +1745,19 @@
 	{
 		"inputs": [
 			{
+				"internalType": "address",
+				"name": "newCustodian",
+				"type": "address"
+			}
+		],
+		"name": "updateCustodian",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
 				"internalType": "uint256",
 				"name": "id",
 				"type": "uint256"
@@ -1709,6 +1814,11 @@
 			},
 			{
 				"components": [
+					{
+						"internalType": "uint256",
+						"name": "Id",
+						"type": "uint256"
+					},
 					{
 						"internalType": "uint256",
 						"name": "PurchasingAmount",
@@ -1790,6 +1900,19 @@
 	{
 		"inputs": [
 			{
+				"internalType": "address",
+				"name": "_snakeEggsShop",
+				"type": "address"
+			}
+		],
+		"name": "updateSnakeEggsShop",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
 				"internalType": "uint256",
 				"name": "id",
 				"type": "uint256"
@@ -1823,71 +1946,6 @@
 			}
 		],
 		"name": "updateSnakeProperties",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "uint256",
-				"name": "tokenId",
-				"type": "uint256"
-			},
-			{
-				"components": [
-					{
-						"internalType": "uint256",
-						"name": "Type",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "HatchingTime",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "APR",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "StakeAmount",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "TimesFeeded",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "TimesFeededMoreThanTreshold",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "PreviousFeededTime",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "LastFeededTime",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "TimesRateUpdated",
-						"type": "uint256"
-					}
-				],
-				"internalType": "struct SnakeStatsStruct.SnakeStats",
-				"name": "stats",
-				"type": "tuple"
-			}
-		],
-		"name": "updateSnakeStats",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -1978,7 +2036,7 @@
 		"inputs": [
 			{
 				"internalType": "address",
-				"name": "_stakingManager",
+				"name": "_stakingPool",
 				"type": "address"
 			}
 		],
