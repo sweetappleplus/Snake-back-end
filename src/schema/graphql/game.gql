@@ -2,17 +2,19 @@ type Game {
   id: Int
   address: String
   snake_id: String
-  score: Int
-  bonus_score: Int
+  score: Float
+  bonus_score: Float
   start_time: Date
   duration: Int
-  tvl: Int
+  tvl: Float
   confirmed: Boolean
   hash: String
 
   r: String
   s: String
   v: Int
+
+  amount: String
 
   snake: Snake
 }
@@ -20,17 +22,19 @@ type Game {
 input GameInput {
   address: String
   snake_id: String
-  score: Int
-  bonus_score: Int
+  score: Float
+  bonus_score: Float
   start_time: Date
   duration: Int
-  tvl: Int
+  tvl: Float
   confirmed: Boolean
   hash: String
 
   r: String
   s: String
   v: Int
+
+  amount: String
 }
 
 extend type Query {
@@ -42,6 +46,7 @@ extend type Query {
 extend type Mutation {
   createGame(fields: GameInput): Game
   playGame(fields: GameInput): Game
-  updateEndGame(fields: GameInput): Game
+  updateEndGame(fields: GameInput): [Game]
   updateConfirmed(fields: GameInput): Game
+  updateGameOver(fields: GameInput): [Game]
 }

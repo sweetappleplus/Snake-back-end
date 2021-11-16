@@ -16,15 +16,15 @@ export default (sequelize: Model) => {
       },
       address: { type: DataType.STRING, field: "address" },
       snake_id: { type: DataType.STRING, field: "snake_id" },
-      score: { type: DataType.INTEGER, defaultValue: 0, field: "score" },
+      score: { type: DataType.FLOAT, defaultValue: 0, field: "score" },
       bonus_score: {
-        type: DataType.INTEGER,
+        type: DataType.FLOAT,
         defaultValue: 0,
         field: "bonus_score",
       },
       start_time: { type: DataType.DATE, field: "start_time" },
       duration: { type: DataType.INTEGER, field: "duration" },
-      tvl: { type: DataType.INTEGER, field: "tvl" },
+      tvl: { type: DataType.FLOAT, field: "tvl" },
       confirmed: {
         type: DataType.BOOLEAN,
         defaultValue: false,

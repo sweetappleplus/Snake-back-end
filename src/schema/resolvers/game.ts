@@ -22,12 +22,9 @@ const resolvers = {
         const signData = await getSignData(address, snake_id, amount)
 
         const obj = [game[0], signData]
-        console.log(obj)
 
         return obj
       }
-
-      console.log(game)
 
       return game
     },
@@ -62,8 +59,6 @@ const resolvers = {
 
   Mutation: {
     createGame: async (parent: any, args: any, ctx: any) => {
-      console.log("resolver")
-
       // const { snake_id } = args.fields
 
       const newGame = await db.Game.create({
@@ -94,14 +89,7 @@ const resolvers = {
       // }
     },
     playGame: async (parent: any, args: any, ctx: any) => {
-      console.log("args.fields", args.fields)
-
       const { snake_id } = args.fields
-
-      console.log("snake_id", snake_id)
-
-      // const tvl = await getSnakeStats(snake_id)
-      // console.log("tvl-----------------", tvl)
 
       const start_time = new Date()
       let newScore = 0
@@ -136,7 +124,7 @@ const resolvers = {
       return newGame
     },
     updateEndGame: async (parent: any, args: any, ctx: any) => {
-      const { snake_id } = args.fields
+      const { address, snake_id } = args.fields
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
@@ -151,15 +139,59 @@ const resolvers = {
 
       const score = game[0].score + args.fields.score
 
-      const tvl = score
+      let amount = (score * 10 ** 18).toString()
+
+      const signData = await getSignData(address, snake_id, amount)
+
+      // const tvl = score
 
       const updateGame = await db.Game.update(
-        { score, duration, tvl },
+        { score, duration },
         {
           where: { id: game[0].id },
         }
       )
-      return updateGame
+
+      let newObj = { ...signData, amount }
+
+      const obj = [updateGame, newObj]
+
+      return obj
+    },
+    updateGameOver: async (parent: any, args: any, ctx: any) => {
+      const { address, snake_id } = args.fields
+
+      const tvl = await getSnakeStats(snake_id)
+
+      const game = await db.Game.findAll({
+        order: [["id", "DESC"]],
+        where: {
+          snake_id,
+        },
+      })
+
+      const endTime: any = new Date()
+
+      const duration = endTime - game[0].start_time
+
+      const score = game[0].score + args.fields.score - (0.01 * +tvl) / 10 ** 18
+
+      let amount = (score * 10 ** 18).toString()
+
+      const updateGame = await db.Game.update(
+        { score, duration },
+        {
+          where: { id: game[0].id },
+        }
+      )
+
+      const signData = await getSignData(address, snake_id, amount)
+
+      let newObj = { ...signData, amount }
+
+      const obj = [updateGame, newObj]
+
+      return obj
     },
     updateConfirmed: async (parent: any, args: any, ctx: any) => {
       const { snake_id } = args.fields
