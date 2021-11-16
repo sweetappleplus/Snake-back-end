@@ -16,7 +16,9 @@ const resolvers = {
       })
 
       if (game) {
-        let amount = (game[0]?.score * 10 ** 18).toString()
+        let amount = (game[0].score * 10 ** 18).toString()
+
+        console.log("amount---", amount)
 
         const signData = await getSignData(address, snake_id, amount)
 
