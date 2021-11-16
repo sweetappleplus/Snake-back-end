@@ -27,7 +27,7 @@ const resolvers = {
         isSupportChainId(args.chainId)
         parameters.where = {
           chainId: args.chainId,
-          [Op.or]: [{ idPerson: idPerson }, { idNotifyUser: idPerson }],
+          [Op.or]: [{ idPerson: idPerson }],
         }
       }
 
