@@ -12,7 +12,6 @@ const resolvers = {
       const parameters: Parameters = {
         include: [
           "personSend",
-          "personNotify",
           "sellAsset",
           "buyAsset",
           {
@@ -28,7 +27,7 @@ const resolvers = {
         isSupportChainId(args.chainId)
         parameters.where = {
           chainId: args.chainId,
-          [Op.or]: [{ idPerson: idPerson }, { idNotifyUser: idPerson }],
+          [Op.or]: [{ idPerson: idPerson }],
         }
       }
 
