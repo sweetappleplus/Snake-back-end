@@ -94,7 +94,6 @@ export default (sequelize: Model) => {
     })
     Trade.belongsTo(models.Asset, { foreignKey: "idBuyAsset", as: "buyAsset" })
     Trade.belongsTo(models.Advert, { foreignKey: "idAdvert", as: "advert" })
-    Trade.belongsTo(models.Advert, { foreignKey: "idSeller", as: "seller" })
   }
 
   return Trade
