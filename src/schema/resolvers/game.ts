@@ -19,11 +19,13 @@ const resolvers = {
         let amount = game[0].score
         const signData = await getSignData(address, snake_id, amount)
 
-        const obj = { ...game[0], ...signData }
+        const obj = [game[0], signData]
         console.log(obj)
 
         return obj
       }
+
+      console.log(game)
 
       return game
     },
