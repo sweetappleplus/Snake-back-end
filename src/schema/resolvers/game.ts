@@ -1,11 +1,12 @@
 import { Op } from "sequelize"
 import db from "../../database/models"
 import { getSnakeStats } from "../../services/nftManagerMethods"
+import { getSignData } from "../../services/nftManagerMethods"
 
 const resolvers = {
   Query: {
     getLastGameState: async (parent: any, args: any, ctx: any) => {
-      const { snake_id } = args
+      const { snake_id, address } = args
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
@@ -13,6 +14,12 @@ const resolvers = {
           snake_id,
         },
       })
+
+      if (game) {
+        let amount = game[0].score
+        const signData = await getSignData(address, snake_id, amount)
+        return { ...game, signData }
+      }
 
       return game
     },

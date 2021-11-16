@@ -13,7 +13,7 @@ const NFTManagerAddress = "0xb1133A7A9B2Da2EE02b03B99D516E9d1Ce3C11dC"
 
 const NFTManager = new web3.eth.Contract(NFTManagerABI, NFTManagerAddress)
 
-async function getSignData(address, snakeId, amount) {
+export async function getSignData(address, snakeId, amount) {
   const chainId = await web3.eth.net.getId()
   const nonce = await NFTManager.methods.nonces(address).call()
   const EIP712Domain = [
