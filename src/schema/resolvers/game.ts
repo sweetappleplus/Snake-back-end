@@ -18,7 +18,10 @@ const resolvers = {
       if (game) {
         let amount = game[0].score
         const signData = await getSignData(address, snake_id, amount)
-        return { ...game, signData }
+
+        const obj = { ...game, signData }
+
+        return obj
       }
 
       return game
