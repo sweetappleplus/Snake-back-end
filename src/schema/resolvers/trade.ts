@@ -9,6 +9,7 @@ const resolvers = {
   Query: {
     listTrades: async (parent: any, args: any, ctx: any) => {
       const idPerson = args.idPerson
+      const idSeller = args.idSeller
       const parameters: Parameters = {
         include: [
           "personSend",
@@ -27,7 +28,7 @@ const resolvers = {
         isSupportChainId(args.chainId)
         parameters.where = {
           chainId: args.chainId,
-          [Op.or]: [{ idPerson: idPerson }],
+          [Op.or]: [{ idPerson: idPerson }, { idSeller: idSeller }],
         }
       }
 
