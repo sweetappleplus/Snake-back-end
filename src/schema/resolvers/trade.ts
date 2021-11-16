@@ -12,7 +12,6 @@ const resolvers = {
       const parameters: Parameters = {
         include: [
           "personSend",
-          "personNotify",
           "sellAsset",
           "buyAsset",
           {
