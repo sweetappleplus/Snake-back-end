@@ -9,6 +9,9 @@ type Game {
   tvl: Int
   confirmed: Boolean
   hash: String
+  v: String
+  r: String
+  s: Int
 
   snake: Snake
 }
@@ -23,6 +26,9 @@ input GameInput {
   tvl: Int
   confirmed: Boolean
   hash: String
+  v: String
+  r: String
+  s: Int
 }
 
 extend type Query {
