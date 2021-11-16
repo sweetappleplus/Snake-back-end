@@ -44,6 +44,7 @@ const resolvers = {
   Mutation: {
     createTrade: async (parent: any, args: any, ctx: any) => {
       const { idSellAsset, idBuyAsset } = args.fields
+
       const diff = checkForDifferent(idSellAsset, idBuyAsset)
       if (!diff) {
         const createTrade = await db.Trade.create({

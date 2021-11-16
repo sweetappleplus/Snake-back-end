@@ -1,6 +1,7 @@
 type Trade {
   id: Int
   idPerson: Int
+  idSeller: Int
   idAdvert: Int
   idSellAsset: Int
   idBuyAsset: Int
@@ -18,10 +19,12 @@ type Trade {
   sellAsset: Asset
   buyAsset: Asset
   advert: Advert
+  seller: Advert
 }
 
 input TradeInput {
   idPerson: Int
+  idSeller: Int
   idSellAsset: Int
   idAdvert: Int
   idBuyAsset: Int

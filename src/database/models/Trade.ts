@@ -17,6 +17,7 @@ export default (sequelize: Model) => {
         field: "id",
       },
       idPerson: { type: DataType.INTEGER, field: "id_person" },
+      idSeller: { type: DataType.INTEGER, field: "id_seller" },
       idAdvert: { type: DataType.INTEGER, field: "id_advert" },
       idSellAsset: { type: DataType.INTEGER, field: "id_sell_asset" },
       idBuyAsset: { type: DataType.INTEGER, field: "id_buy_asset" },
@@ -93,6 +94,7 @@ export default (sequelize: Model) => {
     })
     Trade.belongsTo(models.Asset, { foreignKey: "idBuyAsset", as: "buyAsset" })
     Trade.belongsTo(models.Advert, { foreignKey: "idAdvert", as: "advert" })
+    Trade.belongsTo(models.Advert, { foreignKey: "idSeller", as: "seller" })
   }
 
   return Trade
