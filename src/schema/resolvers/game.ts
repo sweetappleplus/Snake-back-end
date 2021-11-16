@@ -49,6 +49,38 @@ const resolvers = {
     createGame: async (parent: any, args: any, ctx: any) => {
       console.log("resolver")
 
+      // const { snake_id } = args.fields
+
+      const newGame = await db.Game.create({
+        ...args.fields,
+      })
+      return newGame
+
+      // // const game = await db.Game.findAll({
+      // //   order: [["id", "DESC"]],
+      // //   where: {
+      // //     snake_id,
+      // //   },
+      // // })
+
+      // if (!game) {
+      //   const newGame = await db.Game.create({
+      //     ...args.fields,
+      //   })
+      //   return newGame
+      // } else {
+      //   const updateGame = await db.Game.update(
+      //     { ...args.fields },
+      //     {
+      //       where: { id: game[0].id },
+      //     }
+      //   )
+      //   return updateGame
+      // }
+    },
+    playGame: async (parent: any, args: any, ctx: any) => {
+      console.log("resolver")
+
       const { snake_id } = args.fields
 
       const tvl = await getSnakeStats(snake_id)
@@ -65,10 +97,18 @@ const resolvers = {
       })
 
       if (!game) {
-        score = tvl - args.fields.score
+        score = -args.fields.score
       } else {
         score = game[0].score - args.fields.score
       }
+
+      // const updateGame = await db.Game.update(
+      //   { ...args.fields, score, start_time, tvl, confirmed: true },
+      //   {
+      //     where: { id: game[0].id },
+      //   }
+      // )
+      // return updateGame
 
       const newGame = await db.Game.create({
         ...args.fields,

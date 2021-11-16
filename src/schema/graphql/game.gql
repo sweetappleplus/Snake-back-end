@@ -33,6 +33,7 @@ extend type Query {
 
 extend type Mutation {
   createGame(fields: GameInput): Game
+  playGame(fields: GameInput): Game
   updateEndGame(fields: GameInput): Game
   updateConfirmed(fields: GameInput): Game
 }
