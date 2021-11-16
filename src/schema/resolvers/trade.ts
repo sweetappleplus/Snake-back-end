@@ -46,10 +46,13 @@ const resolvers = {
     createTrade: async (parent: any, args: any, ctx: any) => {
       const { idSellAsset, idBuyAsset } = args.fields
 
+      console.log("args.fields----", args.fields)
+
       const diff = checkForDifferent(idSellAsset, idBuyAsset)
       if (!diff) {
         const createTrade = await db.Trade.create({
           ...args.fields,
+          id_seller: args.fields.idSeller,
           createdAt: new Date().getTime().toString(),
         })
         return checkError(createTrade)
