@@ -12,7 +12,7 @@ type Game {
 
   r: String
   s: String
-  v: input
+  v: Int
 
   snake: Snake
 }
