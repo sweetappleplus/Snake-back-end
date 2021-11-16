@@ -14,7 +14,7 @@ const resolvers = {
         },
       })
 
-      return game[0]
+      return game
     },
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id } = args
@@ -79,15 +79,17 @@ const resolvers = {
       // }
     },
     playGame: async (parent: any, args: any, ctx: any) => {
-      console.log("resolver")
+      console.log("args.fields", args.fields)
 
       const { snake_id } = args.fields
 
-      const tvl = await getSnakeStats(snake_id)
-      console.log("tvl-----------------", tvl)
+      console.log("snake_id", snake_id)
+
+      // const tvl = await getSnakeStats(snake_id)
+      // console.log("tvl-----------------", tvl)
 
       const start_time = new Date()
-      let score = 0
+      let newScore = 0
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
@@ -96,10 +98,10 @@ const resolvers = {
         },
       })
 
-      if (!game) {
-        score = -args.fields.score
+      if (game.length === 0) {
+        newScore = 0 - args.fields.score
       } else {
-        score = game[0].score - args.fields.score
+        newScore = game[0].score - args.fields.score
       }
 
       // const updateGame = await db.Game.update(
@@ -113,8 +115,8 @@ const resolvers = {
       const newGame = await db.Game.create({
         ...args.fields,
         start_time,
-        score,
-        tvl,
+        score: newScore,
+        // tvl,
       })
       return newGame
     },

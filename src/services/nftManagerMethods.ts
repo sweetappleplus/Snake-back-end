@@ -87,7 +87,7 @@ async function parseSignature(signature) {
 
 export async function getSnakeStats(snakeId) {
   const stats = await NFTManager.methods.getSnakeStats(snakeId).call()
-  return stats.TVL
+  return stats.StakeAmount
 }
 
 // getSnakeTVL(snakeId).then((res) => console.log(res))
