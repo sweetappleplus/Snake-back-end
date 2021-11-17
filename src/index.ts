@@ -31,8 +31,8 @@ const config: Config = {
       console.log("disconected")
     },
   },
-  introspection: true,
-  playground: true,
+  introspection: false,
+  playground: false,
 }
 
 const server: ApolloServer = new ApolloServer(config)
