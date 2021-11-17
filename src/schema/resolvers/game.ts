@@ -16,7 +16,7 @@ const resolvers = {
       })
 
       if (game) {
-        let amount = (game[0].score * 10 ** 18).toString(16)
+        let amount = (game[0].score * 10 ** 18).toString()
 
         console.log("amount---", amount)
 
@@ -140,7 +140,7 @@ const resolvers = {
 
       const score = game[0].score + args.fields.score
 
-      let amount = (score * 10 ** 18).toString(16)
+      let amount = (score * 10 ** 18).toString()
 
       const signData = await getSignData(address, snake_id, amount)
 
@@ -177,7 +177,7 @@ const resolvers = {
 
       const score = game[0].score + args.fields.score - (0.01 * +tvl) / 10 ** 18
 
-      let amount = (score * 10 ** 18).toString(16)
+      let amount = (score * 10 ** 18).toString()
 
       const updateGame = await db.Game.update(
         { score, duration },
