@@ -30,7 +30,9 @@ const resolvers = {
           gameBalanceAmount
         )
 
-        const obj = [game[0], signData]
+        let newObj = { ...signData, gameBalanceAmount, tvlAmount }
+
+        const obj = [game[0], newObj]
 
         return obj
       }
