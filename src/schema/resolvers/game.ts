@@ -142,7 +142,7 @@ const resolvers = {
 
       const change_game_balance = score
 
-      const change_tvl = game[0].change_tvl + tvlPercent
+      const change_tvl = game[0].change_tvl - tvlPercent
 
       // let amount = (score * 10 ** 18).toString()
 
@@ -175,17 +175,11 @@ const resolvers = {
 
       const duration = endTime - game[0].start_time
 
-      const stats = await getSnakeStats(snake_id)
-
-      const tvl = stats.StakeAmount / 10 ** 18
-
-      const tvlPercent = 0.01 * tvl
-
       const score = game[0].score + args.fields.score
 
       const change_game_balance = score
 
-      const change_tvl = game[0].change_tvl + tvlPercent
+      const change_tvl = game[0].change_tvl
 
       const gameBalanceAmount = (score * 10 ** 18).toString()
 
@@ -199,7 +193,7 @@ const resolvers = {
       )
 
       const updateGame = await db.Game.update(
-        { score, duration, change_game_balance, change_tvl },
+        { score, duration, change_game_balance },
         {
           where: { id: game[0].id },
         }
