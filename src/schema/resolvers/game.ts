@@ -136,9 +136,9 @@ const resolvers = {
         },
       })
 
-      // const endTime: any = new Date()
+      const endTime: any = new Date()
 
-      // const duration = endTime - game[0].start_time
+      const duration = endTime - game[0].start_time
 
       const score = game[0].score + args.fields.score
 
@@ -149,7 +149,7 @@ const resolvers = {
       // let amount = (score * 10 ** 18).toString()
 
       const updateGame = await db.Game.update(
-        { score, change_tvl, change_game_balance },
+        { score, change_tvl, change_game_balance, duration },
         {
           where: { id: game[0].id },
         }
