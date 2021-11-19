@@ -1,26 +1,5 @@
 [
 	{
-		"inputs": [
-			{
-				"internalType": "address",
-				"name": "_stakingPool",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_router",
-				"type": "address"
-			},
-			{
-				"internalType": "address",
-				"name": "_snakeToken",
-				"type": "address"
-			}
-		],
-		"stateMutability": "nonpayable",
-		"type": "constructor"
-	},
-	{
 		"anonymous": false,
 		"inputs": [
 			{
@@ -361,6 +340,37 @@
 		"inputs": [
 			{
 				"indexed": true,
+				"internalType": "uint256",
+				"name": "snakeId",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "oldGameBalance",
+				"type": "uint256"
+			},
+			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "newGameBalance",
+				"type": "uint256"
+			},
+			{
+				"indexed": true,
+				"internalType": "address",
+				"name": "updater",
+				"type": "address"
+			}
+		],
+		"name": "UpdateGameBalance",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
+				"indexed": true,
 				"internalType": "address",
 				"name": "router",
 				"type": "address"
@@ -425,6 +435,11 @@
 						"internalType": "uint256",
 						"name": "Type",
 						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "DeathPoint",
+						"type": "uint256"
 					}
 				],
 				"indexed": false,
@@ -452,6 +467,11 @@
 					{
 						"internalType": "uint256",
 						"name": "Type",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "DeathPoint",
 						"type": "uint256"
 					}
 				],
@@ -502,6 +522,11 @@
 					},
 					{
 						"internalType": "uint256",
+						"name": "GameBalance",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
 						"name": "TimesFeeded",
 						"type": "uint256"
 					},
@@ -524,6 +549,11 @@
 						"internalType": "uint256",
 						"name": "TimesRateUpdated",
 						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "IsDead",
+						"type": "bool"
 					}
 				],
 				"indexed": true,
@@ -560,6 +590,11 @@
 					},
 					{
 						"internalType": "uint256",
+						"name": "GameBalance",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
 						"name": "TimesFeeded",
 						"type": "uint256"
 					},
@@ -582,6 +617,11 @@
 						"internalType": "uint256",
 						"name": "TimesRateUpdated",
 						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "IsDead",
+						"type": "bool"
 					}
 				],
 				"indexed": true,
@@ -654,6 +694,19 @@
 		"anonymous": false,
 		"inputs": [
 			{
+				"indexed": false,
+				"internalType": "uint256",
+				"name": "snakeId",
+				"type": "uint256"
+			}
+		],
+		"name": "UpdateStakeIsDead",
+		"type": "event"
+	},
+	{
+		"anonymous": false,
+		"inputs": [
+			{
 				"indexed": true,
 				"internalType": "uint256",
 				"name": "snakeId",
@@ -715,7 +768,7 @@
 	},
 	{
 		"inputs": [],
-		"name": "DOMAIN_SEPARATOR",
+		"name": "APPLY_GAME_RESULTS_TYPEHASH",
 		"outputs": [
 			{
 				"internalType": "bytes32",
@@ -728,7 +781,7 @@
 	},
 	{
 		"inputs": [],
-		"name": "UPDATE_STAKE_AMOUNT_TYPEHASH",
+		"name": "DOMAIN_SEPARATOR",
 		"outputs": [
 			{
 				"internalType": "bytes32",
@@ -782,6 +835,72 @@
 			}
 		],
 		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "snakeId",
+				"type": "uint256"
+			},
+			{
+				"internalType": "int256",
+				"name": "stakeAmount",
+				"type": "int256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "gameBalance",
+				"type": "uint256"
+			}
+		],
+		"name": "applyGameResults",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "snakeId",
+				"type": "uint256"
+			},
+			{
+				"internalType": "int256",
+				"name": "stakeAmount",
+				"type": "int256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "gameBalance",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "deadline",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint8",
+				"name": "v",
+				"type": "uint8"
+			},
+			{
+				"internalType": "bytes32",
+				"name": "r",
+				"type": "bytes32"
+			},
+			{
+				"internalType": "bytes32",
+				"name": "s",
+				"type": "bytes32"
+			}
+		],
+		"name": "applyGameResultsBySign",
+		"outputs": [],
+		"stateMutability": "nonpayable",
 		"type": "function"
 	},
 	{
@@ -1178,6 +1297,11 @@
 						"internalType": "uint256",
 						"name": "Type",
 						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "DeathPoint",
+						"type": "uint256"
 					}
 				],
 				"internalType": "struct SnakeStruct.Snake",
@@ -1227,6 +1351,11 @@
 					},
 					{
 						"internalType": "uint256",
+						"name": "GameBalance",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
 						"name": "TimesFeeded",
 						"type": "uint256"
 					},
@@ -1249,6 +1378,11 @@
 						"internalType": "uint256",
 						"name": "TimesRateUpdated",
 						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "IsDead",
+						"type": "bool"
 					}
 				],
 				"internalType": "struct SnakeStatsStruct.SnakeStats",
@@ -1292,6 +1426,29 @@
 			}
 		],
 		"name": "hatchEgg",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "address",
+				"name": "_stakingPool",
+				"type": "address"
+			},
+			{
+				"internalType": "address",
+				"name": "_router",
+				"type": "address"
+			},
+			{
+				"internalType": "address",
+				"name": "_snakeToken",
+				"type": "address"
+			}
+		],
+		"name": "initialize",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -1520,6 +1677,11 @@
 			},
 			{
 				"internalType": "uint256",
+				"name": "GameBalance",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
 				"name": "TimesFeeded",
 				"type": "uint256"
 			},
@@ -1542,6 +1704,11 @@
 				"internalType": "uint256",
 				"name": "TimesRateUpdated",
 				"type": "uint256"
+			},
+			{
+				"internalType": "bool",
+				"name": "IsDead",
+				"type": "bool"
 			}
 		],
 		"stateMutability": "view",
@@ -1588,6 +1755,11 @@
 			{
 				"internalType": "uint256",
 				"name": "Type",
+				"type": "uint256"
+			},
+			{
+				"internalType": "uint256",
+				"name": "DeathPoint",
 				"type": "uint256"
 			}
 		],
@@ -1938,6 +2110,11 @@
 						"internalType": "uint256",
 						"name": "Type",
 						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "DeathPoint",
+						"type": "uint256"
 					}
 				],
 				"internalType": "struct SnakeStruct.Snake",
@@ -1972,62 +2149,6 @@
 			}
 		],
 		"name": "updateSnakesNFT",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "uint256",
-				"name": "snakeId",
-				"type": "uint256"
-			},
-			{
-				"internalType": "int256",
-				"name": "amount",
-				"type": "int256"
-			}
-		],
-		"name": "updateStakeAmount",
-		"outputs": [],
-		"stateMutability": "nonpayable",
-		"type": "function"
-	},
-	{
-		"inputs": [
-			{
-				"internalType": "uint256",
-				"name": "snakeId",
-				"type": "uint256"
-			},
-			{
-				"internalType": "int256",
-				"name": "amount",
-				"type": "int256"
-			},
-			{
-				"internalType": "uint256",
-				"name": "deadline",
-				"type": "uint256"
-			},
-			{
-				"internalType": "uint8",
-				"name": "v",
-				"type": "uint8"
-			},
-			{
-				"internalType": "bytes32",
-				"name": "r",
-				"type": "bytes32"
-			},
-			{
-				"internalType": "bytes32",
-				"name": "s",
-				"type": "bytes32"
-			}
-		],
-		"name": "updateStakeAmountBySign",
 		"outputs": [],
 		"stateMutability": "nonpayable",
 		"type": "function"
@@ -2084,6 +2205,19 @@
 				"internalType": "bool",
 				"name": "",
 				"type": "bool"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "version",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
 			}
 		],
 		"stateMutability": "view",

@@ -28,5 +28,5 @@ extend type Query {
 }
 
 extend type Mutation {
-  createBuySnake(fields: SnakeShopInput!): SnakeShop
+  createBuySnake(fields: SnakeShopInput): SnakeShop
 }

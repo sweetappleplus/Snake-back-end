@@ -22,9 +22,20 @@ export default (sequelize: Model) => {
         defaultValue: 0,
         field: "bonus_score",
       },
+      game_balance: { type: DataType.FLOAT, field: "game_balance" },
+      change_game_balance: {
+        type: DataType.FLOAT,
+        defaultValue: 0,
+        field: "change_game_balance",
+      },
       start_time: { type: DataType.DATE, field: "start_time" },
       duration: { type: DataType.INTEGER, field: "duration" },
       tvl: { type: DataType.FLOAT, field: "tvl" },
+      change_tvl: {
+        type: DataType.FLOAT,
+        defaultValue: 0,
+        field: "change_tvl",
+      },
       confirmed: {
         type: DataType.BOOLEAN,
         defaultValue: false,
