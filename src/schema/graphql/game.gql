@@ -4,9 +4,12 @@ type Game {
   snake_id: String
   score: Float
   bonus_score: Float
+  game_balance: Float
+  change_game_balance: Float
   start_time: Date
   duration: Int
   tvl: Float
+  change_tvl: Float
   confirmed: Boolean
   hash: String
 
@@ -14,7 +17,8 @@ type Game {
   s: String
   v: Int
 
-  amount: String
+  tvlAmount: String
+  gameBalanceAmount: String
 
   snake: Snake
 }
@@ -24,9 +28,12 @@ input GameInput {
   snake_id: String
   score: Float
   bonus_score: Float
+  game_balance: Float
+  change_game_balance: Float
   start_time: Date
   duration: Int
   tvl: Float
+  change_tvl: Float
   confirmed: Boolean
   hash: String
 
@@ -34,7 +41,8 @@ input GameInput {
   s: String
   v: Int
 
-  amount: String
+  tvlAmount: String
+  gameBalanceAmount: String
 }
 
 extend type Query {
@@ -48,5 +56,5 @@ extend type Mutation {
   playGame(fields: GameInput): Game
   updateEndGame(fields: GameInput): [Game]
   updateConfirmed(fields: GameInput): Game
-  updateGameOver(fields: GameInput): [Game]
+  updateGameOver(fields: GameInput): Game
 }

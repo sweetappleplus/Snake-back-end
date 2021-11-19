@@ -6,15 +6,15 @@ import * as ethSignUtil from "eth-sig-util"
 import NFTManagerABI from "../const/abi/nftManagerABI.json"
 
 const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
-const providerUrl = "https://data-seed-prebsc-1-s1.binance.org:8545/"
+const providerUrl = "https://data-seed-prebsc-1-s3.binance.org:8545/"
 const web3 = new Web3(providerUrl)
 
-const NFTManagerAddress = "0xb1133A7A9B2Da2EE02b03B99D516E9d1Ce3C11dC"
+const NFTManagerAddress = "0x8D925663993e3C1D21ce4cE931a7E153d5d193e6"
 
 const NFTManager = new web3.eth.Contract(NFTManagerABI, NFTManagerAddress)
 
 // function applyGameResultsBySign(uint snakeId, int stakeAmount, uint gameBalance, uint256 deadline, uint8 v, bytes32 r, bytes32 s)
-//-------
+
 export async function getSignData(address, snakeId, stakeAmount, gameBalance) {
   const chainId = await web3.eth.net.getId()
   const nonce = await NFTManager.methods.nonces(address).call()
@@ -32,9 +32,10 @@ export async function getSignData(address, snakeId, stakeAmount, gameBalance) {
     verifyingContract: NFTManagerAddress,
   }
 
-  const UpdateStakeAmountBySign = [
+  const ApplyGameResultsBySign = [
     { name: "snakeId", type: "uint" },
-    { name: "amount", type: "int" },
+    { name: "stakeAmount", type: "int" },
+    { name: "gameBalance", type: "uint" },
     { name: "nonce", type: "uint256" },
     { name: "deadline", type: "uint256" },
   ]
@@ -42,7 +43,8 @@ export async function getSignData(address, snakeId, stakeAmount, gameBalance) {
 
   const message = {
     snakeId,
-    amount,
+    stakeAmount,
+    gameBalance,
     nonce,
     deadline: "2000000000",
   }
@@ -50,10 +52,10 @@ export async function getSignData(address, snakeId, stakeAmount, gameBalance) {
   const rawData = {
     types: {
       EIP712Domain,
-      UpdateStakeAmountBySign,
+      ApplyGameResultsBySign,
     },
     domain,
-    primaryType: "UpdateStakeAmountBySign",
+    primaryType: "ApplyGameResultsBySign",
     message,
   }
 
@@ -89,7 +91,7 @@ async function parseSignature(signature) {
 
 export async function getSnakeStats(snakeId) {
   const stats = await NFTManager.methods.getSnakeStats(snakeId).call()
-  return stats.StakeAmount
+  return stats
 }
 
 // getSnakeTVL(snakeId).then((res) => console.log(res))
