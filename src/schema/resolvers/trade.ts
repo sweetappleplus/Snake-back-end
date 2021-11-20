@@ -65,7 +65,7 @@ const resolvers = {
       const { idSellAsset, idBuyAsset } = args.fields
 
       const trade = await db.Trade.findByPk(id, {
-        include: ["personSend", "personNotify", "sellAsset", "buyAsset"],
+        include: ["personSend", "sellAsset", "buyAsset"],
       })
 
       const { idSellAsset: idSellAssetTrade, idBuyAsset: idBuyAssetTrade } =
