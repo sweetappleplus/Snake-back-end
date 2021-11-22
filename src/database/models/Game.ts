@@ -16,7 +16,7 @@ export default (sequelize: Model) => {
       },
       address: { type: DataType.STRING, field: "address" },
       snake_id: { type: DataType.STRING, field: "snake_id" },
-      chainId: { type: DataType.INTEGER, field: "chain_id" },
+      chainId: { type: DataType.INTEGER, field: "chainId" },
       score: { type: DataType.FLOAT, defaultValue: 0, field: "score" },
       bonus_score: {
         type: DataType.FLOAT,
