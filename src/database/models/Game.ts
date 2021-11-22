@@ -16,6 +16,7 @@ export default (sequelize: Model) => {
       },
       address: { type: DataType.STRING, field: "address" },
       snake_id: { type: DataType.STRING, field: "snake_id" },
+      chainId: { type: DataType.INTEGER, field: "chain_id" },
       score: { type: DataType.FLOAT, defaultValue: 0, field: "score" },
       bonus_score: {
         type: DataType.FLOAT,
@@ -48,6 +49,10 @@ export default (sequelize: Model) => {
       // timestamps: false,
     }
   )
+
+  Game.associate = function (models: any) {
+    Game.belongsTo(models.Chain, { foreignKey: "chainId", as: "chain" })
+  }
 
   // Game.associate = function (models: any) {
   //   Game.belongsTo(models.Snake, {

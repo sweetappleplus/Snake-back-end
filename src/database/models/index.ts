@@ -10,10 +10,7 @@ import Chain from "./Chain"
 import SnakeShop from "./SnakeShop"
 import StartBlock from "./StartBlock"
 import { runCodesGeneration, run, cron } from "../../services/cron"
-import {
-  fillBloggersTable,
-  fillSystemTables,
-} from "../../services/fillSystemTables"
+import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
 import Asset from "./Asset"
 import Advert from "./Advert"
 import Trade from "./Trade"

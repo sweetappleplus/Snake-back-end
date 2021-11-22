@@ -2,6 +2,7 @@ type Game {
   id: Int
   address: String
   snake_id: String
+  chainId: Int
   score: Float
   bonus_score: Float
   game_balance: Float
@@ -26,6 +27,7 @@ type Game {
 input GameInput {
   address: String
   snake_id: String
+  chainId: Int
   score: Float
   bonus_score: Float
   game_balance: Float
@@ -46,7 +48,7 @@ input GameInput {
 }
 
 extend type Query {
-  getLastGameState(address: String!, snake_id: String!): [Game]
+  getLastGameState(address: String!, snake_id: String!, chain_id: Int!): [Game]
   gamesQuantityByUserSnake(address: String!, snake_id: String!): [Game]
   gamesQuantityBySnake(snake_id: String!): [Game]
 }

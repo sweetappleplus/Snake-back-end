@@ -6,29 +6,22 @@ import { getSignData } from "../../services/nftManagerMethods"
 const resolvers = {
   Query: {
     getLastGameState: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, address } = args
+      const { address, snake_id, chainId } = args
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
         where: {
           snake_id,
+          chainId,
         },
       })
 
       if (game) {
-        const gameBalanceAmount = (
-          game[0].change_game_balance *
-          10 ** 18
-        ).toString()
+        const gameBalanceAmount = (game[0].change_game_balance * 10 ** 18).toString()
 
         const tvlAmount = (game[0].change_tvl * 10 ** 18).toString()
 
-        const signData = await getSignData(
-          address,
-          snake_id,
-          tvlAmount,
-          gameBalanceAmount
-        )
+        const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
 
         let newObj = { ...signData, gameBalanceAmount, tvlAmount }
 
@@ -121,7 +114,7 @@ const resolvers = {
       // return newGame
     },
     updateGameOver: async (parent: any, args: any, ctx: any) => {
-      const { address, snake_id } = args.fields
+      const { snake_id, chainId } = args.fields
 
       const stats = await getSnakeStats(snake_id)
 
@@ -133,6 +126,7 @@ const resolvers = {
         order: [["id", "DESC"]],
         where: {
           snake_id,
+          chainId,
         },
       })
 
@@ -164,12 +158,13 @@ const resolvers = {
       return updateGame
     },
     updateEndGame: async (parent: any, args: any, ctx: any) => {
-      const { address, snake_id } = args.fields
+      const { address, snake_id, chainId } = args.fields
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
         where: {
           snake_id,
+          chainId,
         },
       })
 
@@ -187,12 +182,7 @@ const resolvers = {
 
       const tvlAmount = (change_tvl * 10 ** 18).toString()
 
-      const signData = await getSignData(
-        address,
-        snake_id,
-        tvlAmount,
-        gameBalanceAmount
-      )
+      const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
 
       const updateGame = await db.Game.update(
         { score, duration, change_game_balance },
@@ -209,12 +199,13 @@ const resolvers = {
     },
 
     updateConfirmed: async (parent: any, args: any, ctx: any) => {
-      const { snake_id } = args.fields
+      const { snake_id, chainId } = args.fields
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
         where: {
           snake_id,
+          chainId,
         },
       })
 

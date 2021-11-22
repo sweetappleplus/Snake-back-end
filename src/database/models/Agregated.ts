@@ -16,6 +16,7 @@ export default (sequelize: Model) => {
       },
       time: { type: DataType.DATE, field: "time" },
       totalSnakeAmount: { type: DataType.INTEGER, field: "totalSnakeAmount" },
+      totalScore: { type: DataType.INTEGER, field: "totalScore" },
       chainId: { type: DataType.INTEGER, field: "chainId" },
     },
     {

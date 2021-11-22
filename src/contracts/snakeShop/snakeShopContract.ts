@@ -1,19 +1,19 @@
 //@ts-nocheck
 import Web3 from "web3"
 import { networks } from "../../const/CONST"
-import snakeShopABI from "./snakeShopABI.json"
+import snakeShopABI from "./snakeEggsShopABI.json"
 
 const BSC_MAIN = new Web3(networks.bsc_main)
 const BSC_TEST = new Web3(networks.bsc_test)
 
 export const snakeShopContractTest = new BSC_TEST.eth.Contract(
   snakeShopABI,
-  "0x807863BFBb44fCbF74a4d5866dE2D1074a2f53E7"
+  "0x68F1e41a944696c9CdBb00ba114838fA14Fa4676"
 )
 
 export const snakeShopContractMain = new BSC_MAIN.eth.Contract(
   snakeShopABI,
-  "0x807863BFBb44fCbF74a4d5866dE2D1074a2f53E7"
+  "0x68F1e41a944696c9CdBb00ba114838fA14Fa4676"
 )
 
 export const snakeShopContracts = [
@@ -23,7 +23,7 @@ export const snakeShopContracts = [
     snakeShopContractTest,
     contractTitle: "snakeShopContractTest",
     event: "BuySnake",
-    startBlock: 13740000,
+    startBlock: 14225233,
   },
   {
     BSC_MAIN,
