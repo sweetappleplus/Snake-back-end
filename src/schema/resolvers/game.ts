@@ -37,7 +37,7 @@ const resolvers = {
 
       const startDay = new Date().setHours(0, 0, 0, 0)
 
-      const games = await db.Game.findAll({
+      const dailyGames = await db.Game.findAll({
         where: {
           address,
           snake_id,
@@ -45,9 +45,19 @@ const resolvers = {
         },
       })
 
-      const totalGamesPlayed = games.length
+      const dailyGamesPlayed = dailyGames.length
 
-      return { address, snake_id, totalGamesPlayed }
+      const totalGames = await db.Game.findAll({
+        where: {
+          address,
+          snake_id,
+          start_time: { [Op.gte]: startDay },
+        },
+      })
+
+      const totalGamesPlayed = totalGames.length
+
+      return { address, snake_id, dailyGamesPlayed, totalGamesPlayed }
     },
     gamesQuantityBySnake: async (parent: any, args: any, ctx: any) => {
       const { snake_id } = args

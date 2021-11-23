@@ -20,6 +20,7 @@ type Game {
 
   tvlAmount: String
   gameBalanceAmount: String
+  dailyGamesPlayed: Int
   totalGamesPlayed: Int
 
   snake: Snake
@@ -46,6 +47,7 @@ input GameInput {
 
   tvlAmount: String
   gameBalanceAmount: String
+  dailyGamesPlayed: Int
   totalGamesPlayed: Int
 }
 
