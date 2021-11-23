@@ -13,6 +13,7 @@ type Trade {
   idTradeContract: Int
   statusTrade: String
   chainId: Int!
+  createdAt: String
 
   personSend: User
   personNotify: User

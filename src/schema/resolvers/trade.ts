@@ -53,7 +53,7 @@ const resolvers = {
         const createTrade = await db.Trade.create({
           ...args.fields,
           id_seller: args.fields.idSeller,
-          createdAt: new Date().getTime().toString(),
+          createdAt: args.fields.deadline,
         })
         return checkError(createTrade)
       } else {
