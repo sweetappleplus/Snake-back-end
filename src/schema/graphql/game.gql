@@ -20,6 +20,7 @@ type Game {
 
   tvlAmount: String
   gameBalanceAmount: String
+  totalGamesPlayed: Int
 
   snake: Snake
 }
@@ -45,12 +46,13 @@ input GameInput {
 
   tvlAmount: String
   gameBalanceAmount: String
+  totalGamesPlayed: Int
 }
 
 extend type Query {
   getLastGameState(address: String!, snake_id: String!, chainId: Int!): [Game]
-  gamesQuantityByUserSnake(address: String!, snake_id: String!): [Game]
-  gamesQuantityBySnake(snake_id: String!): [Game]
+  gamesQuantityByUserSnake(address: String!, snake_id: String!): Game
+  gamesQuantityBySnake(snake_id: String!): Game
 }
 
 extend type Mutation {

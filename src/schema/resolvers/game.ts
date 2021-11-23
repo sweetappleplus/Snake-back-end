@@ -35,25 +35,35 @@ const resolvers = {
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id } = args
 
+      const startDay = new Date().setHours(0, 0, 0, 0)
+
       const games = await db.Game.findAll({
         where: {
           address,
           snake_id,
+          start_time: { [Op.gte]: startDay },
         },
       })
 
-      return games.length
+      const totalGamesPlayed = games.length
+
+      return { address, snake_id, totalGamesPlayed }
     },
     gamesQuantityBySnake: async (parent: any, args: any, ctx: any) => {
       const { snake_id } = args
 
+      const today = new Date().setHours(0, 0, 0, 0)
+
       const games = await db.Game.findAll({
         where: {
           snake_id,
+          start_time: { [Op.gte]: today },
         },
       })
 
-      return games.length
+      const totalGamesPlayed = games.length
+
+      return { snake_id, totalGamesPlayed }
     },
   },
 
@@ -62,6 +72,9 @@ const resolvers = {
       const { snake_id } = args.fields
 
       const start_time = new Date()
+
+      console.log("start_time", start_time)
+
       // let newBalance = 0
 
       const stats = await getSnakeStats(snake_id)
