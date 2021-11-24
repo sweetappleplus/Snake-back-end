@@ -70,7 +70,7 @@ export async function getSignData(address, snakeId, stakeAmount, gameBalance) {
   let s = ethUtil.bufferToHex(signature.s)
   let v = signature.v
 
-  console.log("========", { r, s, v, nonce })
+  // console.log("========", { r, s, v, nonce })
 
   return {
     r,

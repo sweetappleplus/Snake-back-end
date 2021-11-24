@@ -45,7 +45,7 @@ const resolvers = {
             const updateGame = await db.Game.update(
               { confirmed: 1 },
               {
-                where: { id: game[0].id },
+                where: { id: game[0].dataValues.id },
               }
             )
 
@@ -55,7 +55,7 @@ const resolvers = {
           const updateGame = await db.Game.update(
             { confirmed: 2 },
             {
-              where: { id: game[0].id },
+              where: { id: game[0].dataValues.id },
             }
           )
 
@@ -189,20 +189,22 @@ const resolvers = {
         },
       })
 
+      console.log("updateGameOver[0]", game[0])
+
       const endTime: any = new Date()
 
-      const duration = endTime - game[0].start_time
+      const duration = endTime - game[0].dataValues.start_time
 
-      const score = game[0].score + args.fields.score
+      const score = game[0].dataValues.score + args.fields.score
 
       const change_game_balance = score
 
-      const change_tvl = game[0].change_tvl + tvlPercent
+      const change_tvl = game[0].dataValues.change_tvl + tvlPercent
 
       const updateGame = await db.Game.update(
         { score, change_tvl, change_game_balance, duration },
         {
-          where: { id: game[0].id },
+          where: { id: game[0].dataValues.id },
         }
       )
 
@@ -225,15 +227,17 @@ const resolvers = {
         },
       })
 
+      console.log("updateEndGame[0]", game[0])
+
       const endTime: any = new Date()
 
-      const duration = endTime - game[0].start_time
+      const duration = endTime - game[0].dataValues.start_time
 
-      const score = game[0].score + args.fields.score
+      const score = game[0].dataValues.score + args.fields.score
 
       const change_game_balance = score
 
-      const change_tvl = game[0].change_tvl
+      const change_tvl = game[0].dataValues.change_tvl
 
       const gameBalanceAmount = (score * 10 ** 18).toString()
 
@@ -246,7 +250,7 @@ const resolvers = {
       const updateGame = await db.Game.update(
         { score, duration, change_game_balance, nonce },
         {
-          where: { id: game[0].id },
+          where: { id: game[0].dataValues.id },
         }
       )
 
@@ -272,7 +276,7 @@ const resolvers = {
       const updateGame = await db.Game.update(
         { confirmed: 1 },
         {
-          where: { id: game[0].id },
+          where: { id: game[0].dataValues.id },
         }
       )
       return updateGame
@@ -293,7 +297,7 @@ const resolvers = {
       const updateGame = await db.Game.update(
         { confirmed: 2 },
         {
-          where: { id: game[0].id },
+          where: { id: game[0].dataValues.id },
         }
       )
       return updateGame
