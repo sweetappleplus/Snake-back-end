@@ -35,7 +35,7 @@ const resolvers = {
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id } = args
 
-      const startDay = new Date().setHours(0, 0, 0, 0)
+      const startDay = new Date().setUTCHours(0, 0, 0, 0)
 
       const dailyGames = await db.Game.findAll({
         where: {
@@ -61,7 +61,7 @@ const resolvers = {
     gamesQuantityBySnake: async (parent: any, args: any, ctx: any) => {
       const { snake_id } = args
 
-      const startDay = new Date().setHours(0, 0, 0, 0)
+      const startDay = new Date().setUTCHours(0, 0, 0, 0)
 
       const dailyGames = await db.Game.findAll({
         where: {
@@ -214,8 +214,10 @@ const resolvers = {
 
       const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
 
+      const nonce = signData.nonce
+
       const updateGame = await db.Game.update(
-        { score, duration, change_game_balance },
+        { score, duration, change_game_balance, nonce },
         {
           where: { id: game[0].id },
         }

@@ -42,7 +42,7 @@ export default (sequelize: Model) => {
         defaultValue: false,
         field: "confirmed",
       },
-      hash: { type: DataType.STRING, field: "hash" },
+      nonce: { type: DataType.INTEGER, defaultValue: 0, field: "nonce" },
     },
     {
       tableName: "game",

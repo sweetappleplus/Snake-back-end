@@ -74,6 +74,7 @@ export async function getSignData(address, snakeId, stakeAmount, gameBalance) {
     r,
     s,
     v,
+    nonce,
   }
 }
 
@@ -115,14 +116,7 @@ export async function getSnakeStats(snakeId) {
 // test function
 async function callBySign(address, snakeId, TVL, v, r, s) {
   const chainId = await web3.eth.net.getId()
-  const tx = await NFTManager.methods.updateStakeAmountBySign(
-    snakeId,
-    TVL,
-    "2000000000" /*deadline*/,
-    v,
-    r,
-    s
-  )
+  const tx = await NFTManager.methods.updateStakeAmountBySign(snakeId, TVL, "2000000000" /*deadline*/, v, r, s)
   const gas = await tx.estimateGas({ from: address })
   const gasPrice = await web3.eth.getGasPrice()
   const data = tx.encodeABI()

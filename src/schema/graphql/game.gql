@@ -12,7 +12,7 @@ type Game {
   tvl: Float
   change_tvl: Float
   confirmed: Boolean
-  hash: String
+  nonce: Int
 
   r: String
   s: String
@@ -39,7 +39,7 @@ input GameInput {
   tvl: Float
   change_tvl: Float
   confirmed: Boolean
-  hash: String
+  nonce: Int
 
   r: String
   s: String

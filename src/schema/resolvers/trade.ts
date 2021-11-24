@@ -53,7 +53,7 @@ const resolvers = {
         const createTrade = await db.Trade.create({
           ...args.fields,
           id_seller: args.fields.idSeller,
-          createdAt: args.fields.deadline,
+          createdAt: new Date().getTime().toString(),
         })
         return checkError(createTrade)
       } else {
@@ -68,17 +68,12 @@ const resolvers = {
         include: ["personSend", "sellAsset", "buyAsset"],
       })
 
-      const { idSellAsset: idSellAssetTrade, idBuyAsset: idBuyAssetTrade } =
-        trade.dataValues
+      const { idSellAsset: idSellAssetTrade, idBuyAsset: idBuyAssetTrade } = trade.dataValues
       const idAssets = [idSellAssetTrade, idBuyAssetTrade]
 
       let diff =
-        idBuyAsset === undefined || idBuyAsset === undefined
-          ? false
-          : checkForDifferent(idSellAsset, idBuyAsset)
-      diff = idAssets.includes(idSellAsset)
-        ? false
-        : idAssets.includes(idBuyAsset)
+        idBuyAsset === undefined || idBuyAsset === undefined ? false : checkForDifferent(idSellAsset, idBuyAsset)
+      diff = idAssets.includes(idSellAsset) ? false : idAssets.includes(idBuyAsset)
 
       if (!diff) {
         const newTrade = await db.Trade.update(

@@ -13,7 +13,6 @@ type Trade {
   idTradeContract: Int
   statusTrade: String
   chainId: Int!
-  createdAt: String
 
   personSend: User
   personNotify: User
@@ -39,8 +38,7 @@ input TradeInput {
 }
 
 extend type Query {
-  listTrades(idPerson: Int, chainId: Int!, idSeller: Int): [Trade]
-    @auth(requires: UNKNOWN)
+  listTrades(idPerson: Int, chainId: Int!, idSeller: Int): [Trade] @auth(requires: UNKNOWN)
   getTrade(id: Int!): Trade @auth(requires: UNKNOWN)
 }
 
