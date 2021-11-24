@@ -34,7 +34,7 @@ export async function getSignData(address, snakeId, stakeAmount, gameBalance) {
 
   const ApplyGameResultsBySign = [
     { name: "snakeId", type: "uint" },
-    { name: "stakeAmount", type: "int" },
+    { name: "stakeAmount", type: "uint" },
     { name: "gameBalance", type: "uint" },
     { name: "nonce", type: "uint256" },
     { name: "deadline", type: "uint256" },
@@ -70,6 +70,8 @@ export async function getSignData(address, snakeId, stakeAmount, gameBalance) {
   let s = ethUtil.bufferToHex(signature.s)
   let v = signature.v
 
+  console.log("========", { r, s, v, nonce })
+
   return {
     r,
     s,
@@ -97,26 +99,32 @@ export async function getSnakeStats(snakeId) {
 
 // getSnakeTVL(snakeId).then((res) => console.log(res))
 
-// getSignData(
-//   "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
-//   "8",
-//   "10000000000000000000"
-// ).then((res) =>
-//   callBySign(
-//     "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
-//     "8",
-//     "10000000000000000000",
-//     res.v,
-//     res.r,
-//     res.s
-//   ).then(console.log)
+// getSignData("0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66", "2", "10000000000000000000", "100000000000000000000").then(
+//   (res) =>
+//     callBySign(
+//       "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
+//       "2",
+//       "10000000000000000000",
+//       "100000000000000000000",
+//       res.v,
+//       res.r,
+//       res.s
+//     ).then(console.log)
 // )
 
 //----------------------------------------------------------------
 // test function
-async function callBySign(address, snakeId, TVL, v, r, s) {
+async function callBySign(address, snakeId, TVL, gameBalance, v, r, s) {
   const chainId = await web3.eth.net.getId()
-  const tx = await NFTManager.methods.updateStakeAmountBySign(snakeId, TVL, "2000000000" /*deadline*/, v, r, s)
+  const tx = await NFTManager.methods.applyGameResultsBySign(
+    snakeId,
+    TVL,
+    gameBalance,
+    "2000000000" /*deadline*/,
+    v,
+    r,
+    s
+  )
   const gas = await tx.estimateGas({ from: address })
   const gasPrice = await web3.eth.getGasPrice()
   const data = tx.encodeABI()

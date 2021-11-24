@@ -20,10 +20,6 @@ const resolvers = {
       if (game) {
         const currentSnakeOwner = await getCurrentSnakeOwner(snake_id)
 
-        console.log(currentSnakeOwner)
-
-        console.log("==========game[0]", game[0])
-
         if (currentSnakeOwner.toLowerCase() === address.toLowerCase()) {
           const gameBalanceAmount = (game[0].dataValues.change_game_balance * 10 ** 18).toString()
 
@@ -33,30 +29,37 @@ const resolvers = {
 
           const currentContractNonce = signData.nonce
 
-          console.log("currentContractNonce", currentContractNonce)
+          // console.log("currentContractNonce", currentContractNonce)
 
           const dbNonce = game[0]?.dataValues?.nonce
 
-          console.log("dbNonce", dbNonce)
+          // console.log("dbNonce", dbNonce)
 
           if (dbNonce !== currentContractNonce) {
-            const updateGame = await db.Game.update(
-              { confirmed: 2 },
-              {
-                where: { id: game[0].id },
-              }
-            )
-
-            console.log(updateGame)
-
-            return updateGame
-          } else {
             let newObj = { ...signData, gameBalanceAmount, tvlAmount }
 
             const obj = [game[0].dataValues, newObj]
 
             return obj
+          } else {
+            const updateGame = await db.Game.update(
+              { confirmed: 1 },
+              {
+                where: { id: game[0].id },
+              }
+            )
+
+            return updateGame
           }
+        } else {
+          const updateGame = await db.Game.update(
+            { confirmed: 2 },
+            {
+              where: { id: game[0].id },
+            }
+          )
+
+          return updateGame
         }
       }
 
