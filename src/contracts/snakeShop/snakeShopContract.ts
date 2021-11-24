@@ -8,12 +8,12 @@ const BSC_TEST = new Web3(networks.bsc_test)
 
 export const snakeShopContractTest = new BSC_TEST.eth.Contract(
   snakeShopABI,
-  "0x68F1e41a944696c9CdBb00ba114838fA14Fa4676"
+  "0xf5f15185da30607ccc680A6743a1A4B636f357D4"
 )
 
 export const snakeShopContractMain = new BSC_MAIN.eth.Contract(
   snakeShopABI,
-  "0x68F1e41a944696c9CdBb00ba114838fA14Fa4676"
+  "0xf5f15185da30607ccc680A6743a1A4B636f357D4"
 )
 
 export const snakeShopContracts = [

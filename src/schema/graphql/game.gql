@@ -11,8 +11,8 @@ type Game {
   duration: Int
   tvl: Float
   change_tvl: Float
-  confirmed: Boolean
   nonce: Int
+  confirmed: Int
 
   r: String
   s: String
@@ -38,8 +38,8 @@ input GameInput {
   duration: Int
   tvl: Float
   change_tvl: Float
-  confirmed: Boolean
   nonce: Int
+  confirmed: Int
 
   r: String
   s: String
@@ -62,5 +62,6 @@ extend type Mutation {
   playGame(fields: GameInput): Game
   updateEndGame(fields: GameInput): [Game]
   updateConfirmed(fields: GameInput): Game
+  updateOwnerConfirmed(fields: GameInput): Game
   updateGameOver(fields: GameInput): Game
 }

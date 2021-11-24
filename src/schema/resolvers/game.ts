@@ -2,6 +2,7 @@ import { Op } from "sequelize"
 import db from "../../database/models"
 import { getSnakeStats } from "../../services/nftManagerMethods"
 import { getSignData } from "../../services/nftManagerMethods"
+import { getCurrentSnakeOwner } from "../../services/snakeNftMethods"
 
 const resolvers = {
   Query: {
@@ -11,23 +12,52 @@ const resolvers = {
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
         where: {
-          snake_id,
+          address,
           chainId,
         },
       })
 
       if (game) {
-        const gameBalanceAmount = (game[0].change_game_balance * 10 ** 18).toString()
+        const currentSnakeOwner = await getCurrentSnakeOwner(snake_id)
 
-        const tvlAmount = (game[0].change_tvl * 10 ** 18).toString()
+        console.log(currentSnakeOwner)
 
-        const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
+        console.log("==========game[0]", game[0])
 
-        let newObj = { ...signData, gameBalanceAmount, tvlAmount }
+        if (currentSnakeOwner.toLowerCase() === address.toLowerCase()) {
+          const gameBalanceAmount = (game[0].dataValues.change_game_balance * 10 ** 18).toString()
 
-        const obj = [game[0], newObj]
+          const tvlAmount = (game[0].dataValues.change_tvl * 10 ** 18).toString()
 
-        return obj
+          const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
+
+          const currentContractNonce = signData.nonce
+
+          console.log("currentContractNonce", currentContractNonce)
+
+          const dbNonce = game[0]?.dataValues?.nonce
+
+          console.log("dbNonce", dbNonce)
+
+          if (dbNonce !== currentContractNonce) {
+            const updateGame = await db.Game.update(
+              { confirmed: 2 },
+              {
+                where: { id: game[0].id },
+              }
+            )
+
+            console.log(updateGame)
+
+            return updateGame
+          } else {
+            let newObj = { ...signData, gameBalanceAmount, tvlAmount }
+
+            const obj = [game[0].dataValues, newObj]
+
+            return obj
+          }
+        }
       }
 
       return game
@@ -89,10 +119,6 @@ const resolvers = {
       const { snake_id } = args.fields
 
       const start_time = new Date()
-
-      console.log("start_time", start_time)
-
-      // let newBalance = 0
 
       const stats = await getSnakeStats(snake_id)
 
@@ -168,9 +194,7 @@ const resolvers = {
 
       const change_game_balance = score
 
-      const change_tvl = game[0].change_tvl - tvlPercent
-
-      // let amount = (score * 10 ** 18).toString()
+      const change_tvl = game[0].change_tvl + tvlPercent
 
       const updateGame = await db.Game.update(
         { score, change_tvl, change_game_balance, duration },
@@ -231,18 +255,40 @@ const resolvers = {
     },
 
     updateConfirmed: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, chainId } = args.fields
+      const { address, snake_id, chainId } = args.fields
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
         where: {
+          address,
           snake_id,
           chainId,
         },
       })
 
       const updateGame = await db.Game.update(
-        { confirmed: true },
+        { confirmed: 1 },
+        {
+          where: { id: game[0].id },
+        }
+      )
+      return updateGame
+    },
+
+    updateOwnerConfirmed: async (parent: any, args: any, ctx: any) => {
+      const { address, snake_id, chainId } = args.fields
+
+      const game = await db.Game.findAll({
+        order: [["id", "DESC"]],
+        where: {
+          address,
+          snake_id,
+          chainId,
+        },
+      })
+
+      const updateGame = await db.Game.update(
+        { confirmed: 2 },
         {
           where: { id: game[0].id },
         }

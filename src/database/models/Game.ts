@@ -37,12 +37,12 @@ export default (sequelize: Model) => {
         defaultValue: 0,
         field: "change_tvl",
       },
+      nonce: { type: DataType.INTEGER, defaultValue: 0, field: "nonce" },
       confirmed: {
-        type: DataType.BOOLEAN,
-        defaultValue: false,
+        type: DataType.INTEGER,
+        defaultValue: 0,
         field: "confirmed",
       },
-      nonce: { type: DataType.INTEGER, defaultValue: 0, field: "nonce" },
     },
     {
       tableName: "game",

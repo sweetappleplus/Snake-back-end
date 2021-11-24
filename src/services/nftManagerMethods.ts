@@ -9,7 +9,7 @@ const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
 const providerUrl = "https://data-seed-prebsc-1-s3.binance.org:8545/"
 const web3 = new Web3(providerUrl)
 
-const NFTManagerAddress = "0x8D925663993e3C1D21ce4cE931a7E153d5d193e6"
+const NFTManagerAddress = "0x7aB5871cb6cde120EE9A1901830A09414C516c48"
 
 const NFTManager = new web3.eth.Contract(NFTManagerABI, NFTManagerAddress)
 
@@ -17,7 +17,7 @@ const NFTManager = new web3.eth.Contract(NFTManagerABI, NFTManagerAddress)
 
 export async function getSignData(address, snakeId, stakeAmount, gameBalance) {
   const chainId = await web3.eth.net.getId()
-  const nonce = await NFTManager.methods.nonces(address).call()
+  const nonce = await NFTManager.methods.applyGameResultsNonces(address).call()
   const EIP712Domain = [
     { name: "name", type: "string" },
     { name: "version", type: "string" },
