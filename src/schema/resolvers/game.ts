@@ -18,52 +18,59 @@ const resolvers = {
       })
 
       if (game) {
-        const currentSnakeOwner = await getCurrentSnakeOwner(snake_id)
+        if (game[0].dataValues.confirmed === 0) {
+          console.log("not confirmed")
 
-        if (currentSnakeOwner.toLowerCase() === address.toLowerCase()) {
-          const gameBalanceAmount = "0x" + (game[0].dataValues.change_game_balance * 10 ** 18).toString(16)
+          const currentSnakeOwner = await getCurrentSnakeOwner(snake_id)
 
-          const tvlAmount = "0x" + (game[0].dataValues.change_tvl * 10 ** 18).toString(16)
+          if (currentSnakeOwner.toLowerCase() === address.toLowerCase()) {
+            const gameBalanceAmount = "0x" + (game[0].dataValues.change_game_balance * 10 ** 18).toString(16)
 
-          const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
+            const tvlAmount = "0x" + (game[0].dataValues.change_tvl * 10 ** 18).toString(16)
 
-          const currentContractNonce = signData.nonce
+            const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
 
-          // console.log("currentContractNonce", currentContractNonce)
+            const currentContractNonce = signData.nonce
 
-          const dbNonce = game[0]?.dataValues?.nonce
+            // console.log("currentContractNonce", currentContractNonce)
 
-          // console.log("dbNonce", dbNonce)
+            const dbNonce = game[0]?.dataValues?.nonce
 
-          if (dbNonce !== currentContractNonce) {
-            let newObj = { ...signData, gameBalanceAmount, tvlAmount }
+            // console.log("dbNonce", dbNonce)
 
-            const obj = [game[0].dataValues, newObj]
+            if (dbNonce !== currentContractNonce) {
+              let newObj = { ...signData, gameBalanceAmount, tvlAmount }
 
-            return obj
+              const obj = [game[0].dataValues, newObj]
+
+              return obj
+            } else {
+              await db.Game.update(
+                { confirmed: 1 },
+                {
+                  where: { id: game[0].dataValues.id },
+                }
+              )
+
+              return []
+            }
           } else {
-            const updateGame = await db.Game.update(
-              { confirmed: 1 },
+            await db.Game.update(
+              { confirmed: 2 },
               {
                 where: { id: game[0].dataValues.id },
               }
             )
 
-            return updateGame
+            return []
           }
         } else {
-          const updateGame = await db.Game.update(
-            { confirmed: 2 },
-            {
-              where: { id: game[0].dataValues.id },
-            }
-          )
-
-          return updateGame
+          console.log("confirmed")
+          return [game[0].dataValues]
         }
       }
 
-      return game
+      return []
     },
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id } = args
