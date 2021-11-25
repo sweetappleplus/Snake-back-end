@@ -8,7 +8,7 @@ const resolvers = {
       const snakeAmount = await db.SnakeShop.findAll({
         where: {
           buyer: args.buyer,
-          snakeType: args.snakeType,
+          typeId: args.typeId,
         },
       })
       return snakeAmount
@@ -16,27 +16,8 @@ const resolvers = {
   },
   Mutation: {
     createBuySnake: async (parent: any, args: any, ctx: any) => {
-      const {
-        blockNumber,
-        transactionHash,
-        snakeType,
-        buyer,
-        token,
-        tokenAmount,
-        snakeAmount,
-        purchaseTime,
-        chainId,
-      } = args.fields
       const createBuySnake = await db.SnakeShop.create({
-        blockNumber,
-        transactionHash,
-        snakeType,
-        buyer,
-        token,
-        tokenAmount,
-        snakeAmount,
-        purchaseTime,
-        chainId,
+        ...args.fields,
       })
       return createBuySnake
     },

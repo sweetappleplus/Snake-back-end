@@ -4,11 +4,11 @@ export const formatedSnakeShopData = (res) => {
     let newObj = {
       blockNumber: e.blockNumber,
       transactionHash: e.transactionHash,
-      snakeType: e.returnValues.snakeType,
       buyer: e.returnValues.buyer,
+      eggId: e.returnValues.eggId,
+      typeId: e.returnValues.typeId,
       token: e.returnValues.token,
-      tokenAmount: e.returnValues.tokenAmount,
-      snakeAmount: e.returnValues.snakeAmount,
+      purchaseAmount: e.returnValues.purchaseAmount / 10 ** 18,
       purchaseTime: e.returnValues.purchaseTime * 1000,
       chainId: e.chainId,
     }

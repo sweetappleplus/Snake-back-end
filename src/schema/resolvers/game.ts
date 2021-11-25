@@ -115,6 +115,28 @@ const resolvers = {
 
       return { snake_id, dailyGamesPlayed, totalGamesPlayed }
     },
+    getRewardPrice: async (parent: any, args: any, ctx: any) => {
+      const { chainId } = args
+
+      const today = new Date().setUTCHours(0, 0, 0, 0)
+
+      const yesterday = new Date(today - 86400000)
+
+      const data = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      if (data) {
+        const dailyRewardFund = data.totalSnakeAmount * 0.2
+
+        const preyPrice = dailyRewardFund / data.totalScore
+
+        return { dailyRewardFund, preyPrice }
+      }
+    },
   },
 
   Mutation: {

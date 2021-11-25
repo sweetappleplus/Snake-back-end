@@ -9,7 +9,7 @@ import Agregated from "./Agregated"
 import Chain from "./Chain"
 import SnakeShop from "./SnakeShop"
 import StartBlock from "./StartBlock"
-import { runCodesGeneration, run, cron } from "../../services/cron"
+import { runCodesGeneration, run, Cron } from "../../services/cron"
 import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
 import Asset from "./Asset"
 import Advert from "./Advert"
@@ -77,12 +77,12 @@ Object.keys(db).forEach((key) => {
   }
 })
 
-sequelize.sync()
+// sequelize.sync()
 
-// sequelize.sync().then(() => {
-//   // fillSystemTables()
-//   run()
-// })
+sequelize.sync().then(() => {
+  // fillSystemTables()
+  Cron()
+})
 
 db.sequelize = sequelize
 db.Sequelize = Sequelize

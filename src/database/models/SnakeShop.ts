@@ -19,11 +19,11 @@ export default (sequelize: Model) => {
         type: DataType.STRING,
         field: "transactionHash",
       },
-      snakeType: { type: DataType.STRING, field: "snakeType" },
       buyer: { type: DataType.STRING, field: "buyer" },
+      eggId: { type: DataType.INTEGER, field: "eggId" },
+      typeId: { type: DataType.INTEGER, field: "typeId" },
       token: { type: DataType.STRING, field: "token" },
-      tokenAmount: { type: DataType.STRING, field: "tokenAmount" },
-      snakeAmount: { type: DataType.STRING, field: "snakeAmount" },
+      purchaseAmount: { type: DataType.INTEGER, field: "purchaseAmount" },
       purchaseTime: { type: DataType.DATE, field: "purchaseTime" },
       chainId: { type: DataType.INTEGER, field: "chainId" },
     },
@@ -32,10 +32,6 @@ export default (sequelize: Model) => {
       timestamps: false,
     }
   )
-
-  SnakeShop.associate = function (models: any) {
-    SnakeShop.belongsTo(models.Chain, { foreignKey: "chainId", as: "chain" })
-  }
 
   return SnakeShop
 }

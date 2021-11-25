@@ -2,11 +2,11 @@ type SnakeShop {
   id: Int
   blockNumber: Int
   transactionHash: String
-  snakeType: String
   buyer: String
+  eggId: Int
+  typeId: Int
   token: String
-  tokenAmount: String
-  snakeAmount: String
+  purchaseAmount: Int
   purchaseTime: Date
   chainId: Int
 }
@@ -14,11 +14,11 @@ type SnakeShop {
 input SnakeShopInput {
   blockNumber: Int
   transactionHash: String
-  snakeType: String
   buyer: String
+  eggId: Int
+  typeId: Int
   token: String
-  tokenAmount: String
-  snakeAmount: String
+  purchaseAmount: Int
   purchaseTime: Date
   chainId: Int
 }
