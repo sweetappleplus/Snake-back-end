@@ -283,7 +283,7 @@ const resolvers = {
 
       const change_tvl = game[0].dataValues.change_tvl
 
-      const gameBalanceAmount = (score * 10 ** 18).toString()
+      const gameBalanceAmount = (change_game_balance * 10 ** 18).toString()
 
       const tvlAmount = (change_tvl * 10 ** 18).toString()
 
