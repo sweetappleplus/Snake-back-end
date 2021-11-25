@@ -21,9 +21,9 @@ const resolvers = {
         const currentSnakeOwner = await getCurrentSnakeOwner(snake_id)
 
         if (currentSnakeOwner.toLowerCase() === address.toLowerCase()) {
-          const gameBalanceAmount = (game[0].dataValues.change_game_balance * 10 ** 18).toString()
+          const gameBalanceAmount = (game[0].dataValues.change_game_balance * 10 ** 18).toString(16)
 
-          const tvlAmount = (game[0].dataValues.change_tvl * 10 ** 18).toString()
+          const tvlAmount = (game[0].dataValues.change_tvl * 10 ** 18).toString(16)
 
           const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
 
@@ -283,9 +283,9 @@ const resolvers = {
 
       const change_tvl = game[0].dataValues.change_tvl
 
-      const gameBalanceAmount = (change_game_balance * 10 ** 18).toString()
+      const gameBalanceAmount = (change_game_balance * 10 ** 18).toString(16)
 
-      const tvlAmount = (change_tvl * 10 ** 18).toString()
+      const tvlAmount = (change_tvl * 10 ** 18).toString(16)
 
       const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
 
