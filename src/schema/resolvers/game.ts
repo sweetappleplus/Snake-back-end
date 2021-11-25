@@ -129,13 +129,7 @@ const resolvers = {
         },
       })
 
-      if (data) {
-        const dailyRewardFund = data.totalSnakeAmount * 0.2
-
-        const preyPrice = dailyRewardFund / data.totalScore
-
-        return { dailyRewardFund, preyPrice }
-      }
+      return data
     },
   },
 
@@ -197,6 +191,19 @@ const resolvers = {
     updateGameOver: async (parent: any, args: any, ctx: any) => {
       const { snake_id, chainId } = args.fields
 
+      const today = new Date().setUTCHours(0, 0, 0, 0)
+
+      const yesterday = new Date(today - 86400000)
+
+      const yesterdayData = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      const preyPrice = yesterdayData.preyPrice
+
       const stats = await getSnakeStats(snake_id)
 
       const tvl = stats.StakeAmount / 10 ** 18
@@ -211,15 +218,13 @@ const resolvers = {
         },
       })
 
-      console.log("updateGameOver[0]", game[0])
-
       const endTime: any = new Date()
 
       const duration = endTime - game[0].dataValues.start_time
 
       const score = game[0].dataValues.score + args.fields.score
 
-      const change_game_balance = score
+      const change_game_balance = score * preyPrice
 
       const change_tvl = game[0].dataValues.change_tvl + tvlPercent
 
@@ -241,6 +246,23 @@ const resolvers = {
     updateEndGame: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id, chainId } = args.fields
 
+      const today = new Date().setUTCHours(0, 0, 0, 0)
+
+      const yesterday = new Date(today - 86400000)
+
+      const yesterdayData = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      // console.log("yesterdayData", yesterdayData)
+
+      const preyPrice = yesterdayData.preyPrice
+
+      // console.log("preyPrice", preyPrice)
+
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
         where: {
@@ -249,7 +271,7 @@ const resolvers = {
         },
       })
 
-      console.log("updateEndGame[0]", game[0])
+      // console.log("updateEndGame[0]", game[0])
 
       const endTime: any = new Date()
 
@@ -257,7 +279,7 @@ const resolvers = {
 
       const score = game[0].dataValues.score + args.fields.score
 
-      const change_game_balance = score
+      const change_game_balance = score * preyPrice
 
       const change_tvl = game[0].dataValues.change_tvl
 

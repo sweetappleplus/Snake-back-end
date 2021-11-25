@@ -60,14 +60,7 @@ const checkEvents = async (network, chainId, contract, event, fromBlock, toBlock
   }
 }
 
-export const checkContractEvents = async (
-  network,
-  chainId,
-  contract,
-  contractTitle,
-  event,
-  startContract
-) => {
+export const checkContractEvents = async (network, chainId, contract, contractTitle, event, startContract) => {
   const latestBlock = await network.eth.getBlockNumber()
   console.log("latestBlock", latestBlock, "for contract", contractTitle)
   let result = []
@@ -77,7 +70,7 @@ export const checkContractEvents = async (
   for (let idx = startFromBlock; idx < latestBlock; idx += 4000) {
     const temp = await checkEvents(network, chainId, contract, event, idx, idx + 4000)
 
-    console.log(temp)
+    // console.log(temp)
 
     switch (contractTitle) {
       case "snakeShopContractMain":

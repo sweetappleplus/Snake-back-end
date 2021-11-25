@@ -31,8 +31,6 @@ export const writeFoodToAgregated = async () => {
       totalScore = totalScore + element.dataValues.score
     })
 
-    console.log("totalScore", totalScore)
-
     await db.Agregated.findOne({
       where: { chainId: chain.chainId, time: startTime },
     }).then(async (result) => {

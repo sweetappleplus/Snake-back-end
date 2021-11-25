@@ -1,8 +1,10 @@
+//@ts-nocheck
 import cron from "node-cron"
 import db from "../database/models"
 import { activationCodesGeneration } from "./activationCodesGeneration"
 import { writeSnakeShopContracts } from "./saveData"
 import { writeFoodToAgregated } from "./writeFoodToAgregated"
+import { writeRewardToAgregated } from "./AgregatedDB"
 
 export const runCodesGeneration = async (): Promise<void> => {
   let dataExist
@@ -23,7 +25,7 @@ export const runCodesGeneration = async (): Promise<void> => {
 
 export const run = () => {
   writeSnakeShopContracts()
-  writeFoodToAgregated()
+  writeFoodToAgregated().then(() => writeRewardToAgregated())
 }
 
 export const Cron = () => {

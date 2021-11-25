@@ -17,6 +17,8 @@ export default (sequelize: Model) => {
       time: { type: DataType.DATE, field: "time" },
       totalSnakeAmount: { type: DataType.INTEGER, defaultValue: 0, field: "totalSnakeAmount" },
       totalScore: { type: DataType.INTEGER, defaultValue: 0, field: "totalScore" },
+      preyPrice: { type: DataType.FLOAT, defaultValue: 0, field: "preyPrice" },
+      dailyRewardFund: { type: DataType.FLOAT, defaultValue: 0, field: "dailyRewardFund" },
       chainId: { type: DataType.INTEGER, field: "chainId" },
     },
     {
