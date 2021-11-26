@@ -66,7 +66,7 @@ const resolvers = {
           return [game[0].dataValues]
         }
       }
-      return game
+      return []
     },
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id } = args
