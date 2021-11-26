@@ -12,7 +12,7 @@ export default (sequelize: Model) => {
         type: DataType.INTEGER,
         unique: true,
         primaryKey: true,
-        autoIncrement: true,
+        autoIncrement: false,
         allowNull: false,
         field: "id",
       },

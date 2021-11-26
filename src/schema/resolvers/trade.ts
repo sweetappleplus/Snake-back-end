@@ -4,7 +4,7 @@ import { Parameters } from "./resolver.types"
 import { Op } from "sequelize"
 import { isSupportChainId } from "../../utils/isSupportChainId"
 import { checkError } from "../../utils/checkError"
-
+import {GetLastId} from "../../contracts/getLastID";
 const resolvers = {
   Query: {
     listTrades: async (parent: any, args: any, ctx: any) => {
@@ -36,6 +36,7 @@ const resolvers = {
       return trades
     },
     getTrade: async (parent: any, args: any, ctx: any) => {
+
       const trade = await db.Trade.findByPk(args.id, {
         include: ["personSend", "personNotify", "sellAsset", "buyAsset"],
       })
@@ -46,11 +47,14 @@ const resolvers = {
     createTrade: async (parent: any, args: any, ctx: any) => {
       const { idSellAsset, idBuyAsset } = args.fields
 
+      const id = await GetLastId();
       console.log("args.fields----", args.fields)
+      //tradeCount
 
       const diff = checkForDifferent(idSellAsset, idBuyAsset)
       if (!diff) {
         const createTrade = await db.Trade.create({
+          id,
           ...args.fields,
           id_seller: args.fields.idSeller,
           createdAt: new Date().getTime().toString(),
