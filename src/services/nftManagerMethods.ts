@@ -13,8 +13,6 @@ const NFTManagerAddress = "0x95D0767e6dA291D24A35c9a400a0601dC7Ea3fee"
 
 const NFTManager = new web3.eth.Contract(NFTManagerABI, NFTManagerAddress)
 
-// function applyGameResultsBySign(uint snakeId, int stakeAmount, uint gameBalance, uint256 deadline, uint8 v, bytes32 r, bytes32 s)
-
 export async function getSignData(address, snakeId, stakeAmount, gameBalance) {
   const chainId = await web3.eth.net.getId()
   const nonce = await NFTManager.methods.applyGameResultsNonces(address).call()
@@ -36,15 +34,16 @@ export async function getSignData(address, snakeId, stakeAmount, gameBalance) {
     { name: "snakeId", type: "uint" },
     { name: "stakeAmount", type: "uint" },
     { name: "gameBalance", type: "uint" },
+    { name: "sender", type: "address" },
     { name: "nonce", type: "uint256" },
     { name: "deadline", type: "uint256" },
   ]
-  //keccak256("UpdateTVLBySign(uint256 snakeId,uint256 TVL,bool value,uint256 nonce,uint256 deadline)")
 
   const message = {
     snakeId,
     stakeAmount,
     gameBalance,
+    address,
     nonce,
     deadline: "2000000000",
   }
