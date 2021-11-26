@@ -311,22 +311,25 @@ const resolvers = {
     updateConfirmed: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id, chainId } = args.fields
 
-      const game = await db.Game.findAll({
-        order: [["id", "DESC"]],
-        where: {
-          address,
-          snake_id,
-          chainId,
-        },
-      })
+      if (snake_id) {
+        const game = await db.Game.findAll({
+          order: [["id", "DESC"]],
+          where: {
+            address,
+            snake_id,
+            chainId,
+          },
+        })
 
-      const updateGame = await db.Game.update(
-        { confirmed: 1 },
-        {
-          where: { id: game[0].dataValues.id },
-        }
-      )
-      return updateGame
+        const updateGame = await db.Game.update(
+          { confirmed: 1 },
+          {
+            where: { id: game[0].dataValues.id },
+          }
+        )
+        return updateGame
+      }
+      return ""
     },
 
     updateOwnerConfirmed: async (parent: any, args: any, ctx: any) => {
