@@ -17,7 +17,7 @@ const resolvers = {
         },
       })
 
-      if (game) {
+      if (game[0]) {
         if (game[0].dataValues.confirmed === 0) {
           const currentSnakeOwner = await getCurrentSnakeOwner(snake_id)
 
