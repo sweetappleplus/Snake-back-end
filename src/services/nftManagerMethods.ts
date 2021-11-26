@@ -9,7 +9,7 @@ const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
 const providerUrl = "https://data-seed-prebsc-1-s3.binance.org:8545/"
 const web3 = new Web3(providerUrl)
 
-const NFTManagerAddress = "0x7aB5871cb6cde120EE9A1901830A09414C516c48"
+const NFTManagerAddress = "0x95D0767e6dA291D24A35c9a400a0601dC7Ea3fee"
 
 const NFTManager = new web3.eth.Contract(NFTManagerABI, NFTManagerAddress)
 

@@ -19,8 +19,6 @@ const resolvers = {
 
       if (game) {
         if (game[0].dataValues.confirmed === 0) {
-          console.log("not confirmed")
-
           const currentSnakeOwner = await getCurrentSnakeOwner(snake_id)
 
           if (currentSnakeOwner.toLowerCase() === address.toLowerCase()) {
@@ -65,7 +63,6 @@ const resolvers = {
             return []
           }
         } else {
-          console.log("confirmed")
           return [game[0].dataValues]
         }
       }
