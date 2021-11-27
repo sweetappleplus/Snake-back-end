@@ -1,7 +1,7 @@
 //@ts-nocheck
 import Web3 from "web3"
 import { networks } from "../../const/CONST"
-import snakeShopABI from "./snakeEggsShopABI.json"
+import snakeShopABI from "../../const/abi/snakeEggsShopABI.json"
 
 const BSC_MAIN = new Web3(networks.bsc_main)
 const BSC_TEST = new Web3(networks.bsc_test)
