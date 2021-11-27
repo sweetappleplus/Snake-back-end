@@ -8,7 +8,7 @@ const systemAddress = "0xEF63437Ee75706Cfb522fA85B4E199c0132aB968" //account
 const providerUrl = networks.bsc_test_snake
 
 const shopOwner = "0xAB2E112c21B498ed5c017d742b0DeAC6e09E8FD1"
-const snakeShopContract = "0x6BB7689ccE1006Ef55A2c0c49afe9432c05d5B6b"
+const snakeShopContract = "0x60EB9a411aFC70302313922061De8B47d4bAba73"
 const snakeToken = "0x715cf086F6934A9f0663fBB0A53736e542F69E35"
 
 export const sendPromoSnakeToUser = async (amount: string, receiver: string) => {

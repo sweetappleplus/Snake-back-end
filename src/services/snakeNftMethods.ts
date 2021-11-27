@@ -6,7 +6,7 @@ import snakesNFTABI from "../const/abi/snakesNFTABI.json"
 const providerUrl = "https://data-seed-prebsc-1-s3.binance.org:8545/"
 const web3 = new Web3(providerUrl)
 
-const snakesNFTAddress = "0x12b8417462ba73EF75120B792012f3A35598943C"
+const snakesNFTAddress = "0x5A0021b92139c009760bb9A5b1482174A2D822D5"
 
 const snakeNFTContract = new web3.eth.Contract(snakesNFTABI, snakesNFTAddress)
 
