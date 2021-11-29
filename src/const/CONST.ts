@@ -13,6 +13,6 @@ export const networks = {
   eth_main_lend: "https://mainnet.infura.io/v3/c049fb557efc464186138358684f8bee", //lend
   eth_test_lend: "https://ropsten.infura.io/v3/c049fb557efc464186138358684f8bee",
   bsc_main: "https://bsc-dataseed.binance.org/",
-  bsc_test: "https://data-seed-prebsc-1-s3.binance.org:8545",
-  bsc_test_snake: "https://data-seed-prebsc-1-s3.binance.org:8545/",
+  bsc_test: "https://data-seed-prebsc-2-s3.binance.org:8545",
+  bsc_test_snake: "https://data-seed-prebsc-2-s3.binance.org:8545/",
 }

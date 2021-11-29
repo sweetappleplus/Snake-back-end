@@ -6,7 +6,9 @@ import * as ethSignUtil from "eth-sig-util"
 import NFTManagerABI from "../const/abi/nftManagerABI.json"
 
 const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
-const providerUrl = "https://data-seed-prebsc-1-s3.binance.org:8545/"
+
+const providerUrl = process.env.RPC
+
 const web3 = new Web3(providerUrl)
 
 const NFTManagerAddress = "0x7E53C7F6AfEE4c37AedBE1c2d18bE38958929780"
@@ -96,6 +98,69 @@ export async function getSnakeStats(snakeId) {
   return stats
 }
 
+export async function getSignUpdateStakeAmount(address, snakeId, artifactId, balance, increase) {
+  const chainId = await web3.eth.net.getId()
+  const nonce = await NFTManager.methods.updateStakeAmountNonces(address).call()
+  const EIP712Domain = [
+    { name: "name", type: "string" },
+    { name: "version", type: "string" },
+    { name: "chainId", type: "uint256" },
+    { name: "verifyingContract", type: "address" },
+  ]
+
+  const domain = {
+    name: "NFTManager",
+    version: "1",
+    chainId,
+    verifyingContract: NFTManagerAddress,
+  }
+
+  const UpdateStakeAmountBySign = [
+    { name: "snakeId", type: "uint" },
+    { name: "stakeAmount", type: "uint" },
+    { name: "increase", type: "bool" },
+    { name: "artifactId", type: "uint" },
+    { name: "nonce", type: "uint256" },
+    { name: "deadline", type: "uint256" },
+  ]
+
+  const message = {
+    snakeId,
+    balance,
+    increase,
+    artifactId,
+    nonce,
+    deadline: "2000000000",
+  }
+
+  const rawData = {
+    types: {
+      EIP712Domain,
+      UpdateStakeAmountBySign,
+    },
+    domain,
+    primaryType: "UpdateStakeAmountBySign",
+    message,
+  }
+
+  const key = Buffer.from(pk, "hex")
+  // console.log(key)
+  // console.log("rawData", rawData)
+  let res = ethSignUtil.signTypedData_v4(key, { data: rawData })
+  let signature = await parseSignature(res)
+
+  let r = ethUtil.bufferToHex(signature.r)
+  let s = ethUtil.bufferToHex(signature.s)
+  let v = signature.v
+
+  return {
+    r,
+    s,
+    v,
+    nonce,
+  }
+}
+
 // getSnakeTVL(snakeId).then((res) => console.log(res))
 
 // getSignData("0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66", "2", "10000000000000000000", "100000000000000000000").then(
@@ -144,18 +209,39 @@ async function callBySign(address, snakeId, TVL, gameBalance, v, r, s) {
   return await web3.eth.sendSignedTransaction(signedTx.rawTransaction)
 }
 
-// getSignData("0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66", "1", "10", "true").then((res) => {
+async function callBySignCodes(address, snakeId, artifactId, balance, increase, v, r, s) {
+  const chainId = await web3.eth.net.getId()
+  const tx = NFTManager.methods.updateStakeAmountBySign(snakeId, balance, increase, artifactId, "2000000000", v, r, s)
+  const gas = await tx.estimateGas({ from: address })
+  const gasPrice = await web3.eth.getGasPrice()
+  const data = tx.encodeABI()
+  const nonce = await web3.eth.getTransactionCount(address)
+
+  const signedTx = await web3.eth.accounts.signTransaction(
+    {
+      to: NFTManagerAddress,
+      data,
+      gas,
+      gasPrice,
+      nonce,
+      chainId,
+    },
+    "4376b2663098b146f518070dd360c009673f6e94b3d738c6908c6aad594c1bca" // sender account pk
+  )
+
+  return await web3.eth.sendSignedTransaction(signedTx.rawTransaction)
+}
+
+// getSignData("0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66", "12", "0", "10000000000000000000", true).then((res) => {
 //   console.log("res", res)
-//   callBySign(
+//   callBySignCodes(
 //     "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
-//     "1",
-//     "10",
-//     "true",
+//     "12",
+//     "0",
+//     "10000000000000000000",
+//     true,
 //     res.v,
 //     res.r,
 //     res.s
 //   ).then(console.log)
 // })
-// console.log(signParams)
-// let result = await callBySign(signParams)
-// console.log(result)

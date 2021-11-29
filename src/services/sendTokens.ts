@@ -5,7 +5,7 @@ import snakeShopABI from "../const/abi/snakeEggsShopABI.json"
 import { networks } from "../const/CONST"
 const busdAddress = "0xa8DB53d0c2960f7Fcc9D7464092aBf741aE8B71d" //contract
 const systemAddress = "0xEF63437Ee75706Cfb522fA85B4E199c0132aB968" //account
-const providerUrl = networks.bsc_test_snake
+const providerUrl = process.env.RPC
 
 const shopOwner = "0xAB2E112c21B498ed5c017d742b0DeAC6e09E8FD1"
 const snakeShopContract = "0x60EB9a411aFC70302313922061De8B47d4bAba73"

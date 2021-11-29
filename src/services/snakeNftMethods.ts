@@ -3,7 +3,8 @@ require("dotenv").config()
 import Web3 from "web3"
 import snakesNFTABI from "../const/abi/snakesNFTABI.json"
 
-const providerUrl = "https://data-seed-prebsc-1-s3.binance.org:8545/"
+const providerUrl = process.env.RPC
+
 const web3 = new Web3(providerUrl)
 
 const snakesNFTAddress = "0x5A0021b92139c009760bb9A5b1482174A2D822D5"

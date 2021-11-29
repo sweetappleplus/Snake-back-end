@@ -1,0 +1,29 @@
+type NewActivationCodes {
+  id: Int
+  coupon: String
+  balance: Float
+  activated: Boolean
+  user: String
+  snake_id: String
+  nonce: Int
+  tx_done: Boolean
+
+  r: String
+  s: String
+  v: Int
+}
+
+input NewActivationCodesInput {
+  coupon: String
+  user: String
+  snake_id: String
+}
+
+extend type Query {
+  newListActivationCodes(coupon: String, balance: Float, activated: Boolean, user: String): [NewActivationCodes]
+}
+
+extend type Mutation {
+  activatePromoCode(fields: NewActivationCodesInput): NewActivationCodes
+  updatePromoCodeStatus(fields: NewActivationCodesInput): NewActivationCodes
+}

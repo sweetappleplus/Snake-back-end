@@ -12,6 +12,7 @@ import trade from "./trade"
 import message from "./message"
 import chat from "./chat"
 import stats from "./stats"
+import newActivationCodes from "./newActivationCodes"
 
 import { DateScalar } from "./scalar/dateScalar"
 
@@ -30,6 +31,7 @@ export const resolvers = [
   trade,
   message,
   chat,
+  newActivationCodes,
   {
     Date: DateScalar,
   },
