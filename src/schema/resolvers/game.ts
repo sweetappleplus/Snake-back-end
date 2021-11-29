@@ -18,6 +18,29 @@ const resolvers = {
       })
 
       if (game[0]) {
+        // const startDay = new Date().setUTCHours(0, 0, 0, 0)
+
+        // const dailySnakeGames = await db.Game.findAll({
+        //   where: {
+        //     address,
+        //     snake_id,
+        //     chainId,
+        //     start_time: { [Op.gte]: startDay },
+        //   },
+        // })
+
+        // if (dailySnakeGames) {
+        //   const stats = await getSnakeStats(snake_id)
+        //   const snakeType = stats.type
+        //   const dailyGamesPlayed = dailySnakeGames.length
+
+        //   if (
+        //     (snakeType === 1 && dailyGamesPlayed <= 5) ||
+        //     (snakeType === 2 && dailyGamesPlayed <= 5) ||
+        //     (snakeType === 3 && dailyGamesPlayed <= 7) ||
+        //     (snakeType === 4 && dailyGamesPlayed <= 10)
+        //   ) {
+        //   }
         if (game[0].dataValues.confirmed === 0) {
           const currentSnakeOwner = await getCurrentSnakeOwner(snake_id)
 

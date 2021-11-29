@@ -98,9 +98,10 @@ export async function getSnakeStats(snakeId) {
   return stats
 }
 
-export async function getSignUpdateStakeAmount(address, snakeId, artifactId, balance, increase) {
+export async function getUpdateStakeAmountSignData(sender, snakeId, stakeAmount, increase, artifactId) {
   const chainId = await web3.eth.net.getId()
-  const nonce = await NFTManager.methods.updateStakeAmountNonces(address).call()
+  const nonce = await NFTManager.methods.updateStakeAmountNonces(sender).call()
+
   const EIP712Domain = [
     { name: "name", type: "string" },
     { name: "version", type: "string" },
@@ -120,15 +121,17 @@ export async function getSignUpdateStakeAmount(address, snakeId, artifactId, bal
     { name: "stakeAmount", type: "uint" },
     { name: "increase", type: "bool" },
     { name: "artifactId", type: "uint" },
+    { name: "sender", type: "address" },
     { name: "nonce", type: "uint256" },
     { name: "deadline", type: "uint256" },
   ]
 
   const message = {
     snakeId,
-    balance,
+    stakeAmount,
     increase,
     artifactId,
+    sender,
     nonce,
     deadline: "2000000000",
   }
@@ -144,8 +147,6 @@ export async function getSignUpdateStakeAmount(address, snakeId, artifactId, bal
   }
 
   const key = Buffer.from(pk, "hex")
-  // console.log(key)
-  // console.log("rawData", rawData)
   let res = ethSignUtil.signTypedData_v4(key, { data: rawData })
   let signature = await parseSignature(res)
 
@@ -209,9 +210,18 @@ async function callBySign(address, snakeId, TVL, gameBalance, v, r, s) {
   return await web3.eth.sendSignedTransaction(signedTx.rawTransaction)
 }
 
-async function callBySignCodes(address, snakeId, artifactId, balance, increase, v, r, s) {
+async function callBySignCodes(address, snakeId, stakeAmount, increase, artifactId, v, r, s) {
   const chainId = await web3.eth.net.getId()
-  const tx = NFTManager.methods.updateStakeAmountBySign(snakeId, balance, increase, artifactId, "2000000000", v, r, s)
+  const tx = NFTManager.methods.updateStakeAmountBySign(
+    snakeId,
+    stakeAmount,
+    increase,
+    artifactId,
+    "2000000000",
+    v,
+    r,
+    s
+  )
   const gas = await tx.estimateGas({ from: address })
   const gasPrice = await web3.eth.getGasPrice()
   const data = tx.encodeABI()
@@ -232,14 +242,20 @@ async function callBySignCodes(address, snakeId, artifactId, balance, increase, 
   return await web3.eth.sendSignedTransaction(signedTx.rawTransaction)
 }
 
-// getSignData("0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66", "12", "0", "10000000000000000000", true).then((res) => {
+// getUpdateStakeAmountSignData(
+//   "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
+//   "12",
+//   "10000000000000000000",
+//   true,
+//   "0"
+// ).then((res) => {
 //   console.log("res", res)
 //   callBySignCodes(
 //     "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
 //     "12",
-//     "0",
 //     "10000000000000000000",
 //     true,
+//     "0",
 //     res.v,
 //     res.r,
 //     res.s

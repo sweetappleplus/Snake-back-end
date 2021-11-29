@@ -1,6 +1,6 @@
 // @ts-nocheck
 import db from "../../database/models"
-import { getSignUpdateStakeAmount } from "../../services/nftManagerMethods"
+import { getUpdateStakeAmountSignData } from "../../services/nftManagerMethods"
 
 const resolvers = {
   Query: {
@@ -16,22 +16,39 @@ const resolvers = {
 
   Mutation: {
     activatePromoCode: async (parent: any, args: any, ctx: any) => {
-      const { coupon, user, snake_id } = args.fields
+      // mutation activatePromoCode(
+      //   $coupon: String!
+      //   $user: String!
+      //   $snake_id: String!
+      // ) {
+      //   activatePromoCode(coupon: $coupon, user: $user, snake_id: $snake_id) {
+      //     id
+      //     coupon
+      //     balance
+      //     user
+      //     activated
+      //     nonce
+      //     r
+      //     s
+      //     v
+      //     tx_done
+      //   }
+      // }
+
+      const { coupon, user, snake_id } = args
       const code = await db.NewActivationCodes.findOne({
         where: { coupon },
       })
-
-      console.log("code", code)
 
       const isUser = await db.NewActivationCodes.findOne({
         where: { user },
       })
 
-      if (code === null) {
-        if (!isUser) {
-          if (code.activated === false) {
-            const balance = code.balance
-            const sign = await getSignUpdateStakeAmount(user, snake_id, "0", balance, true)
+      if (code) {
+        if (isUser === null) {
+          if (code.dataValues.activated === false) {
+            const balance = code.dataValues.balance
+            const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0")
 
             const statusUpdate = await db.NewActivationCodes.update(
               {
@@ -46,7 +63,7 @@ const resolvers = {
                 plain: true,
               }
             )
-            return { ...statusUpdate[1], ...sign, ...balance }
+            return { statusUpdate, ...sign, balance }
           } else {
             return new Error("This code is already activated")
           }
@@ -58,30 +75,34 @@ const resolvers = {
       }
     },
     updatePromoCodeStatus: async (parent: any, args: any, ctx: any) => {
-      const { user } = args.fields
+      const { user } = args
       const code = await db.NewActivationCodes.findOne({
         where: { user },
       })
 
       console.log("updatePromoCodeStatus", code)
 
+      const tx_done = code.dataValues.tx_done
+
       if (code) {
-        if (!code.tx_made) {
+        if (!tx_done) {
           const dbNonce = code.dataValues.nonce
 
           const snake_id = code.dataValues.snake_id
 
           const balance = code.dataValues.balance
 
-          const sign = await getSignUpdateStakeAmount(user, snake_id, "0", balance, true)
+          const coupon = code.dataValues.coupon
+
+          const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0")
 
           const currentContractNonce = sign.nonce
 
           if (dbNonce !== currentContractNonce) {
-            return { ...sign, balance, snake_id }
+            return { ...sign, balance, snake_id, coupon, user }
           } else {
             const tx_made = await db.NewActivationCodes.update(
-              { tx_made: true },
+              { tx_done: true },
               {
                 where: { id: code.dataValues.id },
                 returning: true,

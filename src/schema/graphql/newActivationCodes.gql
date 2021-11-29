@@ -14,9 +14,9 @@ type NewActivationCodes {
 }
 
 input NewActivationCodesInput {
-  coupon: String
-  user: String
-  snake_id: String
+  coupon: String!
+  user: String!
+  snake_id: String!
 }
 
 extend type Query {
@@ -24,6 +24,6 @@ extend type Query {
 }
 
 extend type Mutation {
-  activatePromoCode(fields: NewActivationCodesInput): NewActivationCodes
-  updatePromoCodeStatus(fields: NewActivationCodesInput): NewActivationCodes
+  activatePromoCode(coupon: String!, user: String!, snake_id: String!): NewActivationCodes
+  updatePromoCodeStatus(user: String!): NewActivationCodes
 }
