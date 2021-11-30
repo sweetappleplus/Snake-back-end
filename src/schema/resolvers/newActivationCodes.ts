@@ -87,6 +87,8 @@ const resolvers = {
 
           const snake_id = code.dataValues.snake_id
 
+          const activated = code.dataValues.activated
+
           const balance = code.dataValues.balance
 
           const coupon = code.dataValues.coupon
@@ -96,7 +98,7 @@ const resolvers = {
           const currentContractNonce = sign.nonce
 
           if (dbNonce !== currentContractNonce) {
-            return { ...sign, balance, snake_id, coupon, user }
+            return { ...sign, balance, snake_id, coupon, user, activated }
           } else {
             const tx_made = await db.NewActivationCodes.update(
               { tx_done: true },
@@ -107,7 +109,7 @@ const resolvers = {
               }
             )
 
-            return tx_made[1]
+            return { ...tx_made[1], tx_done: true }
           }
         }
       }
