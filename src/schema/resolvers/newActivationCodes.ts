@@ -50,6 +50,8 @@ const resolvers = {
             const balance = code.dataValues.balance
             const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0")
 
+            console.log("sign", sign)
+
             const statusUpdate = await db.NewActivationCodes.update(
               {
                 activated: true,
