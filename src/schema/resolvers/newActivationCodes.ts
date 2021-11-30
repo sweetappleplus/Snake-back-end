@@ -112,6 +112,7 @@ const resolvers = {
             return { ...tx_made[1], tx_done: true }
           }
         }
+        return code.dataValues
       }
       return ""
     },
