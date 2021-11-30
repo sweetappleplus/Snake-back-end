@@ -31,19 +31,9 @@ export default (sequelize: Model) => {
           },
         },
       },
-      minAmount: {
-        type: DataType.FLOAT,
-        field: "min_amount",
-        validate: {
-          isLessZero(value: number) {
-            if (value <= 0)
-              throw new Error("The price cannot be less than or equal to zero!")
-          },
-        },
-      },
-      maxAmount: {
-        type: DataType.FLOAT,
-        field: "max_amount",
+      amountOfArtifacts: {
+        type: DataType.INTEGER,
+        field: "amountOfArtifacts",
         validate: {
           isLessZero(value: number) {
             if (value <= 0)

@@ -3,8 +3,7 @@ type Advert {
   idSellAsset: Int
   idBuyAsset: Int
   price: Float
-  minAmount: Float
-  maxAmount: Float
+  amountOfArtifacts: Int!
   idPerson: Int
   userTokenAddress: String
   chainId: Int
@@ -20,8 +19,7 @@ input AdvertInput {
   idSellAsset: Int!
   idBuyAsset: Int!
   price: Float!
-  minAmount: Float!
-  maxAmount: Float!
+  amountOfArtifacts: Int!
   idPerson: Int
   chainId: Int
   isArchived: Boolean
