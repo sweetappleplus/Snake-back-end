@@ -11,7 +11,7 @@ const providerUrl = process.env.RPC
 
 const web3 = new Web3(providerUrl)
 
-const NFTManagerAddress = "0x7E53C7F6AfEE4c37AedBE1c2d18bE38958929780"
+const NFTManagerAddress = "0xEAA07f15716d38cC325a6577796f893317E94b32"
 
 const NFTManager = new web3.eth.Contract(NFTManagerABI, NFTManagerAddress)
 
