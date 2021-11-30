@@ -80,11 +80,8 @@ const resolvers = {
         where: { user },
       })
 
-      console.log("updatePromoCodeStatus", code)
-
-      const tx_done = code.dataValues.tx_done
-
       if (code) {
+        const tx_done = code.dataValues.tx_done
         if (!tx_done) {
           const dbNonce = code.dataValues.nonce
 
@@ -114,6 +111,7 @@ const resolvers = {
           }
         }
       }
+      return ""
     },
   },
 }
