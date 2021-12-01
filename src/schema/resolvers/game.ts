@@ -28,9 +28,9 @@ const resolvers = {
 
             const tvlAmount = "0x" + (game[0].dataValues.change_tvl * 10 ** 18).toString(16)
 
-            const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
+            const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount) //TODO: get nonce first
 
-            const currentContractNonce = signData.nonce
+            const currentContractNonce = +signData.nonce
 
             // console.log("currentContractNonce", currentContractNonce)
 
