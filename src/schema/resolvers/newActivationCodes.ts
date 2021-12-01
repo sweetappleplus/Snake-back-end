@@ -97,7 +97,7 @@ const resolvers = {
 
           const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0")
 
-          const currentContractNonce = sign.nonce
+          const currentContractNonce = +sign.nonce
 
           if (dbNonce !== currentContractNonce) {
             return { ...sign, balance, snake_id, coupon, user, activated }
