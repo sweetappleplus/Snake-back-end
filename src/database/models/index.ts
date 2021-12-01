@@ -84,7 +84,7 @@ Object.keys(db).forEach((key) => {
 
 sequelize.sync().then(() => {
   // fillSystemTables()
-  activationNewCodesGeneration()
+  // activationNewCodesGeneration()
   Cron()
 })
 
