@@ -7,7 +7,7 @@ const providerUrl = process.env.RPC
 
 const web3 = new Web3(providerUrl)
 
-const snakesNFTAddress = "0xc07CDA9D15cE84457C8b5E9435C17143aef42aaA"
+const snakesNFTAddress = "0x60eeA3b56dCb94b2FF00167e53C4714DbBeC7952"
 
 const snakeNFTContract = new web3.eth.Contract(snakesNFTABI, snakesNFTAddress)
 
