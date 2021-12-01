@@ -1,7 +1,6 @@
 import { Op } from "sequelize"
 import db from "../../database/models"
-import { getSnakeStats } from "../../services/nftManagerMethods"
-import { getSignData } from "../../services/nftManagerMethods"
+import { getSnakeStats, getSignData, getApplyGameResultsNonce } from "../../services/nftManagerMethods"
 import { getCurrentSnakeOwner } from "../../services/snakeNftMethods"
 
 const resolvers = {
@@ -28,17 +27,15 @@ const resolvers = {
 
             const tvlAmount = "0x" + (game[0].dataValues.change_tvl * 10 ** 18).toString(16)
 
-            const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount) //TODO: get nonce first
+            const nonce = await getApplyGameResultsNonce(address)
 
-            const currentContractNonce = +signData.nonce
-
-            // console.log("currentContractNonce", currentContractNonce)
+            const currentContractNonce = +nonce
 
             const dbNonce = game[0]?.dataValues?.nonce
 
-            // console.log("dbNonce", dbNonce)
-
             if (dbNonce !== currentContractNonce) {
+              const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
+
               let newObj = { ...signData, gameBalanceAmount, tvlAmount }
 
               const obj = [game[0].dataValues, newObj]
@@ -298,7 +295,7 @@ const resolvers = {
 
       const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
 
-      const nonce = signData.nonce
+      const nonce = +signData.nonce
 
       const updateGame = await db.Game.update(
         { score, duration, change_game_balance, nonce },
@@ -317,6 +314,10 @@ const resolvers = {
     updateConfirmed: async (parent: any, args: any, ctx: any) => {
       const { address, chainId } = args.fields
 
+      const nonce = await getApplyGameResultsNonce(address)
+
+      const currentContractNonce = +nonce
+
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
         where: {
@@ -326,7 +327,7 @@ const resolvers = {
       })
 
       const updateGame = await db.Game.update(
-        { confirmed: 1 },
+        { confirmed: 1, nonce: currentContractNonce },
         {
           where: { id: game[0].dataValues.id },
         }
