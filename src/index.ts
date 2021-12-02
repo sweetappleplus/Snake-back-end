@@ -11,7 +11,18 @@ const PORT = process.env.PORT || 4000
 
 const app: Application = express()
 
-app.use("*", cors())
+app.use(
+  "*",
+  cors({
+    origin: [
+      "https://app.cryptosnake.game/",
+      "https://dapp.cryptosnake.game/",
+      "https://cryptosnake-fe.herokuapp.com/",
+      "https://cryptosnake-fe2.herokuapp.com/",
+      "https://devtechb.herokuapp.com/",
+    ],
+  })
+)
 
 const config: Config = {
   schema: schema,
