@@ -36,7 +36,7 @@ const resolvers = {
             if (dbNonce !== currentContractNonce) {
               const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
 
-              let newObj = { ...signData, gameBalanceAmount, tvlAmount }
+              let newObj = { ...signData, gameBalanceAmount, tvlAmount, snake_id }
 
               const obj = [game[0].dataValues, newObj]
 
