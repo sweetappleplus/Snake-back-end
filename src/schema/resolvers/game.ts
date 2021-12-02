@@ -38,6 +38,8 @@ const resolvers = {
 
             const dbNonce = game[0]?.dataValues?.nonce
 
+            console.log("lastGameNonce from DB ", dbNonce, " from comtract ", currentContractNonce)
+
             if (dbNonce === currentContractNonce) {
               const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
 
@@ -157,6 +159,8 @@ const resolvers = {
       const game_balance = stats.GameBalance / 10 ** 18
 
       const nonce = await getApplyGameResultsNonceBySnakeId(snake_id)
+
+      console.log("createGame nonce", nonce)
 
       const currentContractNonce = +nonce
 
