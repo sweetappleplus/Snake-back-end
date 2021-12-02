@@ -4,6 +4,7 @@ import Web3 from "web3"
 import * as ethUtil from "ethereumjs-util"
 import * as ethSignUtil from "eth-sig-util"
 import NFTManagerABI from "../const/abi/nftManagerABI.json"
+import { getCurrentSnakeOwner } from "./snakeNftMethods"
 
 const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
 
@@ -16,6 +17,11 @@ const NFTManagerAddress = "0xb57f85cab3942b673c1aca56733bd2b311bdb994"
 const NFTManager = new web3.eth.Contract(NFTManagerABI, NFTManagerAddress)
 
 export async function getApplyGameResultsNonce(sender) {
+  return await NFTManager.methods.applyGameResultsNonces(sender).call()
+}
+
+export async function getApplyGameResultsNonceBySnakeId(snakeId) {
+  const sender = await getCurrentSnakeOwner(snakeId)
   return await NFTManager.methods.applyGameResultsNonces(sender).call()
 }
 
