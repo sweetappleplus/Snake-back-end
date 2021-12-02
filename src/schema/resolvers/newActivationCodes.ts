@@ -47,19 +47,15 @@ const resolvers = {
       if (code) {
         if (isUser === null) {
           if (code.dataValues.activated === false) {
-            const coupon_balance = code.dataValues.balance
+            const balance = code.dataValues.balance
 
-            const balance = "0x" + (coupon_balance * 10 ** 18).toString(16)
-
-            console.log("balance activate", balance)
-
-            console.log("coupon_balance update", coupon_balance)
+            const stringBalance = "0x" + (balance * 10 ** 18).toString(16)
 
             const nonce = await getUpdateStakeAmountNonceByUser(user)
 
             const currentContractNonce = +nonce
 
-            const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0", nonce)
+            const sign = await getUpdateStakeAmountSignData(user, snake_id, stringBalance, true, "0", nonce)
 
             const statusUpdate = await db.NewActivationCodes.update(
               {
@@ -74,7 +70,7 @@ const resolvers = {
                 plain: true,
               }
             )
-            return { statusUpdate, ...sign, ...coupon_balance }
+            return { statusUpdate, ...sign, balance }
           } else {
             return new Error("This code is already activated")
           }
@@ -100,13 +96,9 @@ const resolvers = {
 
           const activated = code.dataValues.activated
 
-          const coupon_balance = code.dataValues.balance
+          const balance = code.dataValues.balance
 
-          const balance = "0x" + (coupon_balance * 10 ** 18).toString(16)
-
-          console.log("balance update", balance)
-
-          console.log("coupon_balance update", coupon_balance)
+          const stringBalance = "0x" + (balance * 10 ** 18).toString(16)
 
           const coupon = code.dataValues.coupon
 
@@ -115,9 +107,9 @@ const resolvers = {
           const currentContractNonce = +nonce
 
           if (dbNonce === currentContractNonce) {
-            const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0", nonce)
+            const sign = await getUpdateStakeAmountSignData(user, snake_id, stringBalance, true, "0", nonce)
 
-            return { ...sign, ...coupon_balance, snake_id, coupon, user, activated }
+            return { ...sign, balance, snake_id, coupon, user, activated }
           } else {
             const tx_made = await db.NewActivationCodes.update(
               { tx_done: true },
