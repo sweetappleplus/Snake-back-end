@@ -47,7 +47,9 @@ const resolvers = {
       if (code) {
         if (isUser === null) {
           if (code.dataValues.activated === false) {
-            const balance = "0x" + (code.dataValues.balance * 10 ** 18).toString(16)
+            const coupon_balance = code.dataValues.balance
+
+            const balance = "0x" + (coupon_balance * 10 ** 18).toString(16)
 
             console.log("balance activate", balance)
 
@@ -70,7 +72,7 @@ const resolvers = {
                 plain: true,
               }
             )
-            return { statusUpdate, ...sign, balance }
+            return { statusUpdate, ...sign, coupon_balance }
           } else {
             return new Error("This code is already activated")
           }
@@ -96,7 +98,9 @@ const resolvers = {
 
           const activated = code.dataValues.activated
 
-          const balance = "0x" + (code.dataValues.balance * 10 ** 18).toString(16)
+          const coupon_balance = code.dataValues.balance
+
+          const balance = "0x" + (coupon_balance * 10 ** 18).toString(16)
 
           console.log("balance update", balance)
 
@@ -109,7 +113,7 @@ const resolvers = {
           if (dbNonce === currentContractNonce) {
             const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0", nonce)
 
-            return { ...sign, balance, snake_id, coupon, user, activated }
+            return { ...sign, coupon_balance, snake_id, coupon, user, activated }
           } else {
             const tx_made = await db.NewActivationCodes.update(
               { tx_done: true },
