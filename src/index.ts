@@ -20,6 +20,7 @@ app.use(
       "https://cryptosnake-fe.herokuapp.com/",
       "https://cryptosnake-fe2.herokuapp.com/",
       "https://devtechb.herokuapp.com/",
+      process.env.DEV_ORIGIN,
     ],
   })
 )
