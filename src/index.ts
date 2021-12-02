@@ -15,11 +15,11 @@ app.use(
   "*",
   cors({
     origin: [
-      "https://app.cryptosnake.game/",
-      "https://dapp.cryptosnake.game/",
-      "https://cryptosnake-fe.herokuapp.com/",
-      "https://cryptosnake-fe2.herokuapp.com/",
-      "https://devtechb.herokuapp.com/",
+      "https://app.cryptosnake.game/*",
+      "https://dapp.cryptosnake.game/*",
+      "https://cryptosnake-fe.herokuapp.com/*",
+      "https://cryptosnake-fe2.herokuapp.com/*",
+      "https://devtechb.herokuapp.com/*",
       process.env.DEV_ORIGIN,
     ],
   })
