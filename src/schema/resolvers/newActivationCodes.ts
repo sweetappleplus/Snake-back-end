@@ -49,6 +49,8 @@ const resolvers = {
           if (code.dataValues.activated === false) {
             const balance = "0x" + (code.dataValues.balance * 10 ** 18).toString(16)
 
+            console.log("balance activate", balance)
+
             const nonce = await getUpdateStakeAmountNonceByUser(user)
 
             const currentContractNonce = +nonce
@@ -95,6 +97,8 @@ const resolvers = {
           const activated = code.dataValues.activated
 
           const balance = "0x" + (code.dataValues.balance * 10 ** 18).toString(16)
+
+          console.log("balance update", balance)
 
           const coupon = code.dataValues.coupon
 
