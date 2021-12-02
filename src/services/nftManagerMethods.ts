@@ -25,6 +25,10 @@ export async function getApplyGameResultsNonceBySnakeId(snakeId) {
   return await NFTManager.methods.applyGameResultsNonces(sender).call()
 }
 
+export async function getUpdateStakeAmountNonceByUser(user) {
+  return await NFTManager.methods.updateStakeAmountNonces(user).call()
+}
+
 export async function getSignData(sender, snakeId, stakeAmount, gameBalance, nonce) {
   const chainId = await web3.eth.net.getId()
   // const nonce = await NFTManager.methods.applyGameResultsNonces(sender).call()
@@ -108,9 +112,8 @@ export async function getSnakeStats(snakeId) {
   return stats
 }
 
-export async function getUpdateStakeAmountSignData(sender, snakeId, stakeAmount, increase, artifactId) {
+export async function getUpdateStakeAmountSignData(sender, snakeId, stakeAmount, increase, artifactId, nonce) {
   const chainId = await web3.eth.net.getId()
-  const nonce = await NFTManager.methods.updateStakeAmountNonces(sender).call()
 
   const EIP712Domain = [
     { name: "name", type: "string" },
@@ -168,7 +171,6 @@ export async function getUpdateStakeAmountSignData(sender, snakeId, stakeAmount,
     r,
     s,
     v,
-    nonce,
   }
 }
 

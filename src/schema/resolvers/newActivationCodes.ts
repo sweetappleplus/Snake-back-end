@@ -1,6 +1,6 @@
 // @ts-nocheck
 import db from "../../database/models"
-import { getUpdateStakeAmountSignData } from "../../services/nftManagerMethods"
+import { getUpdateStakeAmountSignData, getUpdateStakeAmountNonceByUser } from "../../services/nftManagerMethods"
 
 const resolvers = {
   Query: {
@@ -48,16 +48,19 @@ const resolvers = {
         if (isUser === null) {
           if (code.dataValues.activated === false) {
             const balance = code.dataValues.balance
-            const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0")
 
-            console.log("sign", sign)
+            const nonce = await getUpdateStakeAmountNonceByUser(user)
+
+            const currentContractNonce = +nonce
+
+            const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0", nonce)
 
             const statusUpdate = await db.NewActivationCodes.update(
               {
                 activated: true,
                 user,
                 snake_id,
-                nonce: sign.nonce,
+                nonce: currentContractNonce,
               },
               {
                 where: { coupon },
@@ -95,11 +98,13 @@ const resolvers = {
 
           const coupon = code.dataValues.coupon
 
-          const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0")
+          const nonce = await getUpdateStakeAmountNonceByUser(user)
 
-          const currentContractNonce = +sign.nonce
+          const currentContractNonce = +nonce
 
-          if (dbNonce !== currentContractNonce) {
+          if (dbNonce === currentContractNonce) {
+            const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0", nonce)
+
             return { ...sign, balance, snake_id, coupon, user, activated }
           } else {
             const tx_made = await db.NewActivationCodes.update(
