@@ -293,12 +293,14 @@ const resolvers = {
 
       const tvlAmount = "0x" + (change_tvl * 10 ** 18).toString(16)
 
-      const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount)
+      const nonce = await getApplyGameResultsNonce(address)
 
-      const nonce = +signData.nonce
+      const currentContractNonce = +nonce
+
+      const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
 
       const updateGame = await db.Game.update(
-        { score, duration, change_game_balance, nonce },
+        { score, duration, change_game_balance, nonce: currentContractNonce },
         {
           where: { id: game[0].dataValues.id },
         }
