@@ -20,6 +20,9 @@ app.use(
       "https://cryptosnake-fe.herokuapp.com/*",
       "https://cryptosnake-fe2.herokuapp.com/*",
       "https://devtechb.herokuapp.com/*",
+      "https://snake-game-socket-dev.herokuapp.com/",
+      "https://snake-game-socket-be.herokuapp.com/",
+      "https://snake-game-socket-2.herokuapp.com/",
       process.env.DEV_ORIGIN,
     ],
   })
