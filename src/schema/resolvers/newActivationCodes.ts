@@ -53,6 +53,8 @@ const resolvers = {
 
             console.log("balance activate", balance)
 
+            console.log("coupon_balance update", coupon_balance)
+
             const nonce = await getUpdateStakeAmountNonceByUser(user)
 
             const currentContractNonce = +nonce
@@ -72,7 +74,7 @@ const resolvers = {
                 plain: true,
               }
             )
-            return { statusUpdate, ...sign, coupon_balance }
+            return { statusUpdate, ...sign, ...coupon_balance }
           } else {
             return new Error("This code is already activated")
           }
@@ -104,6 +106,8 @@ const resolvers = {
 
           console.log("balance update", balance)
 
+          console.log("coupon_balance update", coupon_balance)
+
           const coupon = code.dataValues.coupon
 
           const nonce = await getUpdateStakeAmountNonceByUser(user)
@@ -113,7 +117,7 @@ const resolvers = {
           if (dbNonce === currentContractNonce) {
             const sign = await getUpdateStakeAmountSignData(user, snake_id, balance, true, "0", nonce)
 
-            return { ...sign, coupon_balance, snake_id, coupon, user, activated }
+            return { ...sign, ...coupon_balance, snake_id, coupon, user, activated }
           } else {
             const tx_made = await db.NewActivationCodes.update(
               { tx_done: true },
