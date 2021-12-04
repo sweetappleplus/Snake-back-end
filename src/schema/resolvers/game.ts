@@ -260,8 +260,8 @@ const resolvers = {
 
       const change_game_balance = score * preyPrice
 
-      // const change_tvl = game[0].dataValues.change_tvl + tvlPercent
-      const change_tvl = 0
+      const change_tvl = game[0].dataValues.change_tvl + tvlPercent
+      // const change_tvl = 0
 
       const updateGame = await db.Game.update(
         { score, change_tvl, change_game_balance, duration, received_score },
@@ -283,78 +283,116 @@ const resolvers = {
 
       const today = new Date().setUTCHours(0, 0, 0, 0)
 
-      const yesterday = new Date(today - 86400000)
-
-      const yesterdayData = await db.Agregated.findOne({
-        where: {
-          chainId,
-          time: yesterday,
-        },
-      })
-
-      // console.log("yesterdayData", yesterdayData)
-
-      const preyPrice = yesterdayData.preyPrice
-
-      // console.log("preyPrice", preyPrice)
-
-      const game = await db.Game.findAll({
+      const todayGames = await db.Game.findAll({
         order: [["id", "DESC"]],
         where: {
+          address,
           snake_id,
           chainId,
+          start_time: { [Op.gte]: today },
         },
       })
 
-      // console.log("updateEndGame[0]", game[0])
+      const dailyGamesPlayed = todayGames.length
 
-      const endTime: any = new Date()
+      const stat = await getSnakeStats(snake_id)
 
-      const duration = endTime - game[0].dataValues.start_time
+      const snakeType = stat.Type
 
-      const received_score = game[0].dataValues.received_score + args.fields.score
+      if (
+        (snakeType === "1" && dailyGamesPlayed <= 5) ||
+        (snakeType === "2" && dailyGamesPlayed <= 5) ||
+        (snakeType === "3" && dailyGamesPlayed <= 7) ||
+        (snakeType === "4" && dailyGamesPlayed <= 10)
+      ) {
+        const yesterday = new Date(today - 86400000)
 
-      let score
+        const yesterdayData = await db.Agregated.findOne({
+          where: {
+            chainId,
+            time: yesterday,
+          },
+        })
 
-      if (received_score >= 400) {
-        score = 400
-        await db.Game.update(
-          { rejection: 1 },
+        // console.log("yesterdayData", yesterdayData)
+
+        const preyPrice = yesterdayData.preyPrice
+
+        // console.log("preyPrice", preyPrice)
+
+        const game = await db.Game.findAll({
+          order: [["id", "DESC"]],
+          where: {
+            snake_id,
+            chainId,
+          },
+        })
+
+        // console.log("updateEndGame[0]", game[0])
+
+        const endTime: any = new Date()
+
+        const duration = endTime - game[0].dataValues.start_time
+
+        const received_score = game[0].dataValues.received_score + args.fields.score
+
+        let score
+
+        if (received_score >= 400) {
+          score = 400
+          await db.Game.update(
+            { rejection: 1 },
+            {
+              where: { id: game[0].dataValues.id },
+            }
+          )
+        } else {
+          score = received_score
+        }
+
+        const change_game_balance = score * preyPrice
+
+        // const change_tvl = game[0].dataValues.change_tvl
+        const change_tvl = 0
+
+        const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
+
+        const tvlAmount = "0x" + (change_tvl * 10 ** 18).toString(16)
+
+        // const nonce = await getApplyGameResultsNonce(address)
+        // const currentContractNonce = +nonce
+        const nonce = game[0].dataValues.nonce.toString()
+
+        const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
+
+        const updateGame = await db.Game.update(
+          { score, duration, change_game_balance, received_score },
           {
             where: { id: game[0].dataValues.id },
           }
         )
+
+        let newObj = { ...signData, gameBalanceAmount, tvlAmount }
+
+        const obj = [updateGame, newObj]
+
+        return obj
       } else {
-        score = received_score
+        const received_score = todayGames[0].dataValues.received_score + args.fields.score
+
+        const endTime: any = new Date()
+
+        const duration = endTime - todayGames[0].dataValues.start_time
+
+        await db.Game.update(
+          { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
+          {
+            where: { id: todayGames[0].dataValues.id },
+          }
+        )
+
+        return new Error("It`s not good to hack games. You have already played maximum games for today!)))")
       }
-
-      const change_game_balance = score * preyPrice
-
-      // const change_tvl = game[0].dataValues.change_tvl
-      const change_tvl = 0
-
-      const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
-
-      const tvlAmount = "0x" + (change_tvl * 10 ** 18).toString(16)
-
-      // const nonce = await getApplyGameResultsNonce(address)
-      // const currentContractNonce = +nonce
-      const nonce = game[0].dataValues.nonce.toString()
-
-      const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
-
-      const updateGame = await db.Game.update(
-        { score, duration, change_game_balance, received_score },
-        {
-          where: { id: game[0].dataValues.id },
-        }
-      )
-
-      let newObj = { ...signData, gameBalanceAmount, tvlAmount }
-
-      const obj = [updateGame, newObj]
-
-      return obj
     },
 
     updateConfirmed: async (parent: any, args: any, ctx: any) => {
