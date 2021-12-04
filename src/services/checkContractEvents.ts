@@ -5,23 +5,18 @@ let startFromBlock
 let count = 0
 
 const getStartBlock = async (startContract: string, contractTitle: string) => {
-  let startBlock
-  startBlock = await db.StartBlock.findOne({
+  let startBlock = await db.StartBlock.findOne({
     where: { contract: contractTitle },
-  }).then(async (result) => {
-    if (result == null) {
-      return await db.StartBlock.create({
-        contract: contractTitle,
-        blockNumber: startContract,
-      }).then((createStart) => {
-        return createStart.blockNumber
-      })
-    } else {
-      return result.blockNumber
-    }
   })
 
-  return startBlock
+  if (startBlock === null) {
+    startBlock = await db.StartBlock.create({
+      contract: contractTitle,
+      blockNumber: startContract,
+    })
+  }
+
+  return startBlock.blockNumber
 }
 
 const checkEvents = async (network, chainId, contract, event, fromBlock, toBlock) => {
