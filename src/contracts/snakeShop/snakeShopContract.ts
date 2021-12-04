@@ -19,7 +19,7 @@ export const snakeShopContracts = [
     snakeShopContractTest,
     contractTitle: "snakeShopContractTest",
     event: "BuyEgg",
-    startBlock: 14400000,
+    startBlock: 14574862,
   },
   {
     BSC_MAIN,
@@ -27,6 +27,6 @@ export const snakeShopContracts = [
     snakeShopContractMain,
     contractTitle: "snakeShopContractMain",
     event: "BuyEgg",
-    startBlock: 12930000,
+    startBlock: 13082238,
   },
 ]
