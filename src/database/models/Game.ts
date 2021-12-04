@@ -43,6 +43,16 @@ export default (sequelize: Model) => {
         defaultValue: 0,
         field: "confirmed",
       },
+      received_score: {
+        type: DataType.INTEGER,
+        defaultValue: 0,
+        field: "received_score",
+      },
+      rejection: {
+        type: DataType.INTEGER,
+        defaultValue: 0,
+        field: "rejection",
+      },
     },
     {
       tableName: "game",
