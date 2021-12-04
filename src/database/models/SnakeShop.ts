@@ -7,10 +7,9 @@ export default (sequelize: Model) => {
     "SnakeShop",
     {
       id: {
-        type: DataType.INTEGER,
+        type: DataType.STRING,
         unique: true,
         primaryKey: true,
-        autoIncrement: true,
         allowNull: false,
         field: "id",
       },

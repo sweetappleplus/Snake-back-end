@@ -242,7 +242,21 @@ const resolvers = {
 
       const duration = endTime - game[0].dataValues.start_time
 
-      const score = game[0].dataValues.score + args.fields.score
+      const received_score = game[0].dataValues.received_score + args.fields.score
+
+      let score
+
+      if (received_score >= 400) {
+        score = 400
+        await db.Game.update(
+          { rejection: 1 },
+          {
+            where: { id: game[0].dataValues.id },
+          }
+        )
+      } else {
+        score = received_score
+      }
 
       const change_game_balance = score * preyPrice
 
@@ -250,7 +264,7 @@ const resolvers = {
       const change_tvl = 0
 
       const updateGame = await db.Game.update(
-        { score, change_tvl, change_game_balance, duration },
+        { score, change_tvl, change_game_balance, duration, received_score },
         {
           where: { id: game[0].dataValues.id },
         }
@@ -298,7 +312,21 @@ const resolvers = {
 
       const duration = endTime - game[0].dataValues.start_time
 
-      const score = game[0].dataValues.score + args.fields.score
+      const received_score = game[0].dataValues.received_score + args.fields.score
+
+      let score
+
+      if (received_score >= 400) {
+        score = 400
+        await db.Game.update(
+          { rejection: 1 },
+          {
+            where: { id: game[0].dataValues.id },
+          }
+        )
+      } else {
+        score = received_score
+      }
 
       const change_game_balance = score * preyPrice
 
@@ -316,7 +344,7 @@ const resolvers = {
       const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
 
       const updateGame = await db.Game.update(
-        { score, duration, change_game_balance },
+        { score, duration, change_game_balance, received_score },
         {
           where: { id: game[0].dataValues.id },
         }

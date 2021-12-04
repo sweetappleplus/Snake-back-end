@@ -1,7 +1,8 @@
 // @ts-nocheck
 export const formatedSnakeShopData = (res) => {
   let formattedObject = res.map((e) => {
-    let newObj = {
+    return {
+      id: `${e.transactionHash}-${e.blockNumber}`,
       blockNumber: e.blockNumber,
       transactionHash: e.transactionHash,
       buyer: e.returnValues.buyer,
@@ -12,7 +13,6 @@ export const formatedSnakeShopData = (res) => {
       purchaseTime: e.returnValues.purchaseTime * 1000,
       chainId: e.chainId,
     }
-    return newObj
   })
   return formattedObject
 }
