@@ -29,6 +29,10 @@ export async function getUpdateStakeAmountNonceByUser(user) {
   return await NFTManager.methods.updateStakeAmountNonces(user).call()
 }
 
+export async function getApplyArtifactNonceByUser(user) {
+  return await NFTManager.methods.applyArtifactNonces(user).call()
+}
+
 export async function getSignData(sender, snakeId, stakeAmount, gameBalance, nonce) {
   const chainId = await web3.eth.net.getId()
   // const nonce = await NFTManager.methods.applyGameResultsNonces(sender).call()
@@ -173,6 +177,67 @@ export async function getUpdateStakeAmountSignData(sender, snakeId, stakeAmount,
     v,
   }
 }
+// applyShadowSnakeBySign(uint snakeId, uint updateAmount, uint lockPeriod, uint256 deadline, uint8 v, bytes32 r, bytes32 s)
+
+export async function getApplyShadowSnakeSignData(sender, snakeId, updateAmount, nonce) {
+  const chainId = await web3.eth.net.getId()
+
+  const EIP712Domain = [
+    { name: "name", type: "string" },
+    { name: "version", type: "string" },
+    { name: "chainId", type: "uint256" },
+    { name: "verifyingContract", type: "address" },
+  ]
+
+  const domain = {
+    name: "NFTManager",
+    version: "1",
+    chainId,
+    verifyingContract: NFTManagerAddress,
+  }
+
+  const ApplyShadowSnakeBySign = [
+    { name: "snakeId", type: "uint" },
+    { name: "updateAmount", type: "uint" },
+    { name: "lockPeriod", type: "uint" },
+    { name: "sender", type: "address" },
+    { name: "nonce", type: "uint256" },
+    { name: "deadline", type: "uint256" },
+  ]
+
+  const message = {
+    snakeId,
+    updateAmount,
+    lockPeriod: "1728000",
+    sender,
+    nonce,
+    deadline: "2000000000",
+  }
+
+  const rawData = {
+    types: {
+      EIP712Domain,
+      ApplyShadowSnakeBySign,
+    },
+    domain,
+    primaryType: "ApplyShadowSnakeBySign",
+    message,
+  }
+
+  const key = Buffer.from(pk, "hex")
+  let res = ethSignUtil.signTypedData_v4(key, { data: rawData })
+  let signature = await parseSignature(res)
+
+  let r = ethUtil.bufferToHex(signature.r)
+  let s = ethUtil.bufferToHex(signature.s)
+  let v = signature.v
+
+  return {
+    r,
+    s,
+    v,
+  }
+}
 
 // getSnakeTVL(snakeId).then((res) => console.log(res))
 
@@ -221,6 +286,46 @@ async function callBySign(address, snakeId, TVL, gameBalance, v, r, s) {
 
   return await web3.eth.sendSignedTransaction(signedTx.rawTransaction)
 }
+
+async function callBySignShadowSnake(sender, snakeId, updateAmount, v, r, s) {
+  const chainId = await web3.eth.net.getId()
+
+  const tx = NFTManager.methods.applyShadowSnakeBySign(snakeId, updateAmount, "1728000", "2000000000", v, r, s)
+  const gas = await tx.estimateGas({ from: sender })
+  const gasPrice = await web3.eth.getGasPrice()
+  const data = tx.encodeABI()
+  const nonce = await web3.eth.getTransactionCount(sender)
+
+  const signedTx = await web3.eth.accounts.signTransaction(
+    {
+      to: NFTManagerAddress,
+      data,
+      gas,
+      gasPrice,
+      nonce,
+      chainId,
+    },
+    "4376b2663098b146f518070dd360c009673f6e94b3d738c6908c6aad594c1bca" // sender account pk
+  )
+
+  return await web3.eth.sendSignedTransaction(signedTx.rawTransaction)
+}
+
+// getApplyArtifactNonceByUser("0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66").then((res) => {
+//   getApplyShadowSnakeSignData("0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66", "29", "10000000000000000000", res).then(
+//     (res) => {
+//       console.log("res", res)
+//       callBySignShadowSnake(
+//         "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
+//         "12",
+//         "10000000000000000000",
+//         res.v,
+//         res.r,
+//         res.s
+//       ).then(console.log)
+//     }
+//   )
+// })
 
 async function callBySignCodes(address, snakeId, stakeAmount, increase, artifactId, v, r, s) {
   const chainId = await web3.eth.net.getId()

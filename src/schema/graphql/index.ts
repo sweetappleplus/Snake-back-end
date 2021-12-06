@@ -15,6 +15,7 @@ import message from "./message.gql"
 import chat from "./chat.gql"
 import stats from "./stats.gql"
 import newActivationCodes from "./newActivationCodes.gql"
+import shadowSnakeCodes from "./shadowSnakeCodes.gql"
 
 export const typeDefs = [
   schema,
@@ -34,4 +35,5 @@ export const typeDefs = [
   chat,
   stats,
   newActivationCodes,
+  shadowSnakeCodes,
 ]

@@ -1,0 +1,29 @@
+type ShadowSnakeCodes {
+  id: Int
+  coupon: String
+  balance: Float
+  activated: Boolean
+  user: String
+  snake_id: String
+  nonce: Int
+  tx_done: Boolean
+
+  r: String
+  s: String
+  v: Int
+}
+
+input ShadowSnakeCodesInput {
+  coupon: String!
+  user: String!
+  snake_id: String!
+}
+
+extend type Query {
+  listShadowSnakeACodes(coupon: String, activated: Boolean, user: String): [ShadowSnakeCodes]
+}
+
+extend type Mutation {
+  activateShadowSnakeCode(coupon: String!, user: String!, snake_id: String!): ShadowSnakeCodes
+  updateShadowSnakeCodeStatus(user: String!): ShadowSnakeCodes
+}

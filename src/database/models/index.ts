@@ -12,12 +12,14 @@ import StartBlock from "./StartBlock"
 import { runCodesGeneration, run, Cron } from "../../services/cron"
 import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
 import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
+import { shadowSnakeCodesGeneration } from "../../services/shadowSnakeCodesGeneration"
 import Asset from "./Asset"
 import Advert from "./Advert"
 import Trade from "./Trade"
 import Message from "./Message"
 import Chat from "./Chat"
 import NewActivationCodes from "./NewActivationCodes"
+import ShadowSnakeCodes from "./ShadowSnakeCodes"
 
 let db: any = {}
 
@@ -65,6 +67,7 @@ var models = [
   Message,
   Chat,
   NewActivationCodes,
+  ShadowSnakeCodes,
 ]
 
 // Initialize models
@@ -84,8 +87,8 @@ Object.keys(db).forEach((key) => {
 
 sequelize.sync().then(() => {
   // fillSystemTables()
-  // activationNewCodesGeneration()
-  Cron()
+  // Cron()
+  shadowSnakeCodesGeneration()
 })
 
 db.sequelize = sequelize
