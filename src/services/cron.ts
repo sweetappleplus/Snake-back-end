@@ -30,7 +30,7 @@ export const run = () => {
 
 export const Cron = () => {
   run()
-  cron.schedule("* */12 * * *", () => {
+  cron.schedule("* */4 * * *", () => {
     run()
   })
 }
