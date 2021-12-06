@@ -286,7 +286,6 @@ const resolvers = {
       const todayGames = await db.Game.findAll({
         order: [["id", "DESC"]],
         where: {
-          address,
           snake_id,
           chainId,
           start_time: { [Op.gte]: today },
