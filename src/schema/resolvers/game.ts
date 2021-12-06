@@ -228,7 +228,7 @@ const resolvers = {
 
       const tvl = stats.StakeAmount / 10 ** 18
 
-      const tvlPercent = 0.01 * tvl
+      const tvlPercent = 0.003 * tvl
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
@@ -260,8 +260,8 @@ const resolvers = {
 
       const change_game_balance = score * preyPrice
 
-      // const change_tvl = game[0].dataValues.change_tvl + tvlPercent
-      const change_tvl = 0
+      const change_tvl = game[0].dataValues.change_tvl + tvlPercent
+      // const change_tvl = 0
 
       const updateGame = await db.Game.update(
         { score, change_tvl, change_game_balance, duration, received_score },
@@ -352,7 +352,6 @@ const resolvers = {
         const change_game_balance = score * preyPrice
 
         const change_tvl = game[0].dataValues.change_tvl
-        // const change_tvl = 0
 
         const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
 
