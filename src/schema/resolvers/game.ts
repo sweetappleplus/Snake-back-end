@@ -228,7 +228,7 @@ const resolvers = {
 
       const tvl = stats.StakeAmount / 10 ** 18
 
-      const tvlPercent = 0.003 * tvl
+      const tvlPercent = 0.005 * tvl
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
