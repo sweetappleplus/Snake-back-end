@@ -17,6 +17,7 @@ export const writeFoodToAgregated = async () => {
 
   for (const chain of chains) {
     let totalScore = 0
+
     const yesterdayGames = await db.Game.findAll({
       where: {
         chainId: chain.chainId,

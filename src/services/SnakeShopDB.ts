@@ -17,6 +17,7 @@ export const writeSnakeShopToAgregated = async () => {
 
   for (const chain of chains) {
     let totalSnakeAmount = 0
+
     const yesterdayPurchases = await db.SnakeShop.findAll({
       where: {
         chainId: chain.chainId,
