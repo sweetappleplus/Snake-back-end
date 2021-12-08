@@ -23,7 +23,7 @@ const resolvers = {
                 }
                 const res = arr.map(elem => {
                     return {
-                        time: elem.timestamp,
+                        time: elem.timestamp / 1000,
                         transactionHash: elem.transactionHash,
                         name: actions[elem.event].name,
                         action: actions[elem.event].action,
