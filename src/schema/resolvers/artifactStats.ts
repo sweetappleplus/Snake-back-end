@@ -27,7 +27,7 @@ const resolvers = {
                         transactionHash: elem.transactionHash,
                         name: actions[elem.event].name,
                         action: actions[elem.event].action,
-                        amount: 0,
+                        amount: '',
                     }
                 })
                 return res
@@ -38,16 +38,25 @@ const resolvers = {
                 },
             })
             const filtered = artifacts.filter((elem) => elem.event === 'ApplyTrophyArtifact')
-            // const trophy = await db.TrophyArtifact.findAll({
-            //     where: {
-            //     ...args,
-            //     },
-            // })
+            const trophy = await db.TrophyArtifact.findAll({
+                where: {
+                ...args,
+                },
+            })
 
 
             const stats = [
-                ...getData(filtered)
-            ]
+                ...getData(filtered),
+                ...trophy.map(el => {
+                    return {
+                        time: el.applyingTime / 1000,
+                        transactionHash: el.transactionHash,
+                        name: 'Trophy',
+                        action: 'Draw',
+                        amount: el.isWinning ? 'Win' : 'Lose',
+                    }
+                })
+            ].sort((a,b) => a.time - b.time)
             return stats
         },
     }

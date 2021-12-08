@@ -2,7 +2,7 @@ type ArtifactStats {
   time: Int
   action: String
   name: String
-  amount: Int
+  amount: String
   transactionHash: String
 }
 
