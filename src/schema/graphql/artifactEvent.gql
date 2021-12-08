@@ -37,5 +37,5 @@ input ArtifactEventInput {
 
 extend type Query {
   listArtifactEvents(user: String): [ArtifactEvent] @auth(requires: UNKNOWN)
-  getArtifactStats(user: String): [ArtifactEvent] @auth(requires: UNKNOWN)
+  getArtifactStats(user: String): [ArtifactStats] @auth(requires: UNKNOWN)
 }
