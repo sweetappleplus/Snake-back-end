@@ -1,5 +1,5 @@
 type ArtifactStats {
-  timestamp: Int
+  time: Int
   action: String
   name: String
   amount: Int
