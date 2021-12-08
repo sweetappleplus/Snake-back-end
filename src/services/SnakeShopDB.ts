@@ -3,8 +3,6 @@ import { Sequelize, Op } from "sequelize"
 import db from "../database/models"
 
 export const writeSnakeShopToAgregated = async () => {
-  let totalSnakeAmount = 0
-
   const today = new Date().setUTCHours(0, 0, 0, 0)
 
   const endTime = new Date(today)
@@ -18,6 +16,7 @@ export const writeSnakeShopToAgregated = async () => {
   })
 
   for (const chain of chains) {
+    let totalSnakeAmount = 0
     const yesterdayPurchases = await db.SnakeShop.findAll({
       where: {
         chainId: chain.chainId,

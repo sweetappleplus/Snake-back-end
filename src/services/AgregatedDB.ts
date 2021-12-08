@@ -21,15 +21,15 @@ export const writeRewardToAgregated = async () => {
 
     const dailyRewardFund = data.totalSnakeAmount * 0.2
 
-    console.log("dailyRewardFund", dailyRewardFund)
+    // console.log("dailyRewardFund ==", dailyRewardFund)
 
     const preyPrice = dailyRewardFund / data.totalScore
 
-    console.log("preyPrice", preyPrice)
+    // console.log("preyPrice ==", preyPrice)
 
     await db.Agregated.update(
-      // { dailyRewardFund, preyPrice },
-      { dailyRewardFund },
+      { dailyRewardFund, preyPrice },
+      // { dailyRewardFund },
       {
         where: {
           chainId: chain.chainId,

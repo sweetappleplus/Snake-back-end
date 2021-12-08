@@ -3,7 +3,6 @@ import { Sequelize, Op } from "sequelize"
 import db from "../database/models"
 
 export const writeFoodToAgregated = async () => {
-  let totalScore = 0
   const chains = await db.SnakeShop.findAll({
     attributes: [[Sequelize.fn("DISTINCT", Sequelize.col("chainId")), "chainId"]],
   })
@@ -17,6 +16,7 @@ export const writeFoodToAgregated = async () => {
   const startTime = new Date(yesterday)
 
   for (const chain of chains) {
+    let totalScore = 0
     const yesterdayGames = await db.Game.findAll({
       where: {
         chainId: chain.chainId,
