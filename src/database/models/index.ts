@@ -9,6 +9,8 @@ import Agregated from "./Agregated"
 import Chain from "./Chain"
 import SnakeShop from "./SnakeShop"
 import StartBlock from "./StartBlock"
+import ArtifactEvent from "./ArtifactEvent"
+import TrophyArtifact from "./TrophyArtifact"
 import { runCodesGeneration, run, Cron } from "../../services/cron"
 import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
 import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
@@ -68,6 +70,8 @@ var models = [
   Chat,
   NewActivationCodes,
   ShadowSnakeCodes,
+  ArtifactEvent,
+  TrophyArtifact
 ]
 
 // Initialize models

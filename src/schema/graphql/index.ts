@@ -14,6 +14,7 @@ import trade from "./trade.gql"
 import message from "./message.gql"
 import chat from "./chat.gql"
 import stats from "./stats.gql"
+import artifactEvent from "./artifactEvent.gql"
 import newActivationCodes from "./newActivationCodes.gql"
 import shadowSnakeCodes from "./shadowSnakeCodes.gql"
 
@@ -36,4 +37,5 @@ export const typeDefs = [
   stats,
   newActivationCodes,
   shadowSnakeCodes,
+  artifactEvent
 ]

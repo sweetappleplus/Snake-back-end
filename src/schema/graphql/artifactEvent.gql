@@ -1,0 +1,41 @@
+type ArtifactEvent {
+  id: String
+  address: String
+  transactionHash: String
+  snakeId: String
+  applyingTime: Int
+  user: String
+  event: String
+  isHandled: Boolean
+
+  blockNumber: Int
+  chainId: Int!
+  timestamp: Int
+}
+
+type ArtifactStats {
+  timestamp: Int
+  action: String
+  name: String
+  amount: Int
+  transactionHash: String
+}
+
+input ArtifactEventInput {
+  address: String
+  transactionHash: String
+  snakeId: String
+  applyingTime: Int
+  user: String
+  event: String
+  isHandled: Boolean
+
+  blockNumber: Int
+  chainId: Int!
+  timestamp: Int
+}
+
+extend type Query {
+  listArtifactEvents(user: String): [ArtifactEvent] @auth(requires: UNKNOWN)
+  getArtifactStats(user: String): [ArtifactEvent] @auth(requires: UNKNOWN)
+}

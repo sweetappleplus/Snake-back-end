@@ -1,0 +1,11 @@
+type ArtifactStats {
+  timestamp: Int
+  action: String
+  name: String
+  amount: Int
+  transactionHash: String
+}
+
+extend type Query {
+  getArtifactStats(user: String): [ArtifactStats] @auth(requires: UNKNOWN)
+}
