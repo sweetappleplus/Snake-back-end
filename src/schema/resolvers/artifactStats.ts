@@ -23,21 +23,42 @@ const resolvers = {
                         action: 'Apply',
                         name: 'MysteryBox'
                     },
-                    // 'ApplyDiamondArtifact': '',
+                    'ApplyDiamondArtifact': {
+                        action: 'Apply',
+                        name: 'Diamond'
+                    },
                     'ApplyBombArtifact': {
                         action: 'Apply',
                         name: 'Bomb'
                     },
-                    // 'ApplyMouseArtifact': '',
-                    // 'ApplyShadowSnakeArtifact': '',
+                    'ApplyMouseArtifact': {
+                        action: 'Apply',
+                        name: 'Mouse'
+                    },
+                    'ApplyShadowSnakeArtifact': {
+                        action: 'Apply',
+                        name: 'ShadowSnake'
+                    },
                     'ApplyTrophyArtifact': {
                         action: 'Apply',
                         name: 'Trophy'
-                    }
-                    // 'ApplyRainbowUnicornArtifact': '',
-                    // 'ApplySnakeHunterArtifact': '',
-                    // 'ApplySnakeCharmerArtifact': '',
-                    // 'ApplySnakeTimeArtifact': ''
+                    },
+                    'ApplyRainbowUnicornArtifact': {
+                        action: 'Apply',
+                        name: 'RainbowUnicorn'
+                    },
+                    'ApplySnakeHunterArtifact': {
+                        action: 'Apply',
+                        name: 'SnakeHunter'
+                    },
+                    'ApplySnakeCharmerArtifact': {
+                        action: 'Apply',
+                        name: 'SnakeCharmer'
+                    },
+                    'ApplySnakeTimeArtifact': {
+                        action: 'Apply',
+                        name: 'SnakeTime'
+                    },
                 }
                 const res = arr.map(elem => {
                     return {
@@ -67,7 +88,7 @@ const resolvers = {
                 },
             })
             const mysteryBox = await db.MysteryBoxArtifact.findAll()
-            const bomb = await db.MysteryBoxArtifact.findAll()
+            const bomb = await db.BombArtifact.findAll()
 
             const trophyPayment = await db.TrophyArtifactPayment.findAll({
                 where: {
