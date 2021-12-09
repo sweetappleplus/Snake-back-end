@@ -9,12 +9,12 @@ const resolvers = {
                 if (!main.length) return []
 
                 const withUser = main.map(el => {
-                    const { applyingTime, snakeId, blockNumber } = el
+                    const { applyingTime, snakeId, blockNumber } = el.dataValues
 
-                    const artifactEvent = artifacts.find(el => el.applyingTime === applyingTime && +el.snakeId === +snakeId && el.blockNumber === blockNumber)
+                    const artifactEvent = artifacts.find(event => event.applyingTime === applyingTime && +event.snakeId === +snakeId && event.blockNumber === blockNumber)
                     console.log('=============', artifactEvent);
-                    console.log('=============', main);
-                    return {...el, user: artifactEvent.user}
+                    console.log('=============', el.dataValues);
+                    return {...el.dataValues, user: artifactEvent.user}
                 })
 
                 return withUser.filter(el => el.user === args.user)
