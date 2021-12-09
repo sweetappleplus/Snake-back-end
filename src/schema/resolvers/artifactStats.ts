@@ -127,7 +127,7 @@ const resolvers = {
                 }),
                 ...filtredMysteryBox.map(el => {
                     return {
-                        time: el.applyingTime / 1000,
+                        time: el.applyingTime,
                         transactionHash: el.transactionHash ? el.transactionHash: '',
                         name: 'MysteryBox',
                         action: 'Increase GB',
@@ -137,7 +137,7 @@ const resolvers = {
                 }),
                 ...filtredBomb.map(el => {
                     return {
-                        time: el.applyingTime / 1000,
+                        time: el.applyingTime,
                         transactionHash: el.transactionHash ? el.transactionHash: '',
                         name: 'Bomb',
                         action: el.isDestroyed ? 'Break snake' : 'Increase TVL',
