@@ -50,7 +50,7 @@ const resolvers = {
                 ...trophy.map(el => {
                     return {
                         time: el.applyingTime,
-                        transactionHash: el.transactionHash,
+                        transactionHash: '',
                         name: 'Trophy',
                         action: 'Draw',
                         amount: el.isWinning ? 'Win' : 'Lose',
