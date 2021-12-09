@@ -3,6 +3,9 @@ type Agregated {
   chainId: Int
   time: Date
   totalSnakeAmount: Int
+  preyPrice: Float
+  dailyRewardFund: Float
+  previousRemaindRewardFund: Float
 
   chain: Chain
 }

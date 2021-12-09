@@ -20,6 +20,7 @@ export default (sequelize: Model) => {
       preyPrice: { type: DataType.FLOAT, defaultValue: 0.3, field: "preyPrice" },
       dailyRewardFund: { type: DataType.FLOAT, defaultValue: 0, field: "dailyRewardFund" },
       chainId: { type: DataType.INTEGER, field: "chainId" },
+      previousRemaindRewardFund: { type: DataType.FLOAT, defaultValue: 0, field: "previousRemaindRewardFund" },
     },
     {
       tableName: "agregated",
