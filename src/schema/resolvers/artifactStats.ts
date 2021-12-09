@@ -12,7 +12,8 @@ const resolvers = {
                     const { applyingTime, snakeId, blockNumber } = el
 
                     const artifactEvent = artifacts.find(el => el.applyingTime === applyingTime && +el.snakeId === +snakeId && el.blockNumber === blockNumber)
-                    console.log(artifactEvent);
+                    console.log('=============', artifactEvent);
+                    console.log('=============', main);
                     return {...el, user: artifactEvent.user}
                 })
 
