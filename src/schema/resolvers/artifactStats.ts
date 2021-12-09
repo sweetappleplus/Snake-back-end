@@ -89,8 +89,16 @@ const resolvers = {
                 ...args,
                 },
             })
-            const mysteryBox = await db.MysteryBoxArtifact.findAll()
-            const bomb = await db.BombArtifact.findAll()
+            const mysteryBox = await db.MysteryBoxArtifact.findAll(
+                {
+                    attributes: ['applyingTime', 'transactionHash', 'snakeId', 'blockNumber', 'prizeAmount'],
+                }
+            )
+            const bomb = await db.BombArtifact.findAll(
+                {
+                    attributes: ['applyingTime', 'transactionHash', 'snakeId', 'blockNumber', 'isDestroyed', 'stakeAmount'],
+                }
+            )
 
             const filtredMysteryBox = addUser(artifacts, mysteryBox)
             const filtredBomb = addUser(artifacts, bomb)
