@@ -5,11 +5,29 @@ import db from "../../database/models"
 const resolvers = {
     Query: {
         getArtifactStats: async (parent: any, args: any, ctx: any) => {
+            const addUser = (artifacts, main) => {
+                if (!main.length) return []
+
+                const withUser = main.map(el => {
+                    const { applyingTime, snakeId, blockNumber } = el
+
+                    const { user } = artifacts.find(el => el.applyingTime === applyingTime && el.snakeId === snakeId && el.blockNumber === blockNumber)
+                    return {...el, user}
+                })
+
+                return withUser.filter(el => el.user === args.user)
+            }
             const getData = (arr: Array<any>): Array<any> => {
                 const actions = {
-                    // 'ApplyMysteryBoxArtifact': '',
+                    'ApplyMysteryBoxArtifact': {
+                        action: 'Apply',
+                        name: 'MysteryBox'
+                    },
                     // 'ApplyDiamondArtifact': '',
-                    // 'ApplyBombArtifact': '',
+                    'ApplyBombArtifact': {
+                        action: 'Apply',
+                        name: 'Bomb'
+                    },
                     // 'ApplyMouseArtifact': '',
                     // 'ApplyShadowSnakeArtifact': '',
                     'ApplyTrophyArtifact': {
@@ -27,6 +45,7 @@ const resolvers = {
                         transactionHash: elem.transactionHash,
                         name: actions[elem.event].name,
                         action: actions[elem.event].action,
+                        snakeId: elem.snakeId,
                         amount: '',
                     }
                 })
@@ -37,25 +56,70 @@ const resolvers = {
                 ...args,
                 },
             })
-            const filtered = artifacts.filter((elem) => elem.event === 'ApplyTrophyArtifact')
             const trophy = await db.TrophyArtifact.findAll({
                 where: {
                 ...args,
                 },
             })
+            const trophyPayment = await db.TrophyArtifactPayment.findAll({
+                where: {
+                ...args,
+                },
+            })
+            const mysteryBox = await db.MysteryBoxArtifact.findAll()
+            const bomb = await db.MysteryBoxArtifact.findAll()
 
+            const trophyPayment = await db.TrophyArtifactPayment.findAll({
+                where: {
+                    ...args,
+                },
+            })
+
+            const filtredMysteryBox = addUser(artifacts, mysteryBox)
+            const filtredBomb = addUser(artifacts, bomb)
 
             const stats = [
-                ...getData(filtered),
+                ...getData(artifacts),
                 ...trophy.map(el => {
                     return {
                         time: el.applyingTime,
                         transactionHash: '',
                         name: 'Trophy',
                         action: 'Draw',
+                        snakeId: el.snakeId,
                         amount: el.isWinning ? 'Win' : 'Lose',
                     }
-                })
+                }),
+                ...trophyPayment.map(el => {
+                    return {
+                        time: el.paymentTime,
+                        transactionHash: el.txHash,
+                        name: 'Trophy',
+                        action: 'Payment',
+                        snakeId: el.snakeId,
+                        amount: el.paymentAmount.toString(),
+                    }
+                }),
+                ...filtredMysteryBox.map(el => {
+                    return {
+                        time: el.applyingTime / 1000,
+                        transactionHash: el.transactionHash ? el.transactionHash: '',
+                        name: 'MysteryBox',
+                        action: 'Increase GB',
+                        snakeId: el.snakeId,
+                        amount: el.prizeAmount.toString(),
+                    }
+                }),
+                ...filtredBomb.map(el => {
+                    return {
+                        time: el.applyingTime / 1000,
+                        transactionHash: el.transactionHash ? el.transactionHash: '',
+                        name: 'Bomb',
+                        action: el.isDestroyed ? 'Break snake' : 'Increase TVL',
+                        snakeId: el.snakeId,
+                        amount: el.isDestroyed ? '' : el.stakeAmount,
+                    }
+                }),
             ].sort((a,b) => b.time - a.time)
             return stats
         },

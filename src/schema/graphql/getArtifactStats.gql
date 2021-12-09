@@ -3,6 +3,7 @@ type ArtifactStats {
   action: String
   name: String
   amount: String
+  snakeId: String
   transactionHash: String
 }
 
