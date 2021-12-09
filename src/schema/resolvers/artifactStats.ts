@@ -13,7 +13,7 @@ const resolvers = {
 
                     const artifactEvent = artifacts.find(el => el.applyingTime === applyingTime && +el.snakeId === +snakeId && el.blockNumber === blockNumber)
                     console.log(artifactEvent);
-                    return {...el, artifactEvent.user}
+                    return {...el, user: artifactEvent.user}
                 })
 
                 return withUser.filter(el => el.user === args.user)
