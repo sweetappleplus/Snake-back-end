@@ -142,7 +142,7 @@ const resolvers = {
                         name: 'Bomb',
                         action: el.isDestroyed ? 'Break snake' : 'Increase TVL',
                         snakeId: el.snakeId,
-                        amount: el.isDestroyed ? '' : el.stakeAmount,
+                        amount: el.isDestroyed ? '' : (+el.stakeAmount / 10 ** 18).toFixed(0),
                     }
                 }),
             ].sort((a,b) => b.time - a.time)
