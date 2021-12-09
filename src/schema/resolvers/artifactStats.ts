@@ -16,7 +16,7 @@ const resolvers = {
                     console.log('=============', el.dataValues);
                     return {...el.dataValues, user: artifactEvent?.user ? artifactEvent?.user : null}
                 })
-
+                console.log('=============', args.user);
                 return withUser.filter(el => el.user === args.user)
             }
             const getData = (arr: Array<any>): Array<any> => {
