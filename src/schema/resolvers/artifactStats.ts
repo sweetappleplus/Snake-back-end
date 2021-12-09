@@ -56,7 +56,7 @@ const resolvers = {
                         amount: el.isWinning ? 'Win' : 'Lose',
                     }
                 })
-            ].sort((a,b) => a.time - b.time)
+            ].sort((a,b) => b.time - a.time)
             return stats
         },
     }
