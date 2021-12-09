@@ -49,7 +49,7 @@ const resolvers = {
                 ...getData(filtered),
                 ...trophy.map(el => {
                     return {
-                        time: el.applyingTime / 1000,
+                        time: el.applyingTime,
                         transactionHash: el.transactionHash,
                         name: 'Trophy',
                         action: 'Draw',
