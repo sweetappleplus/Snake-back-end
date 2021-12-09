@@ -43,6 +43,7 @@ input GameInput {
   change_tvl: Float
   nonce: Int
   confirmed: Int
+  idUser: Int
 
   r: String
   s: String
