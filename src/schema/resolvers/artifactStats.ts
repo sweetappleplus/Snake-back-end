@@ -90,12 +90,6 @@ const resolvers = {
             const mysteryBox = await db.MysteryBoxArtifact.findAll()
             const bomb = await db.BombArtifact.findAll()
 
-            const trophyPayment = await db.TrophyArtifactPayment.findAll({
-                where: {
-                    ...args,
-                },
-            })
-
             const filtredMysteryBox = addUser(artifacts, mysteryBox)
             const filtredBomb = addUser(artifacts, bomb)
 
