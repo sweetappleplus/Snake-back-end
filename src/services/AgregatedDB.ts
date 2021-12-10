@@ -28,7 +28,7 @@ export const writeRewardToAgregated = async () => {
       },
     })
 
-    const yesterdayRewardFund = twoDaysAgoData.totalSnakeAmount * 0.2
+    const yesterdayRewardFund = twoDaysAgoData.totalSnakeAmount * 0.2 + twoDaysAgoData.previousRemaindRewardFund
 
     const previousRemaindRewardFund = yesterdayRewardFund - todayData.totalScore * twoDaysAgoData.preyPrice
 
@@ -41,7 +41,7 @@ export const writeRewardToAgregated = async () => {
     if (todayData.totalScore === 0) {
       preyPrice = 0.1
     } else {
-      preyPrice = dailyRewardFund / todayData.totalScore
+      preyPrice = (dailyRewardFund + previousRemaindRewardFund) / todayData.totalScore
     }
 
     await db.Agregated.update(
