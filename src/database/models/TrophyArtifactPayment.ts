@@ -7,19 +7,17 @@ export default (sequelize: Model) => {
     "TrophyArtifactPayment",
     {
       id: {
-        type: DataType.STRING,
+        type: DataType.INTEGER,
         unique: true,
+        autoIncrement: true,
         primaryKey: true,
-        allowNull: false,
-        field: "id",
       },
       snakeId: { type: DataType.INTEGER, field: "snakeId" },
-    //   paymentTime: { type: DataType.BIGINT, field: "paymentTime" },
-      user: { type: DataType.STRING, field: 'user' },
-      paymentAmount: { type: DataType.BIGINT, field: "paymentAmount" },
+      user: { type: DataType.STRING, field: "user" },
+      paymentAmount: { type: DataType.FLOAT, field: "paymentAmount" },
       timestamp: { type: DataType.BIGINT, field: "timestamp" },
       chainId: { type: DataType.INTEGER, field: "chainId" },
-      txHash: { type: DataType.STRING, field: "txHash" },
+      transactionHash: { type: DataType.STRING, field: "transactionHash"},
       error: { type: DataType.STRING, field: "error" }
     },
     {
