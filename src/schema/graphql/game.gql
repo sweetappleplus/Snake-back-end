@@ -33,7 +33,7 @@ input GameInput {
   address: String
   snake_id: String
   chainId: Int
-  score: Float
+  score: String
   bonus_score: Float
   game_balance: Float
   change_game_balance: Float

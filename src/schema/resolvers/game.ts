@@ -261,7 +261,11 @@ const resolvers = {
 
           const duration = endTime - game[0].dataValues.start_time
 
-          const received_score = game[0].dataValues.received_score + args.fields.score
+          const decryptedScore = parseInt("0x" + args.fields.score) / 11451
+
+          const received_score = game[0].dataValues.received_score + decryptedScore
+
+          // const received_score = game[0].dataValues.received_score + args.fields.score
 
           let score
 
@@ -362,7 +366,11 @@ const resolvers = {
 
             const duration = endTime - game[0].dataValues.start_time
 
-            const received_score = game[0].dataValues.received_score + args.fields.score
+            const decryptedScore = parseInt("0x" + args.fields.score) / 11451
+
+            const received_score = game[0].dataValues.received_score + decryptedScore
+
+            // const received_score = game[0].dataValues.received_score + args.fields.score
 
             let score
 
