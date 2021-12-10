@@ -114,7 +114,7 @@ const resolvers = {
                 }),
                 ...trophyPayment.map(el => {
                     return {
-                        time: el.timestamp,
+                        time: parseInt(el.timestamp / 1000),
                         transactionHash: el.transactionHash,
                         name: 'Trophy',
                         action: 'Payment',
