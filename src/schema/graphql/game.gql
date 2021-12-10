@@ -53,16 +53,12 @@ input GameInput {
   gameBalanceAmount: String
   dailyGamesPlayed: Int
   totalGamesPlayed: Int
-
-  dailyRewardFund: Float
-  preyPrice: Float
 }
 
 extend type Query {
   getLastGameState(address: String!, snake_id: String!, chainId: Int!): [Game]
   gamesQuantityByUserSnake(address: String!, snake_id: String!, chainId: Int!): Game
   gamesQuantityBySnake(snake_id: String!, chainId: Int!): Game
-  getRewardPrice(chainId: Int!): Game
 }
 
 extend type Mutation {
