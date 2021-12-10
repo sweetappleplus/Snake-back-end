@@ -121,7 +121,7 @@ const resolvers = {
                             name: 'Trophy',
                             action: 'Payment',
                             snakeId: el.snakeId,
-                            amount: el.paymentAmount.toString(),
+                            amount: el.paymentAmount.toFixed(2),
                         }
                     }),
                 ...filtredMysteryBox.map(el => {
