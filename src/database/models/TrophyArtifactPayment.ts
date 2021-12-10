@@ -14,7 +14,7 @@ export default (sequelize: Model) => {
         field: "id",
       },
       snakeId: { type: DataType.INTEGER, field: "snakeId" },
-      paymentTime: { type: DataType.BIGINT, field: "paymentTime" },
+    //   paymentTime: { type: DataType.BIGINT, field: "paymentTime" },
       user: { type: DataType.STRING, field: 'user' },
       paymentAmount: { type: DataType.BIGINT, field: "paymentAmount" },
       timestamp: { type: DataType.BIGINT, field: "timestamp" },
