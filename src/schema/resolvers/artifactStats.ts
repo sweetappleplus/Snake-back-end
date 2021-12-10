@@ -112,16 +112,18 @@ const resolvers = {
                         amount: el.isWinning ? 'Win' : 'Lose',
                     }
                 }),
-                ...trophyPayment.map(el => {
-                    return {
-                        time: parseInt(el.timestamp / 1000),
-                        transactionHash: el.transactionHash,
-                        name: 'Trophy',
-                        action: 'Payment',
-                        snakeId: el.snakeId,
-                        amount: el.paymentAmount.toString(),
-                    }
-                }),
+                ...trophyPayment
+                    .filter(el => el.transactionHash) // temporary
+                    .map(el => {
+                        return {
+                            time: parseInt(el.timestamp / 1000),
+                            transactionHash: el.transactionHash ? el.transactionHash : '',
+                            name: 'Trophy',
+                            action: 'Payment',
+                            snakeId: el.snakeId,
+                            amount: el.paymentAmount.toString(),
+                        }
+                    }),
                 ...filtredMysteryBox.map(el => {
                     return {
                         time: el.applyingTime,
