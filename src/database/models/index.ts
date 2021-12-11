@@ -77,6 +77,7 @@ var models = [
   TrophyArtifact,
   MysteryBoxArtifact,
   TrophyArtifactPayment,
+  UnicornArtifactPayment,
   BombArtifact,
 ]
 
