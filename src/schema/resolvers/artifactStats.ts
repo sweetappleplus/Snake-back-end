@@ -86,11 +86,6 @@ const resolvers = {
                 ...args,
                 },
             })
-            const unicornPayment = await db.UnicornArtifactPayment.findAll({
-                where: {
-                ...args,
-                },
-            })
             const mysteryBox = await db.MysteryBoxArtifact.findAll(
                 {
                     attributes: ['applyingTime', 'transactionHash', 'snakeId', 'blockNumber', 'prizeAmount'],
@@ -124,18 +119,6 @@ const resolvers = {
                             time: parseInt(el.timestamp / 1000),
                             transactionHash: el.transactionHash ? el.transactionHash : '',
                             name: 'Trophy',
-                            action: 'Payment',
-                            snakeId: el.snakeId,
-                            amount: el.paymentAmount.toFixed(2),
-                        }
-                    }),
-                ...unicornPayment
-                    .filter(el => el.transactionHash) // temporary
-                    .map(el => {
-                        return {
-                            time: parseInt(el.timestamp / 1000),
-                            transactionHash: el.transactionHash ? el.transactionHash : '',
-                            name: 'Unicorn',
                             action: 'Payment',
                             snakeId: el.snakeId,
                             amount: el.paymentAmount.toFixed(2),
