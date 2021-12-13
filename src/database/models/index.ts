@@ -75,10 +75,11 @@ var models = [
   NewActivationCodes,
   ShadowSnakeCodes,
   ArtifactEvent,
+  BombArtifact,
   TrophyArtifact,
   MysteryBoxArtifact,
   TrophyArtifactPayment,
-  BombArtifact,
+  UnicornArtifactPayment,
 ]
 
 // Initialize models
