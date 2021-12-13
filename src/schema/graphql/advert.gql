@@ -34,6 +34,6 @@ extend type Query {
 
 extend type Mutation {
   createAdvert(fields: AdvertInput!): Advert @auth(requires: USER)
-  editAdvert(id: Int!, fields: AdvertInput!): Advert @auth(requires: USER)
+  editAdvert(id: Int!, fields: AdvertInput!): Int! @auth(requires: USER)
   deleteAdvert(id: Int!, isArchived: Boolean!): Advert @auth(requires: USER)
 }

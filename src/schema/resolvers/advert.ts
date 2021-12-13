@@ -80,15 +80,12 @@ const resolvers = {
     },
     editAdvert: async (parent: any, args: any, ctx: any) => {
       const { id } = args
+
       const {
         idSellAsset,
         idBuyAsset,
         price,
-        minAmount,
-        maxAmount,
-        idPerson,
-        userTokenAddress,
-        nft_id,
+        idPerson
       } = args.fields
       const diff = checkForDifferent(idSellAsset, idBuyAsset)
       if (!diff) {
@@ -96,12 +93,7 @@ const resolvers = {
           {
             idSellAsset,
             idBuyAsset,
-            price,
-            minAmount,
-            maxAmount,
-            idPerson,
-            userTokenAddress,
-            nft_id,
+            price
           },
           {
             where: { id },
@@ -109,7 +101,7 @@ const resolvers = {
             plain: true,
           }
         )
-        return checkError(newAdvert)[0].dataValues
+        return 1;
       } else {
         return new Error("id assets need be different")
       }
