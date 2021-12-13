@@ -18,7 +18,7 @@ import artifactEvent from "./artifactEvent.gql"
 import getArtifactStats from "./getArtifactStats.gql"
 
 import newActivationCodes from "./newActivationCodes.gql"
-import shadowSnakeCodes from "./shadowSnakeCodes.gql"
+// import shadowSnakeCodes from "./shadowSnakeCodes.gql"
 
 export const typeDefs = [
   schema,
@@ -38,7 +38,7 @@ export const typeDefs = [
   chat,
   stats,
   newActivationCodes,
-  shadowSnakeCodes,
+  // shadowSnakeCodes,
   // artifactEvent,
-  getArtifactStats
+  getArtifactStats,
 ]
