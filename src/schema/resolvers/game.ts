@@ -253,8 +253,8 @@ const resolvers = {
 
           let score
 
-          if (received_score >= 400) {
-            score = 400
+          if (received_score >= 250) {
+            score = 250
             await db.Game.update(
               { rejection: 1 },
               {
@@ -358,8 +358,8 @@ const resolvers = {
 
             let score
 
-            if (received_score >= 400) {
-              score = 400
+            if (received_score >= 250) {
+              score = 250
               await db.Game.update(
                 { rejection: 1 },
                 {

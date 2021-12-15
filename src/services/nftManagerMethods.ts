@@ -8,6 +8,8 @@ import { getCurrentSnakeOwner } from "./snakeNftMethods"
 
 const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
 
+const lowerAdmin = process.env.LOWER_ADMIN
+
 const providerUrl = process.env.RPC
 
 const web3 = new Web3(providerUrl)
@@ -119,7 +121,9 @@ export async function getSnakeStats(snakeId) {
 // getSnakeStats(6).then(console.log)
 
 export async function updateSnakeLock(snakeId, lockTime) {
-  const lock = await NFTManager.methods.updateSnakeLock(snakeId, lockTime).call()
+  const lock = await NFTManager.methods.updateSnakeLock(snakeId, lockTime).send({
+    from: lowerAdmin,
+  })
   return lock
 }
 
