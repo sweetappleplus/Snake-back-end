@@ -42,12 +42,12 @@ export const writeRewardToAgregated = async () => {
       preyPrice = 0.1
     } else {
       preyPrice = (dailyRewardFund + previousRemaindRewardFund) / todayData.totalScore
-      if (preyPrice <= 0.1) preyPrice = 0.1;
+      if (preyPrice <= 0.1) preyPrice = 0.1
       //preyPrice = (dailyRewardFund) / todayData.totalScore
     }
 
-    if ((dailyRewardFund + previousRemaindRewardFund) < 0 ) dailyRewardFund = -1 * previousRemaindRewardFund + 1000 //TODO: FIX ME
-    
+    // if ((dailyRewardFund + previousRemaindRewardFund) < 0 ) dailyRewardFund = -1 * previousRemaindRewardFund + 1000 //TODO: FIX ME
+
     await db.Agregated.update(
       { dailyRewardFund, preyPrice, previousRemaindRewardFund },
       // { dailyRewardFund, previousRemaindRewardFund },
