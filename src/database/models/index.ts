@@ -100,8 +100,8 @@ Object.keys(db).forEach((key) => {
 // sequelize.sync()
 
 sequelize.sync().then(() => {
-  // Cron()
-  writeSnakeDB()
+  Cron()
+  // writeSnakeDB()
 })
 
 db.sequelize = sequelize
