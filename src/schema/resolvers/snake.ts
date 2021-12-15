@@ -3,15 +3,21 @@ import db from "../../database/models"
 
 const resolvers = {
   Query: {
-    getSnake: async (parent: any, args: any, ctx: any) => {
+    getSnakeInfo: async (parent: any, args: any, ctx: any) => {
       const snake = await db.Snake.findOne({
-        raw: true,
-        nest: true,
         where: {
           ...args,
         },
       })
       return snake
+    },
+    listSnakes: async (parent: any, args: any, ctx: any) => {
+      const snakes = await db.Snake.findAll({
+        where: {
+          ...args,
+        },
+      })
+      return snakes
     },
   },
 

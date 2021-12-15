@@ -15,10 +15,6 @@ import MysteryBoxArtifact from "./MysteryBoxArtifact"
 import TrophyArtifactPayment from "./TrophyArtifactPayment"
 import UnicornArtifactPayment from "./UnicornArtifactPayment"
 import TrophyArtifact from "./TrophyArtifact"
-import { runCodesGeneration, run, Cron } from "../../services/cron"
-import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
-import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
-import { shadowSnakeCodesGeneration } from "../../services/shadowSnakeCodesGeneration"
 import Asset from "./Asset"
 import Advert from "./Advert"
 import Trade from "./Trade"
@@ -26,6 +22,12 @@ import Message from "./Message"
 import Chat from "./Chat"
 import NewActivationCodes from "./NewActivationCodes"
 import ShadowSnakeCodes from "./ShadowSnakeCodes"
+
+import { runCodesGeneration, run, Cron } from "../../services/cron"
+import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
+import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
+import { shadowSnakeCodesGeneration } from "../../services/shadowSnakeCodesGeneration"
+import { writeSnakeDB } from "../../services/SnakeDB"
 
 let db: any = {}
 
@@ -37,10 +39,10 @@ const sequelize = new Sequelize(
     host: process.env.POSTGRES_HOST || "localhost",
     port: 5432,
     dialect: "postgres",
-    ssl: true,
-    dialectOptions: {
-      ssl: { require: true, rejectUnauthorized: false },
-    },
+    // ssl: true,
+    // dialectOptions: {
+    //   ssl: { require: true, rejectUnauthorized: false },
+    // },
     // query: {
     //   raw: true,
     //   nest: true,
@@ -66,7 +68,7 @@ var models = [
   ActivationCodes,
   Bloggers,
   Game,
-  // Snake,
+  Snake,
   Asset,
   Advert,
   Trade,
@@ -98,7 +100,8 @@ Object.keys(db).forEach((key) => {
 // sequelize.sync()
 
 sequelize.sync().then(() => {
-  Cron()
+  // Cron()
+  writeSnakeDB()
 })
 
 db.sequelize = sequelize

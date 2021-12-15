@@ -116,6 +116,15 @@ export async function getSnakeStats(snakeId) {
   return stats
 }
 
+// getSnakeStats(6).then(console.log)
+
+export async function updateSnakeLock(snakeId, lockTime) {
+  const lock = await NFTManager.methods.updateSnakeLock(snakeId, lockTime).call()
+  return lock
+}
+
+// updateSnakeLock(45, 2000000000).then(console.log)
+
 export async function getUpdateStakeAmountSignData(sender, snakeId, stakeAmount, increase, artifactId, nonce) {
   const chainId = await web3.eth.net.getId()
 

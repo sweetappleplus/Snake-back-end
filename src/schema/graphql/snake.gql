@@ -1,18 +1,32 @@
 type Snake {
   id: Int
-  address: String
-  snake_id: String
-  tvl: Int
+  chainId: Int
+  type: Int
+  hatching_time: Date
+  apr: Float
+  bonus_apr: Float
+  tvl: Float
+  game_balance: Float
+  rate: Float
+  market_price: Float
+  times_feeded: Int
+  times_feeded_mt_treshold: Int
+  previous_feeded_time: Date
+  last_feeded_time: Date
+  times_rate_updated: Int
+  dead: Boolean
+  destroy_lock: Date
 }
 
 input SnakeInput {
-  address: String
-  snake_id: String
-  tvl: Int
+  id: Int
+  type: Int
+  dead: Boolean
 }
 
 extend type Query {
-  getSnake(snake_id: String!, address: String): Snake
+  getSnakeInfo(id: Int!): Snake
+  listSnakes(type: Int, dead: Boolean): [Snake]
 }
 
 extend type Mutation {
