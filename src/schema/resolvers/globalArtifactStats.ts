@@ -5,7 +5,7 @@ import db from "../../database/models"
 let a = 1
 const resolvers = {
     Query: {
-        getArtifactStats: async (parent: any, args: any, ctx: any) => {
+        getGlobalArtifactStats: async (parent: any, args: any, ctx: any) => {
             a++
             return [{
                 time: parseInt(new Date().getTime / 1000),
