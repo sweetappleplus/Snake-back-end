@@ -16,7 +16,7 @@ import chat from "./chat.gql"
 import stats from "./stats.gql"
 import artifactEvent from "./artifactEvent.gql"
 import getArtifactStats from "./getArtifactStats.gql"
-
+import getGlobalArtifactStats from "./getGlobalArtifactStats.gql"
 import newActivationCodes from "./newActivationCodes.gql"
 // import shadowSnakeCodes from "./shadowSnakeCodes.gql"
 
@@ -41,4 +41,5 @@ export const typeDefs = [
   // shadowSnakeCodes,
   // artifactEvent,
   getArtifactStats,
+  getGlobalArtifactStats,
 ]
