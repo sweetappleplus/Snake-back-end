@@ -78,7 +78,7 @@ const resolvers = {
                 return res
             }
             if (cache.data.length) {
-                return cache.data.slice(0, 10)
+                return cache.data.slice(args.from, args.to)
             } else {
                 const artifacts = await db.ArtifactEvent.findAll()
                 const trophy = await db.TrophyArtifact.findAll()
@@ -156,7 +156,7 @@ const resolvers = {
                     }),
                 ].sort((a,b) => b.time - a.time)
                 cache.data = stats
-                return cache.data.slice(0, 10)
+                return cache.data.slice(args.from, args.to)
             }
         }
     }
