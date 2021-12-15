@@ -7,7 +7,7 @@ const busdAddress = "0xa8DB53d0c2960f7Fcc9D7464092aBf741aE8B71d" //contract
 const systemAddress = "0xEF63437Ee75706Cfb522fA85B4E199c0132aB968" //account
 const providerUrl = process.env.RPC
 
-const shopOwner = "0xAB2E112c21B498ed5c017d742b0DeAC6e09E8FD1"
+const lowerAdmin = process.env.LOWER_ADMIN
 const snakeShopContract = "0xB99967C91eebB9000486dEE23345361F8c1E4647"
 const snakeToken = "0x715cf086F6934A9f0663fBB0A53736e542F69E35"
 
@@ -17,10 +17,10 @@ export const sendPromoSnakeToUser = async (amount: string, receiver: string) => 
   const SnakeShop = new web3.eth.Contract(snakeShopABI, snakeShopContract)
 
   const tx = SnakeShop.methods.getPromotionSnake(snakeToken, receiver, amount)
-  const gas = await tx.estimateGas({ from: shopOwner })
+  const gas = await tx.estimateGas({ from: lowerAdmin })
   const gasPrice = await web3.eth.getGasPrice()
   const data = tx.encodeABI()
-  const nonce = await web3.eth.getTransactionCount(shopOwner)
+  const nonce = await web3.eth.getTransactionCount(lowerAdmin)
 
   const signedTx = await web3.eth.accounts.signTransaction(
     {

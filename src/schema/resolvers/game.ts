@@ -5,6 +5,7 @@ import {
   getSignData,
   getApplyGameResultsNonce,
   getApplyGameResultsNonceBySnakeId,
+  updateSnakeLock,
 } from "../../services/nftManagerMethods"
 import { getCurrentSnakeOwner } from "../../services/snakeNftMethods"
 import { isCheckUser } from "../../utils/checkIsUser"
@@ -253,8 +254,9 @@ const resolvers = {
 
           let score
 
-          if (received_score >= 400) {
-            score = 400
+          if (received_score >= 250) {
+            score = 250
+            await updateSnakeLock(snake_id, 2000000000)
             await db.Game.update(
               { rejection: 1 },
               {
@@ -358,8 +360,9 @@ const resolvers = {
 
             let score
 
-            if (received_score >= 400) {
-              score = 400
+            if (received_score >= 250) {
+              score = 250
+              await updateSnakeLock(snake_id, 2000000000)
               await db.Game.update(
                 { rejection: 1 },
                 {
