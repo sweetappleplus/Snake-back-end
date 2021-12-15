@@ -21,6 +21,7 @@ export default (sequelize: Model) => {
       isDestroyed: { type: DataType.BOOLEAN, field: 'isDestroyed' },
       stakeAmount: { type: DataType.STRING, field: 'stakeAmount' },
       timestamp: { type: DataType.BIGINT, field: 'timestamp' },
+      user: { type: DataType.STRING, field: 'user' },
       chainId: { type: DataType.INTEGER, field: 'chainId' }
     },
     {

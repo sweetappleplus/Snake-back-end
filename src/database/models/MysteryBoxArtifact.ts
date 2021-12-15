@@ -16,6 +16,7 @@ export default (sequelize: Model) => {
       transactionHash: { type: DataType.STRING, field: 'transactionHash' },
       snakeId: { type: DataType.INTEGER, field: 'snakeId' },
       applyingTime: { type: DataType.BIGINT, field: 'applyingTime' },
+      user: { type: DataType.STRING, field: 'user' },
       blockNumber: { type: DataType.INTEGER, field: 'blockNumber' },
       prizeAmount: { type: DataType.INTEGER, field: 'prizeAmount' },
       timestamp: { type: DataType.BIGINT, field: 'timestamp' },
