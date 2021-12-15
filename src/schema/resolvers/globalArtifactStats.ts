@@ -122,38 +122,38 @@ const resolvers = {
                                 amount: el.paymentAmount.toFixed(2),
                             }
                         }),
-                    ...unicornPayment
-                        .filter(el => el.transactionHash) // temporary
-                        .map(el => {
-                            return {
-                                time: parseInt(el.timestamp / 1000),
-                                transactionHash: el.transactionHash ? el.transactionHash : '',
-                                name: 'Unicorn',
-                                action: 'Payment',
-                                snakeId: el.snakeId,
-                                amount: el.paymentAmount.toFixed(2),
-                            }
-                        }),
-                    // ...filtredMysteryBox.map(el => {
-                    //     return {
-                    //         time: el.applyingTime,
-                    //         transactionHash: el.transactionHash ? el.transactionHash: '',
-                    //         name: 'MysteryBox',
-                    //         action: 'Increase GB',
-                    //         snakeId: el.snakeId,
-                    //         amount: el.prizeAmount.toString(),
-                    //     }
-                    // }),
-                    ...filtredBomb.map(el => {
+                    // ...unicornPayment
+                    //     .filter(el => el.transactionHash) // temporary
+                    //     .map(el => {
+                    //         return {
+                    //             time: parseInt(el.timestamp / 1000),
+                    //             transactionHash: el.transactionHash ? el.transactionHash : '',
+                    //             name: 'Unicorn',
+                    //             action: 'Payment',
+                    //             snakeId: el.snakeId,
+                    //             amount: el.paymentAmount.toFixed(2),
+                    //         }
+                    //     }),
+                    ...filtredMysteryBox.map(el => {
                         return {
                             time: el.applyingTime,
                             transactionHash: el.transactionHash ? el.transactionHash: '',
-                            name: 'Bomb',
-                            action: el.isDestroyed ? 'Break snake' : 'Increase TVL',
+                            name: 'MysteryBox',
+                            action: 'Increase GB',
                             snakeId: el.snakeId,
-                            amount: el.isDestroyed ? '' : (+el.stakeAmount / 10 ** 18).toFixed(0),
+                            amount: el.prizeAmount.toString(),
                         }
                     }),
+                    // ...filtredBomb.map(el => {
+                    //     return {
+                    //         time: el.applyingTime,
+                    //         transactionHash: el.transactionHash ? el.transactionHash: '',
+                    //         name: 'Bomb',
+                    //         action: el.isDestroyed ? 'Break snake' : 'Increase TVL',
+                    //         snakeId: el.snakeId,
+                    //         amount: el.isDestroyed ? '' : (+el.stakeAmount / 10 ** 18).toFixed(0),
+                    //     }
+                    // }),
                 ].sort((a,b) => b.time - a.time)
                 cache.data = stats
                 return cache.data.slice(0, 10)
