@@ -8,7 +8,7 @@ const resolvers = {
         getGlobalArtifactStats: async (parent: any, args: any, ctx: any) => {
             a++
             return [{
-                time: parseInt(new Date().getTime / 1000),
+                time: parseInt(new Date().getTime() / 1000),
                 transactionHash: '',
                 name: '',
                 action: 'Increase TVL',
