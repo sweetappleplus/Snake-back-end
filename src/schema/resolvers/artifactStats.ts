@@ -165,17 +165,6 @@ const resolvers = {
             ].sort((a,b) => b.time - a.time)
             return stats
         },
-        getArtifactStats: async (parent: any, args: any, ctx: any) => {
-            a++
-            return [{
-                        time: parseInt(new Date().getTime / 1000),
-                        transactionHash: '',
-                        name: '',
-                        action: 'Increase TVL',
-                        snakeId: '1',
-                        amount: a.toString(),
-                    }]
-        }
     }
 }
 
