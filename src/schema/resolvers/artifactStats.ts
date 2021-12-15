@@ -2,6 +2,7 @@
 import { Op } from "sequelize"
 import db from "../../database/models"
 
+let a = 1
 const resolvers = {
     Query: {
         getArtifactStats: async (parent: any, args: any, ctx: any) => {
@@ -164,6 +165,10 @@ const resolvers = {
             ].sort((a,b) => b.time - a.time)
             return stats
         },
+        getArtifactStats: async (parent: any, args: any, ctx: any) => {
+
+            return [a++]
+        }
     }
 }
 
