@@ -1,4 +1,4 @@
-import { Op } from "sequelize"
+import { Sequelize, Op } from "sequelize"
 import db from "../../database/models"
 import {
   getSnakeStats,
@@ -134,38 +134,76 @@ const resolvers = {
 
   Mutation: {
     createGame: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, idUser } = args.fields
+      const { snake_id, idUser, chainId } = args.fields
 
-      if (idUser == null) {
-        return new Error("Sign message in wallet")
+      const today = new Date().setUTCHours(0, 0, 0, 0)
+
+      const yesterday = new Date(today - 86400000)
+
+      const data = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      const todayChangeGB = await db.Game.findAll({
+        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          start_time: {
+            [Op.gte]: today,
+          },
+        },
+      })
+
+      // console.log("todayGames", todayChangeGB[0].total)
+
+      const totalChangeGB = todayChangeGB[0].total
+
+      let totalDailyRewardFund
+
+      if (data.previousRemaindRewardFund > 0) {
+        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB
       } else {
-        const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
+        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
+      }
 
-        if (!isCheckedUser) {
-          return new Error("Not authenticated")
+      if (totalDailyRewardFund <= 0) {
+        return new Error("There is no remaind daily reward fund for today")
+      } else {
+        if (idUser == null) {
+          return new Error("Sign message in wallet")
         } else {
-          const start_time = new Date()
+          const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
 
-          const stats = await getSnakeStats(snake_id)
+          if (!isCheckedUser) {
+            return new Error("Not authenticated")
+          } else {
+            const start_time = new Date()
 
-          const tvl = stats.StakeAmount / 10 ** 18
+            const stats = await getSnakeStats(snake_id)
 
-          const game_balance = stats.GameBalance / 10 ** 18
+            const tvl = stats.StakeAmount / 10 ** 18
 
-          const nonce = await getApplyGameResultsNonceBySnakeId(snake_id)
+            const game_balance = stats.GameBalance / 10 ** 18
 
-          console.log("createGame nonce", nonce)
+            const nonce = await getApplyGameResultsNonceBySnakeId(snake_id)
 
-          const currentContractNonce = +nonce
+            console.log("createGame nonce", nonce)
 
-          const newGame = await db.Game.create({
-            ...args.fields,
-            start_time,
-            game_balance,
-            tvl,
-            nonce: currentContractNonce,
-          })
-          return newGame
+            const currentContractNonce = +nonce
+
+            const newGame = await db.Game.create({
+              ...args.fields,
+              start_time,
+              game_balance,
+              tvl,
+              nonce: currentContractNonce,
+            })
+            return newGame
+          }
         }
       }
     },
