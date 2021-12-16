@@ -21,7 +21,7 @@ export const writeRewardToAgregated = async () => {
       },
     })
 
-    const twoDaysAgoData = await db.Agregated.findOne({
+    const yesterdayData = await db.Agregated.findOne({
       where: {
         chainId: chain.chainId,
         time: twoDaysAgo,
@@ -30,17 +30,15 @@ export const writeRewardToAgregated = async () => {
 
     let yesterdayRewardFund
 
-    if (twoDaysAgoData.previousRemaindRewardFund > 0) {
-      yesterdayRewardFund = twoDaysAgoData.totalSnakeAmount * 0.2 + twoDaysAgoData.previousRemaindRewardFund
+    if (yesterdayData.previousRemaindRewardFund > 0) {
+      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.previousRemaindRewardFund
     } else {
-      yesterdayRewardFund = twoDaysAgoData.totalSnakeAmount * 0.2
+      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2
     }
 
-    // const yesterdayRewardFund = twoDaysAgoData.totalSnakeAmount * 0.2 + twoDaysAgoData.previousRemaindRewardFund
+    // const yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.previousRemaindRewardFund
 
-    const previousRemaindRewardFund = yesterdayRewardFund - todayData.totalScore * twoDaysAgoData.preyPrice
-
-    // const dailyRewardFund = todayData.totalSnakeAmount * 0.2 + previousRemaindRewardFund
+    const previousRemaindRewardFund = yesterdayRewardFund - todayData.totalScore * yesterdayData.preyPrice
 
     const dailyRewardFund = todayData.totalSnakeAmount * 0.2
 
@@ -49,16 +47,14 @@ export const writeRewardToAgregated = async () => {
     if (todayData.totalScore === 0) {
       preyPrice = 0.1
     } else {
-      preyPrice = (dailyRewardFund + previousRemaindRewardFund) / todayData.totalScore
+      // preyPrice = (dailyRewardFund + previousRemaindRewardFund) / todayData.totalScore
+      preyPrice = dailyRewardFund / todayData.totalScore
       if (preyPrice <= 0.1) preyPrice = 0.1
-      //preyPrice = (dailyRewardFund) / todayData.totalScore
     }
 
-    // if ((dailyRewardFund + previousRemaindRewardFund) < 0 ) dailyRewardFund = -1 * previousRemaindRewardFund + 1000 //TODO: FIX ME
-
     await db.Agregated.update(
-      // { dailyRewardFund, preyPrice, previousRemaindRewardFund },
-      { dailyRewardFund, previousRemaindRewardFund },
+      { dailyRewardFund, preyPrice, previousRemaindRewardFund },
+      // { dailyRewardFund, previousRemaindRewardFund },
       {
         where: {
           chainId: chain.chainId,
