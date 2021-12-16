@@ -162,13 +162,13 @@ const resolvers = {
                 const isUpdate = timePassedInMinutes > 5
                 if (isUpdate) {
                     const cached = cache.data
-                    refetch()
+                    await refetch()
                     return cached.slice(0, args.countArtifacts)
                 } else {
                     return cache.data.slice(0, args.countArtifacts)
                 }
             } else {
-                refetch()
+                await refetch()
                 return cache.data.slice(0, args.countArtifacts)
             }
         }
