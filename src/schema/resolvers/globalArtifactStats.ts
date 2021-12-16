@@ -11,75 +11,7 @@ const resolvers = {
         getGlobalArtifactStats: async (parent: any, args: any, ctx: any) => {
             const date = new Date().getTime()
 
-            const addUser = (artifacts, main) => {
-                if (!main.length) return []
-
-                const withUser = main.map(el => {
-                    const { applyingTime, snakeId, blockNumber } = el.dataValues
-
-                    const artifactEvent = artifacts.find(event => event.applyingTime === applyingTime && +event.snakeId === +snakeId && event.blockNumber === blockNumber)
-                    return {...el.dataValues, user: artifactEvent?.user ? artifactEvent?.user : null}
-                })
-                return withUser
-            }
-            const getData = (arr: Array<any>): Array<any> => {
-                const actions = {
-                    'ApplyMysteryBoxArtifact': {
-                        action: 'Apply',
-                        name: 'MysteryBox'
-                    },
-                    'ApplyDiamondArtifact': {
-                        action: 'Apply',
-                        name: 'Diamond'
-                    },
-                    'ApplyBombArtifact': {
-                        action: 'Apply',
-                        name: 'Bomb'
-                    },
-                    'ApplyMouseArtifact': {
-                        action: 'Apply',
-                        name: 'Mouse'
-                    },
-                    'ApplyShadowSnakeArtifact': {
-                        action: 'Apply',
-                        name: 'ShadowSnake'
-                    },
-                    'ApplyTrophyArtifact': {
-                        action: 'Apply',
-                        name: 'Trophy'
-                    },
-                    'ApplyRainbowUnicornArtifact': {
-                        action: 'Apply',
-                        name: 'RainbowUnicorn'
-                    },
-                    'ApplySnakeHunterArtifact': {
-                        action: 'Apply',
-                        name: 'SnakeHunter'
-                    },
-                    'ApplySnakeCharmerArtifact': {
-                        action: 'Apply',
-                        name: 'SnakeCharmer'
-                    },
-                    'ApplySnakeTimeArtifact': {
-                        action: 'Apply',
-                        name: 'SnakeTime'
-                    },
-                }
-                const res = arr.map(elem => {
-                    return {
-                        time: elem.timestamp / 1000,
-                        transactionHash: elem.transactionHash,
-                        name: actions[elem.event].name,
-                        action: actions[elem.event].action,
-                        snakeId: elem.snakeId,
-                        amount: '',
-                    }
-                })
-                return res
-            }
-            if (cache.data.length) {
-                return cache.data.slice(args.from, args.to)
-            } else {
+            const refetch = async () => {
                 const artifacts = await db.ArtifactEvent.findAll()
                 const trophy = await db.TrophyArtifact.findAll()
                 const trophyPayment = await db.TrophyArtifactPayment.findAll()
@@ -156,7 +88,88 @@ const resolvers = {
                     }),
                 ].sort((a,b) => b.time - a.time)
                 cache.data = stats
-                return cache.data.slice(args.from, args.to)
+                cache.lastUpdate = date
+            }
+
+            const addUser = (artifacts, main) => {
+                if (!main.length) return []
+
+                const withUser = main.map(el => {
+                    const { applyingTime, snakeId, blockNumber } = el.dataValues
+
+                    const artifactEvent = artifacts.find(event => event.applyingTime === applyingTime && +event.snakeId === +snakeId && event.blockNumber === blockNumber)
+                    return {...el.dataValues, user: artifactEvent?.user ? artifactEvent?.user : null}
+                })
+                return withUser
+            }
+            const getData = (arr: Array<any>): Array<any> => {
+                const actions = {
+                    'ApplyMysteryBoxArtifact': {
+                        action: 'Apply',
+                        name: 'MysteryBox'
+                    },
+                    'ApplyDiamondArtifact': {
+                        action: 'Apply',
+                        name: 'Diamond'
+                    },
+                    'ApplyBombArtifact': {
+                        action: 'Apply',
+                        name: 'Bomb'
+                    },
+                    'ApplyMouseArtifact': {
+                        action: 'Apply',
+                        name: 'Mouse'
+                    },
+                    'ApplyShadowSnakeArtifact': {
+                        action: 'Apply',
+                        name: 'ShadowSnake'
+                    },
+                    'ApplyTrophyArtifact': {
+                        action: 'Apply',
+                        name: 'Trophy'
+                    },
+                    'ApplyRainbowUnicornArtifact': {
+                        action: 'Apply',
+                        name: 'RainbowUnicorn'
+                    },
+                    'ApplySnakeHunterArtifact': {
+                        action: 'Apply',
+                        name: 'SnakeHunter'
+                    },
+                    'ApplySnakeCharmerArtifact': {
+                        action: 'Apply',
+                        name: 'SnakeCharmer'
+                    },
+                    'ApplySnakeTimeArtifact': {
+                        action: 'Apply',
+                        name: 'SnakeTime'
+                    },
+                }
+                const res = arr.map(elem => {
+                    return {
+                        time: elem.timestamp / 1000,
+                        transactionHash: elem.transactionHash,
+                        name: actions[elem.event].name,
+                        action: actions[elem.event].action,
+                        snakeId: elem.snakeId,
+                        amount: '',
+                    }
+                })
+                return res
+            }
+            if (cache.data.length) {
+                const timePassedInMinutes = (date - cache.lastUpdate) / 1000 / 60
+                const isUpdate = timePassedInMinutes > 5
+                if (isUpdate) {
+                    const cached = cache.data
+                    refetch()
+                    return cached.slice(0, args.countArtifacts)
+                } else {
+                    return cache.data.slice(0, args.countArtifacts)
+                }
+            } else {
+                refetch()
+                return cache.data.slice(0, args.countArtifacts)
             }
         }
     }
