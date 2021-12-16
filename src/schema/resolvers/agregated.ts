@@ -20,7 +20,7 @@ const resolvers = {
     getRewardPrice: async (parent: any, args: any, ctx: any) => {
       const { chainId } = args
 
-      const today = new Date().setUTCHours(0, 0, 0, 0)
+      const today = new Date().setUTCHours(12, 0, 0, 0)
 
       const yesterday = new Date(today - 86400000)
 

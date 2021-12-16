@@ -7,7 +7,7 @@ export const writeFoodToAgregated = async () => {
     attributes: [[Sequelize.fn("DISTINCT", Sequelize.col("chainId")), "chainId"]],
   })
 
-  const today = new Date().setUTCHours(0, 0, 0, 0)
+  const today = new Date().setUTCHours(12, 0, 0, 0)
 
   const endTime = new Date(today)
 

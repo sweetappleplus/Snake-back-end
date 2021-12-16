@@ -79,7 +79,7 @@ const resolvers = {
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id, chainId } = args
 
-      const startDay = new Date().setUTCHours(0, 0, 0, 0)
+      const startDay = new Date().setUTCHours(12, 0, 0, 0)
 
       const dailyGames = await db.Game.findAll({
         //TODO: use count
@@ -109,7 +109,7 @@ const resolvers = {
     gamesQuantityBySnake: async (parent: any, args: any, ctx: any) => {
       const { snake_id } = args
 
-      const startDay = new Date().setUTCHours(0, 0, 0, 0)
+      const startDay = new Date().setUTCHours(12, 0, 0, 0)
 
       const dailyGames = await db.Game.findAll({
         where: {
@@ -136,7 +136,7 @@ const resolvers = {
     createGame: async (parent: any, args: any, ctx: any) => {
       const { snake_id, idUser, chainId } = args.fields
 
-      const today = new Date().setUTCHours(0, 0, 0, 0)
+      const today = new Date().setUTCHours(12, 0, 0, 0)
 
       const yesterday = new Date(today - 86400000)
 
@@ -253,7 +253,7 @@ const resolvers = {
         if (!isCheckedUser) {
           throw new Error("Not authenticated")
         } else {
-          const today = new Date().setUTCHours(0, 0, 0, 0)
+          const today = new Date().setUTCHours(12, 0, 0, 0)
 
           const yesterday = new Date(today - 86400000)
 
@@ -338,7 +338,7 @@ const resolvers = {
         if (!isCheckedUser) {
           return new Error("Not authenticated")
         } else {
-          const today = new Date().setUTCHours(0, 0, 0, 0)
+          const today = new Date().setUTCHours(12, 0, 0, 0)
 
           const todayGames = await db.Game.findAll({
             order: [["id", "DESC"]],

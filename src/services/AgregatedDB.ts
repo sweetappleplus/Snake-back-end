@@ -3,7 +3,7 @@ import { Sequelize, Op } from "sequelize"
 import db from "../database/models"
 
 export const writeRewardToAgregated = async () => {
-  const today = new Date().setUTCHours(0, 0, 0, 0)
+  const today = new Date().setUTCHours(12, 0, 0, 0)
 
   const yesterday = new Date(today - 86400000)
 
@@ -28,7 +28,15 @@ export const writeRewardToAgregated = async () => {
       },
     })
 
-    const yesterdayRewardFund = twoDaysAgoData.totalSnakeAmount * 0.2 + twoDaysAgoData.previousRemaindRewardFund
+    let yesterdayRewardFund
+
+    if (twoDaysAgoData.previousRemaindRewardFund > 0) {
+      yesterdayRewardFund = twoDaysAgoData.totalSnakeAmount * 0.2 + twoDaysAgoData.previousRemaindRewardFund
+    } else {
+      yesterdayRewardFund = twoDaysAgoData.totalSnakeAmount * 0.2
+    }
+
+    // const yesterdayRewardFund = twoDaysAgoData.totalSnakeAmount * 0.2 + twoDaysAgoData.previousRemaindRewardFund
 
     const previousRemaindRewardFund = yesterdayRewardFund - todayData.totalScore * twoDaysAgoData.preyPrice
 
