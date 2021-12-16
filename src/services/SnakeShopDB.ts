@@ -3,7 +3,7 @@ import { Sequelize, Op } from "sequelize"
 import db from "../database/models"
 
 export const writeSnakeShopToAgregated = async () => {
-  const today = new Date().setUTCHours(0, 0, 0, 0)
+  const today = new Date().setUTCHours(12, 0, 0, 0)
 
   const endTime = new Date(today)
 
