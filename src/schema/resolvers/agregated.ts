@@ -20,7 +20,19 @@ const resolvers = {
     getRewardPrice: async (parent: any, args: any, ctx: any) => {
       const { chainId } = args
 
-      const today = new Date().setUTCHours(12, 0, 0, 0)
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
+      } else {
+        today = newDay - 86400000
+      }
 
       const yesterday = new Date(today - 86400000)
 
