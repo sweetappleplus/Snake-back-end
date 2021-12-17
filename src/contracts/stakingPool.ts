@@ -1,4 +1,5 @@
 //@ts-nocheck
+require("dotenv").config()
 import Web3 from "web3"
 import stakingPoolABI from "../const/abi/stakingPoolABI.json"
 
@@ -14,4 +15,4 @@ export async function earned(snakeId) {
   return await stakingPool.methods.earned(snakeId).call()
 }
 
-// earned(45).then(console.log)
+// earned(6).then(console.log)

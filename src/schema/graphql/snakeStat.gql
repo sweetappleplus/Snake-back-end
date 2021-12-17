@@ -1,5 +1,6 @@
 type Snake {
   id: Int
+  snake_id: Int
   chainId: Int
   type: Int
   hatching_time: Date
@@ -16,6 +17,7 @@ type Snake {
   times_rate_updated: Int
   dead: Boolean
   destroy_lock: Date
+  burned: Boolean
 }
 
 input SnakeInput {

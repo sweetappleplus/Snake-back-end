@@ -3,7 +3,7 @@ import { Sequelize } from "sequelize"
 import ActivationCodes from "./ActivationCodes"
 import Bloggers from "./Bloggers"
 import Game from "./Game"
-import Snake from "./Snake"
+import SnakeStat from "./SnakeStat"
 import Person from "./Person"
 import Agregated from "./Agregated"
 import Chain from "./Chain"
@@ -27,7 +27,7 @@ import { runCodesGeneration, run, Cron } from "../../services/cron"
 import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
 import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
 import { shadowSnakeCodesGeneration } from "../../services/shadowSnakeCodesGeneration"
-import { writeSnakeDB } from "../../services/SnakeDB"
+import { writeSnakeDB } from "../../services/SnakeStatDB"
 
 let db: any = {}
 
@@ -39,10 +39,10 @@ const sequelize = new Sequelize(
     host: process.env.POSTGRES_HOST || "localhost",
     port: 5432,
     dialect: "postgres",
-    ssl: true,
-    dialectOptions: {
-      ssl: { require: true, rejectUnauthorized: false },
-    },
+    // ssl: true,
+    // dialectOptions: {
+    //   ssl: { require: true, rejectUnauthorized: false },
+    // },
     // query: {
     //   raw: true,
     //   nest: true,
@@ -68,7 +68,7 @@ var models = [
   ActivationCodes,
   Bloggers,
   Game,
-  Snake,
+  SnakeStat,
   Asset,
   Advert,
   Trade,
@@ -101,7 +101,6 @@ Object.keys(db).forEach((key) => {
 
 sequelize.sync().then(() => {
   Cron()
-  // writeSnakeDB()
 })
 
 db.sequelize = sequelize
