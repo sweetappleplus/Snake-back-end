@@ -122,7 +122,7 @@ export async function getSnakeStats(snakeId) {
   return stats
 }
 
-// getSnakeStats(45).then(console.log(new Date(2000000000 * 1000)))
+// getSnakeStats(68).then(console.log)
 
 export async function updateSnakeLock(snakeId, lockTime) {
   const gas = 500000

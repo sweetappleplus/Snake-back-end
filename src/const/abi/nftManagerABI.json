@@ -5,6 +5,37 @@
       {
         "indexed": true,
         "internalType": "uint256",
+        "name": "snakeId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "stakeAmountBonus",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "applyingTime",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
+      }
+    ],
+    "name": "ApplyShadowSnakeArtifact",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
         "name": "tokenId",
         "type": "uint256"
       }
@@ -62,171 +93,6 @@
     "inputs": [
       {
         "indexed": true,
-        "internalType": "address",
-        "name": "value",
-        "type": "address"
-      },
-      {
-        "indexed": true,
-        "internalType": "bool",
-        "name": "allowance",
-        "type": "bool"
-      }
-    ],
-    "name": "UpdateAllowedAddresses",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "uint256",
-        "name": "artifactId",
-        "type": "uint256"
-      },
-      {
-        "indexed": true,
-        "internalType": "bool",
-        "name": "allowance",
-        "type": "bool"
-      }
-    ],
-    "name": "UpdateAllowedArtifacts",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "token",
-        "type": "address"
-      },
-      {
-        "indexed": true,
-        "internalType": "bool",
-        "name": "allowance",
-        "type": "bool"
-      }
-    ],
-    "name": "UpdateAllowedTokens",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct ArtifactStruct.Artifact",
-        "name": "oldProperties",
-        "type": "tuple"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct ArtifactStruct.Artifact",
-        "name": "newProperties",
-        "type": "tuple"
-      }
-    ],
-    "name": "UpdateArtifactProperties",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "_artifactsNFT",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateArtifactsNFT",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "baseRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateBaseRate",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "bonusRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateBonusFeedRate",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
         "internalType": "uint256",
         "name": "snakeId",
         "type": "uint256"
@@ -251,134 +117,6 @@
       }
     ],
     "name": "UpdateBonusStakeRate",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "newCustodian",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateCustodian",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "aprBonus",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateDiamondAPRBonus",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "maxAppilances",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateDiamondMaxAppliances",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "SnakeType",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "HatchingPeriod",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct EggStruct.Egg",
-        "name": "oldProperties",
-        "type": "tuple"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "SnakeType",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "HatchingPeriod",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct EggStruct.Egg",
-        "name": "newProperties",
-        "type": "tuple"
-      }
-    ],
-    "name": "UpdateEggProperties",
     "type": "event"
   },
   {
@@ -491,32 +229,6 @@
     "anonymous": false,
     "inputs": [
       {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "maxRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateMaxRate",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "tvlBonus",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateMouseTVLBonus",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
         "indexed": true,
         "internalType": "address",
         "name": "router",
@@ -524,150 +236,6 @@
       }
     ],
     "name": "UpdateRouter",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "lockPeriod",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateShadowSnakeDestroyLockPeriod",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "requiredTVL",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateShadowSnakeRequiredTVL",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "tvlMultiplier",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateShadowSnakeTVLMultiplier",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "_snakeEggsNFT",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateSnakeEggsNFT",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "_snakeEggsShop",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateSnakeEggsShop",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Type",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "DeathPoint",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct SnakeStruct.Snake",
-        "name": "oldProperties",
-        "type": "tuple"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Type",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "DeathPoint",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct SnakeStruct.Snake",
-        "name": "newProperties",
-        "type": "tuple"
-      }
-    ],
-    "name": "UpdateSnakeProperties",
     "type": "event"
   },
   {
@@ -857,19 +425,6 @@
     "inputs": [
       {
         "indexed": true,
-        "internalType": "address",
-        "name": "_snakesNFT",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateSnakesNFT",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
         "internalType": "uint256",
         "name": "snakeId",
         "type": "uint256"
@@ -927,19 +482,6 @@
       {
         "indexed": true,
         "internalType": "address",
-        "name": "_stakingPool",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateStakingPool",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
         "name": "token",
         "type": "address"
       },
@@ -951,19 +493,6 @@
       }
     ],
     "name": "UpdateTokenWeightedExchangeRate",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "treshold",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateTreshold",
     "type": "event"
   },
   {
@@ -1253,6 +782,20 @@
   },
   {
     "inputs": [],
+    "name": "blackMambaRequiredStakeAmount",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
     "name": "bonusFeedRate",
     "outputs": [
       {
@@ -1404,7 +947,7 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "id",
+        "name": "tokenId",
         "type": "uint256"
       }
     ],
@@ -1497,6 +1040,58 @@
   {
     "inputs": [
       {
+        "internalType": "uint256",
+        "name": "typeId",
+        "type": "uint256"
+      }
+    ],
+    "name": "getEggTypeProperties",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "Name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "Description",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "URI",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "SnakeType",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "Price",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "HatchingPeriod",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct EggStruct.Egg",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
         "internalType": "address",
         "name": "purchaseToken",
         "type": "address"
@@ -1523,7 +1118,7 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "id",
+        "name": "tokenId",
         "type": "uint256"
       }
     ],
@@ -1661,6 +1256,53 @@
   {
     "inputs": [
       {
+        "internalType": "uint256",
+        "name": "typeId",
+        "type": "uint256"
+      }
+    ],
+    "name": "getSnakeTypeProperties",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "Name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "Description",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "URI",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "Type",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "DeathPoint",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct SnakeStruct.Snake",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
         "internalType": "address",
         "name": "token",
         "type": "address"
@@ -1712,6 +1354,26 @@
       }
     ],
     "name": "isFeeded",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "snakeId",
+        "type": "uint256"
+      }
+    ],
+    "name": "isStakeAmountGraterThanRequired",
     "outputs": [
       {
         "internalType": "bool",
@@ -2219,210 +1881,6 @@
   {
     "inputs": [
       {
-        "internalType": "uint256",
-        "name": "artifactId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "bool",
-        "name": "allowance",
-        "type": "bool"
-      }
-    ],
-    "name": "updateAllowedArtifacts",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "token",
-        "type": "address"
-      },
-      {
-        "internalType": "bool",
-        "name": "allowance",
-        "type": "bool"
-      }
-    ],
-    "name": "updateAllowedTokens",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          }
-        ],
-        "internalType": "struct ArtifactStruct.Artifact",
-        "name": "properties",
-        "type": "tuple"
-      }
-    ],
-    "name": "updateArtifactProperties",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_artifactsNFT",
-        "type": "address"
-      }
-    ],
-    "name": "updateArtifactsNFT",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "_baseRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateBaseRate",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "_bonusFeedRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateBonusFeedRate",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "newCustodian",
-        "type": "address"
-      }
-    ],
-    "name": "updateCustodian",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "aprBonus",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateDiamondAPRBonus",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "maxAppliances",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateDiamondMaxAppliances",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "SnakeType",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "HatchingPeriod",
-            "type": "uint256"
-          }
-        ],
-        "internalType": "struct EggStruct.Egg",
-        "name": "properties",
-        "type": "tuple"
-      }
-    ],
-    "name": "updateEggProperties",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
         "internalType": "address",
         "name": "",
         "type": "address"
@@ -2456,32 +1914,6 @@
   {
     "inputs": [
       {
-        "internalType": "uint256",
-        "name": "_maxRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateMaxRate",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "tvlBonus",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateMouseTVLBonus",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
         "internalType": "address",
         "name": "_router",
         "type": "address"
@@ -2495,135 +1927,12 @@
   {
     "inputs": [
       {
-        "internalType": "uint256",
-        "name": "lockPeriod",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateShadowSnakeDestroyLockPeriod",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "requiredTVL",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateShadowSnakeRequiredTVL",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "tvlMultiplier",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateShadowSnakeTVLMultiplier",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_snakeEggsNFT",
-        "type": "address"
-      }
-    ],
-    "name": "updateSnakeEggsNFT",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_snakeEggsShop",
-        "type": "address"
-      }
-    ],
-    "name": "updateSnakeEggsShop",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Type",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "DeathPoint",
-            "type": "uint256"
-          }
-        ],
-        "internalType": "struct SnakeStruct.Snake",
-        "name": "properties",
-        "type": "tuple"
-      }
-    ],
-    "name": "updateSnakeProperties",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
         "internalType": "address",
         "name": "token",
         "type": "address"
       }
     ],
     "name": "updateSnakeToken",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_snakesNFT",
-        "type": "address"
-      }
-    ],
-    "name": "updateSnakesNFT",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -2652,19 +1961,6 @@
     "inputs": [
       {
         "internalType": "address",
-        "name": "_stakingPool",
-        "type": "address"
-      }
-    ],
-    "name": "updateStakingPool",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
         "name": "token",
         "type": "address"
       },
@@ -2675,19 +1971,6 @@
       }
     ],
     "name": "updateTokenWeightedExchangeRate",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "_treshold",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateTreshold",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -2785,6 +2068,1344 @@
       }
     ],
     "name": "feedSnake",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "previousOwner",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "newOwner",
+        "type": "address"
+      }
+    ],
+    "name": "OwnershipTransferred",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "receiver",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "name": "Rescue",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "receiver",
+        "type": "address"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "name": "RescueToken",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "bool",
+        "name": "useWeightedRates",
+        "type": "bool"
+      }
+    ],
+    "name": "ToggleUseWeightedRates",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "router",
+        "type": "address"
+      }
+    ],
+    "name": "UpdateRouter",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      }
+    ],
+    "name": "UpdateSnakeToken",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "newRate",
+        "type": "uint256"
+      }
+    ],
+    "name": "UpdateTokenWeightedExchangeRate",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "APPLY_ARTIFACT_TYPEHASH",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "APPLY_GAME_RESULTS_TYPEHASH",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "DOMAIN_SEPARATOR",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "UPDATE_GAME_BALANCE_TYPEHASH",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "UPDATE_STAKE_AMOUNT_TYPEHASH",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "acceptOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "allowedAddresses",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "allowedArtifacts",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "allowedTokens",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "applyArtifactNonces",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "applyGameResultsNonces",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "artifacts",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "BonusAPR",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "artifactsApplied",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "artifactsNFT",
+    "outputs": [
+      {
+        "internalType": "contract IBEP1155",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "artifactsProperties",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "Name",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "Description",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "URI",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "Price",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "baseRate",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "bonusFeedRate",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "custodian",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "diamondAPRBonus",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "diamondMaxAppliances",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "eggs",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "Id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "PurchasingAmount",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "PurchasingTime",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "SnakeType",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "eggsProperties",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "Name",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "Description",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "URI",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "SnakeType",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "Price",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "HatchingPeriod",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "purchaseToken",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "purchaseTokenAmount",
+        "type": "uint256"
+      }
+    ],
+    "name": "getSnakeEquivalentAmount",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "snakeEquivalentAmount",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "snakeTokenAmount",
+        "type": "uint256"
+      }
+    ],
+    "name": "getTokenEquivalentAmount",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "tokenEquivalentAmount",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "bytes4",
+        "name": "",
+        "type": "bytes4"
+      }
+    ],
+    "name": "logicTargets",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "lowerAdmin",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "maxRate",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "mouseTVLBonus",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "newOwner",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "owner",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "percentPrecision",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "promocodeAPRBonus",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "renounceOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_to",
+        "type": "address"
+      },
+      {
+        "internalType": "address",
+        "name": "_token",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_amount",
+        "type": "uint256"
+      }
+    ],
+    "name": "rescue",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address payable",
+        "name": "_to",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_amount",
+        "type": "uint256"
+      }
+    ],
+    "name": "rescueBNB",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "router",
+    "outputs": [
+      {
+        "internalType": "contract IRouter",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "shadowSnakeDestroyLockPeriod",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "shadowSnakeRequiredTVL",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "shadowSnakeTVLMultiplier",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "snakeAppliedArtifacts",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "TimesMysteryBoxApplied",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "TimesDiamondApplied",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "TimesBombApplied",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "TimesMouseApplied",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "TimesShadowSnakeApplied",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "TimesTrophyApplied",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bool",
+        "name": "IsRainbowUnicornApplied",
+        "type": "bool"
+      },
+      {
+        "internalType": "bool",
+        "name": "IsSnakeHunterApplied",
+        "type": "bool"
+      },
+      {
+        "internalType": "bool",
+        "name": "IsSnakeCharmerApplied",
+        "type": "bool"
+      },
+      {
+        "internalType": "uint256",
+        "name": "TimesSnakeTimeApplied",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "snakeEggsNFT",
+    "outputs": [
+      {
+        "internalType": "contract IBEP721Enumerable",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "snakeEggsShop",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "snakeToken",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "snakes",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "Id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "Type",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "HatchingTime",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "APR",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "BonusAPR",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "StakeAmount",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "GameBalance",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "TimesFeeded",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "TimesFeededMoreThanTreshold",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "PreviousFeededTime",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "LastFeededTime",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "TimesRateUpdated",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bool",
+        "name": "IsDead",
+        "type": "bool"
+      },
+      {
+        "internalType": "uint256",
+        "name": "DestroyLock",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "snakesNFT",
+    "outputs": [
+      {
+        "internalType": "contract IBEP721Enumerable",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "name": "snakesProperties",
+    "outputs": [
+      {
+        "internalType": "string",
+        "name": "Name",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "Description",
+        "type": "string"
+      },
+      {
+        "internalType": "string",
+        "name": "URI",
+        "type": "string"
+      },
+      {
+        "internalType": "uint256",
+        "name": "Type",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "DeathPoint",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "stakingPool",
+    "outputs": [
+      {
+        "internalType": "contract ILockStakingRewardsPool",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "toggleUseWeightedRates",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "transferOwner",
+        "type": "address"
+      }
+    ],
+    "name": "transferOwnership",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "treshold",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_address",
+        "type": "address"
+      },
+      {
+        "internalType": "bool",
+        "name": "_value",
+        "type": "bool"
+      }
+    ],
+    "name": "updateAllowedAddresses",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "updateGameBalanceNonces",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_address",
+        "type": "address"
+      }
+    ],
+    "name": "updateLowerAdmin",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_router",
+        "type": "address"
+      }
+    ],
+    "name": "updateRouter",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      }
+    ],
+    "name": "updateSnakeToken",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "updateStakeAmountNonces",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      },
+      {
+        "internalType": "uint256",
+        "name": "rate",
+        "type": "uint256"
+      }
+    ],
+    "name": "updateTokenWeightedExchangeRate",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "useWeightedRates",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "version",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "weightedTokenSnakeExchangeRates",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_target",
+        "type": "address"
+      }
+    ],
+    "name": "initialize",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "snakeId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "purchasingTime",
+        "type": "uint256"
+      }
+    ],
+    "name": "updateHatchingTime",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "snakeId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "name": "reduceGameBalance",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "snakeId",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "lockTime",
+        "type": "uint256"
+      }
+    ],
+    "name": "updateSnakeLock",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -3101,171 +3722,6 @@
     "inputs": [
       {
         "indexed": true,
-        "internalType": "address",
-        "name": "value",
-        "type": "address"
-      },
-      {
-        "indexed": true,
-        "internalType": "bool",
-        "name": "allowance",
-        "type": "bool"
-      }
-    ],
-    "name": "UpdateAllowedAddresses",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "uint256",
-        "name": "artifactId",
-        "type": "uint256"
-      },
-      {
-        "indexed": true,
-        "internalType": "bool",
-        "name": "allowance",
-        "type": "bool"
-      }
-    ],
-    "name": "UpdateAllowedArtifacts",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "token",
-        "type": "address"
-      },
-      {
-        "indexed": true,
-        "internalType": "bool",
-        "name": "allowance",
-        "type": "bool"
-      }
-    ],
-    "name": "UpdateAllowedTokens",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct ArtifactStruct.Artifact",
-        "name": "oldProperties",
-        "type": "tuple"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct ArtifactStruct.Artifact",
-        "name": "newProperties",
-        "type": "tuple"
-      }
-    ],
-    "name": "UpdateArtifactProperties",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "_artifactsNFT",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateArtifactsNFT",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "baseRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateBaseRate",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "bonusRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateBonusFeedRate",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
         "internalType": "uint256",
         "name": "snakeId",
         "type": "uint256"
@@ -3290,134 +3746,6 @@
       }
     ],
     "name": "UpdateBonusStakeRate",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "newCustodian",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateCustodian",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "aprBonus",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateDiamondAPRBonus",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "maxAppilances",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateDiamondMaxAppliances",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "SnakeType",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "HatchingPeriod",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct EggStruct.Egg",
-        "name": "oldProperties",
-        "type": "tuple"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "SnakeType",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "HatchingPeriod",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct EggStruct.Egg",
-        "name": "newProperties",
-        "type": "tuple"
-      }
-    ],
-    "name": "UpdateEggProperties",
     "type": "event"
   },
   {
@@ -3530,32 +3858,6 @@
     "anonymous": false,
     "inputs": [
       {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "maxRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateMaxRate",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "tvlBonus",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateMouseTVLBonus",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
         "indexed": true,
         "internalType": "address",
         "name": "router",
@@ -3563,150 +3865,6 @@
       }
     ],
     "name": "UpdateRouter",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "lockPeriod",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateShadowSnakeDestroyLockPeriod",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "requiredTVL",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateShadowSnakeRequiredTVL",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "tvlMultiplier",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateShadowSnakeTVLMultiplier",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "_snakeEggsNFT",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateSnakeEggsNFT",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
-        "name": "_snakeEggsShop",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateSnakeEggsShop",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Type",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "DeathPoint",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct SnakeStruct.Snake",
-        "name": "oldProperties",
-        "type": "tuple"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Type",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "DeathPoint",
-            "type": "uint256"
-          }
-        ],
-        "indexed": false,
-        "internalType": "struct SnakeStruct.Snake",
-        "name": "newProperties",
-        "type": "tuple"
-      }
-    ],
-    "name": "UpdateSnakeProperties",
     "type": "event"
   },
   {
@@ -3896,19 +4054,6 @@
     "inputs": [
       {
         "indexed": true,
-        "internalType": "address",
-        "name": "_snakesNFT",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateSnakesNFT",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
         "internalType": "uint256",
         "name": "snakeId",
         "type": "uint256"
@@ -3966,19 +4111,6 @@
       {
         "indexed": true,
         "internalType": "address",
-        "name": "_stakingPool",
-        "type": "address"
-      }
-    ],
-    "name": "UpdateStakingPool",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": true,
-        "internalType": "address",
         "name": "token",
         "type": "address"
       },
@@ -3993,19 +4125,6 @@
     "type": "event"
   },
   {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "treshold",
-        "type": "uint256"
-      }
-    ],
-    "name": "UpdateTreshold",
-    "type": "event"
-  },
-  {
     "inputs": [],
     "name": "APPLY_ARTIFACT_TYPEHASH",
     "outputs": [
@@ -4016,7 +4135,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4029,7 +4149,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4042,7 +4163,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4055,7 +4177,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4068,7 +4191,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4094,7 +4218,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4113,7 +4238,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4132,7 +4258,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4151,7 +4278,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4170,7 +4298,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4189,7 +4318,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4213,7 +4343,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4226,7 +4357,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4260,7 +4392,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4273,7 +4406,22 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "blackMambaRequiredStakeAmount",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4286,7 +4434,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4299,7 +4448,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4325,7 +4475,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4338,7 +4489,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4372,7 +4524,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4416,13 +4569,14 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "id",
+        "name": "tokenId",
         "type": "uint256"
       }
     ],
@@ -4467,7 +4621,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4508,7 +4663,60 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "typeId",
+        "type": "uint256"
+      }
+    ],
+    "name": "getEggTypeProperties",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "Name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "Description",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "URI",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "SnakeType",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "Price",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "HatchingPeriod",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct EggStruct.Egg",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4532,13 +4740,14 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "id",
+        "name": "tokenId",
         "type": "uint256"
       }
     ],
@@ -4578,7 +4787,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4669,7 +4879,55 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "typeId",
+        "type": "uint256"
+      }
+    ],
+    "name": "getSnakeTypeProperties",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "Name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "Description",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "URI",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "Type",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "DeathPoint",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct SnakeStruct.Snake",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4693,7 +4951,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4712,7 +4971,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4731,7 +4991,28 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "snakeId",
+        "type": "uint256"
+      }
+    ],
+    "name": "isStakeAmountGraterThanRequired",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4750,7 +5031,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4763,7 +5045,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4776,7 +5059,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4789,7 +5073,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4802,7 +5087,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4815,7 +5101,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4828,7 +5115,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4841,7 +5129,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4861,7 +5150,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4874,7 +5164,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4887,7 +5178,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4900,7 +5192,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -4964,7 +5257,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4977,7 +5271,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -4990,7 +5285,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -5003,7 +5299,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -5087,7 +5384,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -5100,7 +5398,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -5139,7 +5438,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -5152,7 +5452,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -5185,7 +5486,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -5208,210 +5510,6 @@
   {
     "inputs": [
       {
-        "internalType": "uint256",
-        "name": "artifactId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "bool",
-        "name": "allowance",
-        "type": "bool"
-      }
-    ],
-    "name": "updateAllowedArtifacts",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "token",
-        "type": "address"
-      },
-      {
-        "internalType": "bool",
-        "name": "allowance",
-        "type": "bool"
-      }
-    ],
-    "name": "updateAllowedTokens",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          }
-        ],
-        "internalType": "struct ArtifactStruct.Artifact",
-        "name": "properties",
-        "type": "tuple"
-      }
-    ],
-    "name": "updateArtifactProperties",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_artifactsNFT",
-        "type": "address"
-      }
-    ],
-    "name": "updateArtifactsNFT",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "_baseRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateBaseRate",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "_bonusFeedRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateBonusFeedRate",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "newCustodian",
-        "type": "address"
-      }
-    ],
-    "name": "updateCustodian",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "aprBonus",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateDiamondAPRBonus",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "maxAppliances",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateDiamondMaxAppliances",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "SnakeType",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "HatchingPeriod",
-            "type": "uint256"
-          }
-        ],
-        "internalType": "struct EggStruct.Egg",
-        "name": "properties",
-        "type": "tuple"
-      }
-    ],
-    "name": "updateEggProperties",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
         "internalType": "address",
         "name": "",
         "type": "address"
@@ -5426,7 +5524,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -5444,148 +5543,12 @@
   {
     "inputs": [
       {
-        "internalType": "uint256",
-        "name": "_maxRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateMaxRate",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "tvlBonus",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateMouseTVLBonus",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
         "internalType": "address",
         "name": "_router",
         "type": "address"
       }
     ],
     "name": "updateRouter",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "lockPeriod",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateShadowSnakeDestroyLockPeriod",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "requiredTVL",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateShadowSnakeRequiredTVL",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "tvlMultiplier",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateShadowSnakeTVLMultiplier",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_snakeEggsNFT",
-        "type": "address"
-      }
-    ],
-    "name": "updateSnakeEggsNFT",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_snakeEggsShop",
-        "type": "address"
-      }
-    ],
-    "name": "updateSnakeEggsShop",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "id",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Type",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "DeathPoint",
-            "type": "uint256"
-          }
-        ],
-        "internalType": "struct SnakeStruct.Snake",
-        "name": "properties",
-        "type": "tuple"
-      }
-    ],
-    "name": "updateSnakeProperties",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -5607,19 +5570,6 @@
     "inputs": [
       {
         "internalType": "address",
-        "name": "_snakesNFT",
-        "type": "address"
-      }
-    ],
-    "name": "updateSnakesNFT",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
         "name": "",
         "type": "address"
       }
@@ -5633,20 +5583,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_stakingPool",
-        "type": "address"
-      }
-    ],
-    "name": "updateStakingPool",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -5667,19 +5605,6 @@
     "type": "function"
   },
   {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "_treshold",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateTreshold",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
     "inputs": [],
     "name": "useWeightedRates",
     "outputs": [
@@ -5690,7 +5615,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -5703,7 +5629,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -5722,7 +5649,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -5842,7 +5770,39 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "snakeId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "stakeAmountBonus",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "applyingTime",
+        "type": "uint256"
+      },
+      {
+        "indexed": true,
+        "internalType": "address",
+        "name": "user",
+        "type": "address"
+      }
+    ],
+    "name": "ApplyShadowSnakeArtifact",
+    "type": "event"
   },
   {
     "anonymous": false,
@@ -6045,6 +6005,19 @@
     "anonymous": false,
     "inputs": [
       {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "requiredStakeAmount",
+        "type": "uint256"
+      }
+    ],
+    "name": "UpdateBlackMambaRequiredStakeAmount",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
         "indexed": false,
         "internalType": "uint256",
         "name": "bonusRate",
@@ -6809,7 +6782,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -6822,7 +6796,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -6835,7 +6810,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -6848,7 +6824,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -6861,7 +6838,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -6887,7 +6865,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -6906,7 +6885,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -6925,7 +6905,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -6944,7 +6925,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -6963,7 +6945,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -6982,7 +6965,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7006,7 +6990,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7019,7 +7004,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7053,7 +7039,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7066,7 +7053,22 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "blackMambaRequiredStakeAmount",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7079,7 +7081,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7092,7 +7095,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7118,7 +7122,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7131,7 +7136,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7165,7 +7171,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7209,13 +7216,14 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "id",
+        "name": "tokenId",
         "type": "uint256"
       }
     ],
@@ -7260,7 +7268,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7301,7 +7310,60 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "typeId",
+        "type": "uint256"
+      }
+    ],
+    "name": "getEggTypeProperties",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "Name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "Description",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "URI",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "SnakeType",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "Price",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "HatchingPeriod",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct EggStruct.Egg",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7325,13 +7387,14 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "id",
+        "name": "tokenId",
         "type": "uint256"
       }
     ],
@@ -7371,7 +7434,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7462,7 +7526,55 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "typeId",
+        "type": "uint256"
+      }
+    ],
+    "name": "getSnakeTypeProperties",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "Name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "Description",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "URI",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "Type",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "DeathPoint",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct SnakeStruct.Snake",
+        "name": "",
+        "type": "tuple"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7486,7 +7598,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7505,7 +7618,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7524,7 +7638,28 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "snakeId",
+        "type": "uint256"
+      }
+    ],
+    "name": "isStakeAmountGraterThanRequired",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7543,7 +7678,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7556,7 +7692,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7569,7 +7706,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7582,7 +7720,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7595,7 +7734,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7608,7 +7748,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7621,7 +7762,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7634,7 +7776,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7654,7 +7797,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7667,7 +7811,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7680,7 +7825,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7693,7 +7839,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7757,7 +7904,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7770,7 +7918,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7783,7 +7932,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7796,7 +7946,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7880,7 +8031,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7893,7 +8045,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -7932,7 +8085,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7945,7 +8099,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [],
@@ -7978,7 +8133,8 @@
       }
     ],
     "stateMutability": "view",
-    "type": "function"
+    "type": "function",
+    "constant": true
   },
   {
     "inputs": [
@@ -8001,17 +8157,157 @@
   {
     "inputs": [
       {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "updateGameBalanceNonces",
+    "outputs": [
+      {
         "internalType": "uint256",
-        "name": "artifactId",
+        "name": "",
         "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_address",
+        "type": "address"
+      }
+    ],
+    "name": "updateLowerAdmin",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_router",
+        "type": "address"
+      }
+    ],
+    "name": "updateRouter",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
+      }
+    ],
+    "name": "updateSnakeToken",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "updateStakeAmountNonces",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "token",
+        "type": "address"
       },
       {
+        "internalType": "uint256",
+        "name": "rate",
+        "type": "uint256"
+      }
+    ],
+    "name": "updateTokenWeightedExchangeRate",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "useWeightedRates",
+    "outputs": [
+      {
         "internalType": "bool",
-        "name": "allowance",
+        "name": "",
         "type": "bool"
       }
     ],
-    "name": "updateAllowedArtifacts",
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [],
+    "name": "version",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "name": "weightedTokenSnakeExchangeRates",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function",
+    "constant": true
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_target",
+        "type": "address"
+      }
+    ],
+    "name": "initialize",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -8038,38 +8334,68 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "id",
+        "name": "artifactId",
         "type": "uint256"
       },
       {
-        "components": [
-          {
-            "internalType": "string",
-            "name": "Name",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "Description",
-            "type": "string"
-          },
-          {
-            "internalType": "string",
-            "name": "URI",
-            "type": "string"
-          },
-          {
-            "internalType": "uint256",
-            "name": "Price",
-            "type": "uint256"
-          }
-        ],
-        "internalType": "struct ArtifactStruct.Artifact",
-        "name": "properties",
-        "type": "tuple"
+        "internalType": "bool",
+        "name": "allowance",
+        "type": "bool"
       }
     ],
-    "name": "updateArtifactProperties",
+    "name": "updateAllowedArtifacts",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_snakeEggsShop",
+        "type": "address"
+      }
+    ],
+    "name": "updateSnakeEggsShop",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_stakingPool",
+        "type": "address"
+      }
+    ],
+    "name": "updateStakingPool",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_snakeEggsNFT",
+        "type": "address"
+      }
+    ],
+    "name": "updateSnakeEggsNFT",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "_snakesNFT",
+        "type": "address"
+      }
+    ],
+    "name": "updateSnakesNFT",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -8083,6 +8409,19 @@
       }
     ],
     "name": "updateArtifactsNFT",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_treshold",
+        "type": "uint256"
+      }
+    ],
+    "name": "updateTreshold",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -8109,6 +8448,19 @@
       }
     ],
     "name": "updateBonusFeedRate",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_maxRate",
+        "type": "uint256"
+      }
+    ],
+    "name": "updateMaxRate",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -8143,11 +8495,56 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "maxAppliances",
+        "name": "tvlBonus",
         "type": "uint256"
       }
     ],
-    "name": "updateDiamondMaxAppliances",
+    "name": "updateMouseTVLBonus",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "components": [
+          {
+            "internalType": "string",
+            "name": "Name",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "Description",
+            "type": "string"
+          },
+          {
+            "internalType": "string",
+            "name": "URI",
+            "type": "string"
+          },
+          {
+            "internalType": "uint256",
+            "name": "Type",
+            "type": "uint256"
+          },
+          {
+            "internalType": "uint256",
+            "name": "DeathPoint",
+            "type": "uint256"
+          }
+        ],
+        "internalType": "struct SnakeStruct.Snake",
+        "name": "properties",
+        "type": "tuple"
+      }
+    ],
+    "name": "updateSnakeProperties",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -8205,142 +8602,6 @@
   {
     "inputs": [
       {
-        "internalType": "address",
-        "name": "",
-        "type": "address"
-      }
-    ],
-    "name": "updateGameBalanceNonces",
-    "outputs": [
-      {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_address",
-        "type": "address"
-      }
-    ],
-    "name": "updateLowerAdmin",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "_maxRate",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateMaxRate",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "tvlBonus",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateMouseTVLBonus",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_router",
-        "type": "address"
-      }
-    ],
-    "name": "updateRouter",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "lockPeriod",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateShadowSnakeDestroyLockPeriod",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "requiredTVL",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateShadowSnakeRequiredTVL",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "tvlMultiplier",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateShadowSnakeTVLMultiplier",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_snakeEggsNFT",
-        "type": "address"
-      }
-    ],
-    "name": "updateSnakeEggsNFT",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_snakeEggsShop",
-        "type": "address"
-      }
-    ],
-    "name": "updateSnakeEggsShop",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
         "internalType": "uint256",
         "name": "id",
         "type": "uint256"
@@ -8364,97 +8625,16 @@
           },
           {
             "internalType": "uint256",
-            "name": "Type",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "DeathPoint",
+            "name": "Price",
             "type": "uint256"
           }
         ],
-        "internalType": "struct SnakeStruct.Snake",
+        "internalType": "struct ArtifactStruct.Artifact",
         "name": "properties",
         "type": "tuple"
       }
     ],
-    "name": "updateSnakeProperties",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "token",
-        "type": "address"
-      }
-    ],
-    "name": "updateSnakeToken",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_snakesNFT",
-        "type": "address"
-      }
-    ],
-    "name": "updateSnakesNFT",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "",
-        "type": "address"
-      }
-    ],
-    "name": "updateStakeAmountNonces",
-    "outputs": [
-      {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_stakingPool",
-        "type": "address"
-      }
-    ],
-    "name": "updateStakingPool",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "token",
-        "type": "address"
-      },
-      {
-        "internalType": "uint256",
-        "name": "rate",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateTokenWeightedExchangeRate",
+    "name": "updateArtifactProperties",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -8463,398 +8643,13 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "_treshold",
+        "name": "requiredStakeAmount",
         "type": "uint256"
       }
     ],
-    "name": "updateTreshold",
+    "name": "updateMambaRequiredStakeAmount",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "useWeightedRates",
-    "outputs": [
-      {
-        "internalType": "bool",
-        "name": "",
-        "type": "bool"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "version",
-    "outputs": [
-      {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "",
-        "type": "address"
-      }
-    ],
-    "name": "weightedTokenSnakeExchangeRates",
-    "outputs": [
-      {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "address",
-        "name": "_target",
-        "type": "address"
-      }
-    ],
-    "name": "initialize",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "snakeId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "stakeAmount",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "gameBalance",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "deadline",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint8",
-        "name": "v",
-        "type": "uint8"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "r",
-        "type": "bytes32"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "s",
-        "type": "bytes32"
-      }
-    ],
-    "name": "applyGameResultsBySign",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "snakeId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "stakeAmount",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "gameBalance",
-        "type": "uint256"
-      }
-    ],
-    "name": "applyGameResults",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "snakeId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "stakeAmount",
-        "type": "uint256"
-      },
-      {
-        "internalType": "bool",
-        "name": "increase",
-        "type": "bool"
-      },
-      {
-        "internalType": "uint256",
-        "name": "artifactId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "deadline",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint8",
-        "name": "v",
-        "type": "uint8"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "r",
-        "type": "bytes32"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "s",
-        "type": "bytes32"
-      }
-    ],
-    "name": "updateStakeAmountBySign",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "snakeId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "stakeAmount",
-        "type": "uint256"
-      },
-      {
-        "internalType": "bool",
-        "name": "increase",
-        "type": "bool"
-      },
-      {
-        "internalType": "uint256",
-        "name": "artifactId",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateStakeAmount",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "snakeId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "gameBalance",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "artifactId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "deadline",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint8",
-        "name": "v",
-        "type": "uint8"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "r",
-        "type": "bytes32"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "s",
-        "type": "bytes32"
-      }
-    ],
-    "name": "updateGameBalanceBySign",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "snakeId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "gameBalance",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "artifactId",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateGameBalance",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "snakeId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "rate",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateBonusStakeRate",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "tokenId",
-        "type": "uint256"
-      },
-      {
-        "components": [
-          {
-            "internalType": "uint256",
-            "name": "Id",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "PurchasingAmount",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "PurchasingTime",
-            "type": "uint256"
-          },
-          {
-            "internalType": "uint256",
-            "name": "SnakeType",
-            "type": "uint256"
-          }
-        ],
-        "internalType": "struct EggStatsStruct.EggStats",
-        "name": "stats",
-        "type": "tuple"
-      }
-    ],
-    "name": "updateEggStats",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "snakeId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "updateAmount",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "lockPeriod",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "deadline",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint8",
-        "name": "v",
-        "type": "uint8"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "r",
-        "type": "bytes32"
-      },
-      {
-        "internalType": "bytes32",
-        "name": "s",
-        "type": "bytes32"
-      }
-    ],
-    "name": "applyShadowSnakeBySign",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      {
-        "internalType": "uint256",
-        "name": "snakeId",
-        "type": "uint256"
-      },
-      {
-        "internalType": "uint256",
-        "name": "lockTime",
-        "type": "uint256"
-      }
-    ],
-    "name": "updateSnakeLock",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  }
+  }  
 ]
