@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { Sequelize, Op } from "sequelize"
 import db from "../database/models"
-import { getSnakeStats } from "./nftManagerMethods"
+import { getSnakeStatistic } from "../contracts/nftManager"
 import { earned } from "../contracts/stakingPool"
 import axios from "axios"
 
@@ -46,27 +46,52 @@ export const writeSnakeStatDB = async () => {
     // console.log("lastSnake", lastSnake[0].eggId)
 
     for (let i = 1; i <= lastSnake[0].eggId; i++) {
+      // for (let i = 6; i <= 10; i++) {
       try {
-        const stat = await getSnakeStats(i)
+        const stat = await getSnakeStatistic(i, chain.chainId)
 
-        const snakeEarned = await earned(i)
+        if (stat == "snake burned") {
+          const foundItem = await db.SnakeStat.findOne({
+            where: { chainId: chain.chainId, snake_id: i },
+          })
+          if (!foundItem) {
+            await db.SnakeStat.create({
+              snake_id: i,
+              chainId: chain.chainId,
+              burned: true,
+            })
+          } else {
+            await db.SnakeStat.update(
+              {
+                burned: true,
+              },
+              {
+                where: {
+                  snake_id: i,
+                  chainId: chain.chainId,
+                },
+              }
+            )
+          }
+        } else {
+          const snakeEarned = await earned(i, chain.chainId)
 
-        const earn = snakeEarned / 10 ** 18
+          const earn = snakeEarned / 10 ** 18
 
-        const APR = stat.APR / 10 ** 18
+          const APR = stat.APR / 10 ** 18
 
-        const BonusAPR = stat.BonusAPR / 10 ** 18
+          const BonusAPR = stat.BonusAPR / 10 ** 18
 
-        const TVL = stat.StakeAmount / 10 ** 18
+          const TVL = stat.StakeAmount / 10 ** 18
 
-        const GameBalance = stat.GameBalance / 10 ** 18
+          const GameBalance = stat.GameBalance / 10 ** 18
 
-        const MarketPrice = (TVL + GameBalance + earn) * rate
+          const MarketPrice = (TVL + GameBalance + earn) * rate
 
-        await db.SnakeStat.findOne({
-          where: { chainId: chain.chainId, snake_id: i },
-        }).then(async (result) => {
-          if (result == null) {
+          const foundItem = await db.SnakeStat.findOne({
+            where: { chainId: chain.chainId, snake_id: i },
+          })
+          if (!foundItem) {
             await db.SnakeStat.create({
               snake_id: i,
               chainId: chain.chainId,
@@ -113,35 +138,10 @@ export const writeSnakeStatDB = async () => {
               }
             )
           }
-        })
-      } catch (error) {
-        await db.SnakeStat.findOne({
-          where: { chainId: chain.chainId, snake_id: i },
-        }).then(async (result) => {
-          if (result == null) {
-            await db.SnakeStat.create({
-              snake_id: i,
-              chainId: chain.chainId,
-              burned: true,
-            })
-          } else {
-            await db.SnakeStat.update(
-              {
-                burned: true,
-              },
-              {
-                where: {
-                  snake_id: i,
-                  chainId: chain.chainId,
-                },
-              }
-            )
-          }
-        })
-        continue
+        }
+      } catch (e) {
+        console.error(e.message)
       }
     }
   }
 }
-
-// writeSnakeStatDB()
