@@ -5,6 +5,7 @@ import { activationCodesGeneration } from "./activationCodesGeneration"
 import { writeSnakeShopContracts } from "./saveData"
 import { writeFoodToAgregated } from "./writeFoodToAgregated"
 import { writeRewardToAgregated } from "./AgregatedDB"
+import { writeSnakeStatDB } from "./SnakeStatDB"
 
 export const runCodesGeneration = async (): Promise<void> => {
   let dataExist
@@ -24,13 +25,13 @@ export const runCodesGeneration = async (): Promise<void> => {
 }
 
 export const run = () => {
-  writeSnakeShopContracts()
+  writeSnakeShopContracts().then(() => writeSnakeStatDB())
   writeFoodToAgregated().then(() => writeRewardToAgregated())
 }
 
 export const Cron = () => {
   run()
-  cron.schedule("* */1 * * *", () => {
+  cron.schedule("10 0 */1 * * *", () => {
     run()
   })
 }
