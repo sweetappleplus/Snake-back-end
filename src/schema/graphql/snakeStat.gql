@@ -1,4 +1,4 @@
-type Snake {
+type SnakeStats {
   id: Int
   snake_id: Int
   chainId: Int
@@ -20,17 +20,13 @@ type Snake {
   burned: Boolean
 }
 
-input SnakeInput {
-  id: Int
+input SnakeStatsInput {
+  snake_id: Int
   type: Int
-  dead: Boolean
 }
 
 extend type Query {
-  getSnakeInfo(id: Int!): Snake
-  listSnakes(type: Int, dead: Boolean): [Snake]
-}
-
-extend type Mutation {
-  createOrUpdateSnake(fields: SnakeInput): Snake
+  getSnakeStats(countSnakes: Int, chainId: Int): [SnakeStats]
+  getSnakeInfo(id: Int!): SnakeStats
+  listSnakes(type: Int, burned: Boolean): [SnakeStats]
 }
