@@ -25,13 +25,14 @@ export const runCodesGeneration = async (): Promise<void> => {
 }
 
 export const run = () => {
-  writeSnakeShopContracts().then(() => writeSnakeStatDB())
+  writeSnakeShopContracts()
   writeFoodToAgregated().then(() => writeRewardToAgregated())
+  writeSnakeStatDB()
 }
 
 export const Cron = () => {
   run()
-  cron.schedule("10 0 */1 * * *", () => {
+  cron.schedule("30 0 */1 * * *", () => {
     run()
   })
 }
