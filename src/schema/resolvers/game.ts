@@ -419,7 +419,8 @@ const resolvers = {
             (snakeType === "1" && dailyGamesPlayed <= 5) ||
             (snakeType === "2" && dailyGamesPlayed <= 5) ||
             (snakeType === "3" && dailyGamesPlayed <= 7) ||
-            (snakeType === "4" && dailyGamesPlayed <= 10)
+            (snakeType === "4" && dailyGamesPlayed <= 10) ||
+            (snakeType === "5" && dailyGamesPlayed <= 5)
           ) {
             const yesterday = new Date(today - 86400000)
 
