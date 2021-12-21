@@ -1,4 +1,4 @@
-import { Op } from "sequelize"
+//@ts-nocheck
 import db from "../../database/models"
 
 const cache = {
