@@ -6,37 +6,32 @@ const cache = {
   data: [],
 }
 
+const cacheTestnet = {
+  lastUpdate: 0,
+  data: [],
+}
+
 const resolvers = {
   Query: {
-    getSnakeInfo: async (parent: any, args: any, ctx: any) => {
-      const snake = await db.SnakeStat.findOne({
-        where: {
-          ...args,
-        },
-      })
-      return snake
-    },
-    listSnakes: async (parent: any, args: any, ctx: any) => {
-      const snakes = await db.SnakeStat.findAll({
-        where: {
-          ...args,
-        },
-      })
-      return snakes
-    },
     getSnakeStats: async (parent: any, args: any, ctx: any) => {
-      const { chainId, countSnakes } = args
+      // console.log("args", args)
+      const { chainId, countSnakes, filter } = args
       const date = new Date().getTime()
 
       const refetch = async () => {
         const snakes = await db.SnakeStat.findAll({
-          order: [["id", "DESC"]],
+          // order: [["id", "DESC"]],
           where: { burned: false, chainId },
         })
 
         const stats = [...getData(snakes)] // .sort((a, b) => b.time - a.time)
-        cache.data = stats
-        cache.lastUpdate = date
+        if (chainId == 56) {
+          cache.data = stats
+          cache.lastUpdate = date
+        } else {
+          cacheTestnet.data = stats
+          cacheTestnet.lastUpdate = date
+        }
       }
 
       const getData = (arr: Array<any>): Array<any> => {
@@ -53,19 +48,36 @@ const resolvers = {
         return res
       }
 
-      if (cache.data.length) {
-        const timePassedInMinutes = (date - cache.lastUpdate) / 1000 / 60
-        const isUpdate = timePassedInMinutes > 60
-        if (isUpdate) {
-          const cached = cache.data
-          await refetch()
-          return cached.slice(0, countSnakes)
+      if (chainId == 56) {
+        if (cache.data.length) {
+          const timePassedInMinutes = (date - cache.lastUpdate) / 1000 / 60
+          const isUpdate = timePassedInMinutes > 30
+          if (isUpdate) {
+            const cached = cache.data.sort((a, b) => b[filter] - a[filter])
+            await refetch()
+            return cached.slice(countSnakes - 10, countSnakes)
+          } else {
+            return cache.data.sort((a, b) => b[filter] - a[filter]).slice(countSnakes - 10, countSnakes)
+          }
         } else {
-          return cache.data.slice(0, countSnakes)
+          await refetch()
+          return cache.data.sort((a, b) => b[filter] - a[filter]).slice(countSnakes - 10, countSnakes)
         }
       } else {
-        await refetch()
-        return cache.data.slice(0, countSnakes)
+        if (cacheTestnet.data.length) {
+          const timePassedInMinutes = (date - cacheTestnet.lastUpdate) / 1000 / 60
+          const isUpdate = timePassedInMinutes > 30
+          if (isUpdate) {
+            const cached = cacheTestnet.data.sort((a, b) => b[filter] - a[filter])
+            await refetch()
+            return cached.slice(countSnakes - 10, countSnakes)
+          } else {
+            return cacheTestnet.data.sort((a, b) => b[filter] - a[filter]).slice(countSnakes - 10, countSnakes)
+          }
+        } else {
+          await refetch()
+          return cacheTestnet.data.sort((a, b) => b[filter] - a[filter]).slice(countSnakes - 10, countSnakes)
+        }
       }
     },
   },

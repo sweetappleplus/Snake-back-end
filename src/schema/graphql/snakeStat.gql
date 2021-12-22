@@ -26,7 +26,5 @@ input SnakeStatsInput {
 }
 
 extend type Query {
-  getSnakeStats(countSnakes: Int!, chainId: Int!): [SnakeStats]
-  getSnakeInfo(id: Int!): SnakeStats
-  listSnakes(type: Int, burned: Boolean): [SnakeStats]
+  getSnakeStats(countSnakes: Int!, chainId: Int!, filter: String): [SnakeStats]
 }
