@@ -8,8 +8,9 @@ import axios from "axios"
 const getSNKRate = async () => {
   try {
     let result = await axios.get("https://pro-api.coinmarketcap.com/v1/tools/price-conversion", {
+      // let result = await axios.get("https://pro-api.coinmarketcap.com/v1/cryptocurrency/map", {
       params: {
-        symbol: "SNK",
+        id: 14239,
         amount: 1,
       },
       headers: {
@@ -19,6 +20,7 @@ const getSNKRate = async () => {
     })
 
     return result.data.data.quote.USD.price
+    // return result.data.data
   } catch (e) {
     console.log(e.response.data.error_message)
     return 0
@@ -43,10 +45,7 @@ export const writeSnakeStatDB = async () => {
       },
     })
 
-    // console.log("lastSnake", lastSnake[0].eggId)
-
     for (let i = 1; i <= lastSnake[0].eggId; i++) {
-      // for (let i = 6; i <= 10; i++) {
       try {
         const stat = await getSnakeStatistic(i, chain.chainId)
 
@@ -145,3 +144,5 @@ export const writeSnakeStatDB = async () => {
     }
   }
 }
+
+writeSnakeStatDB()
