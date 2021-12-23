@@ -56,13 +56,22 @@ export const writeRewardToAgregated = async () => {
 
     let preyPrice = 0.1
 
+    let coefficient = 1.2
+
+    let totalScore
+
     if (todayData.totalScore === 0) {
       preyPrice = 0.1
     } else {
-      // const totalScore = todayData.totalScore * 1.2 // coefficient
-      const totalScore = todayData.totalScore
+      totalScore = todayData.totalScore * coefficient
+      // const totalScore = todayData.totalScore
       // preyPrice = (dailyRewardFund + previousRemaindRewardFund) / todayData.totalScore
       preyPrice = dailyRewardFund / totalScore
+      if (preyPrice / yesterdayData.preyPrice >= 2) {
+        coefficient = 1.5
+        totalScore = todayData.totalScore * coefficient
+        preyPrice = dailyRewardFund / totalScore
+      }
       if (preyPrice <= 0.1) preyPrice = 0.1
     }
 
