@@ -1,0 +1,13 @@
+type ArtifactStats {
+  time: Int
+  action: String
+  name: String
+  amount: String
+  snakeId: String
+  transactionHash: String
+}
+
+extend type Query {
+  getGlobalArtifactStats(countArtifacts: Int): [ArtifactStats]
+  @auth(requires: UNKNOWN)
+}

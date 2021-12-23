@@ -15,6 +15,9 @@ import stats from "./stats"
 import newActivationCodes from "./newActivationCodes"
 // import shadowSnakeCodes from "./shadowSnakeCodes"
 import artifactStats from "./artifactStats"
+import globalArtifactStats from "./globalArtifactStats"
+
+
 
 import { DateScalar } from "./scalar/dateScalar"
 
@@ -36,6 +39,7 @@ export const resolvers = [
   newActivationCodes,
   // shadowSnakeCodes,
   artifactStats,
+  globalArtifactStats,
   {
     Date: DateScalar,
   },
