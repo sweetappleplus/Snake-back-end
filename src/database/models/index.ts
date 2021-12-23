@@ -3,7 +3,7 @@ import { Sequelize } from "sequelize"
 import ActivationCodes from "./ActivationCodes"
 import Bloggers from "./Bloggers"
 import Game from "./Game"
-import Snake from "./Snake"
+import SnakeStat from "./SnakeStat"
 import Person from "./Person"
 import Agregated from "./Agregated"
 import Chain from "./Chain"
@@ -15,10 +15,6 @@ import MysteryBoxArtifact from "./MysteryBoxArtifact"
 import TrophyArtifactPayment from "./TrophyArtifactPayment"
 import UnicornArtifactPayment from "./UnicornArtifactPayment"
 import TrophyArtifact from "./TrophyArtifact"
-import { runCodesGeneration, run, Cron } from "../../services/cron"
-import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
-import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
-import { shadowSnakeCodesGeneration } from "../../services/shadowSnakeCodesGeneration"
 import Asset from "./Asset"
 import Advert from "./Advert"
 import Trade from "./Trade"
@@ -26,6 +22,12 @@ import Message from "./Message"
 import Chat from "./Chat"
 import NewActivationCodes from "./NewActivationCodes"
 import ShadowSnakeCodes from "./ShadowSnakeCodes"
+
+import { runCodesGeneration, run, Cron } from "../../services/cron"
+import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
+import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
+import { shadowSnakeCodesGeneration } from "../../services/shadowSnakeCodesGeneration"
+import { writeSnakeDB } from "../../services/SnakeStatDB"
 
 let db: any = {}
 
@@ -66,7 +68,7 @@ var models = [
   ActivationCodes,
   Bloggers,
   Game,
-  // Snake,
+  SnakeStat,
   Asset,
   Advert,
   Trade,

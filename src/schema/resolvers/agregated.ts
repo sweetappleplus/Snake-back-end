@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { Op } from "sequelize"
+import { Op, Sequelize } from "sequelize"
 import db from "../../database/models"
 
 const resolvers = {
@@ -20,7 +20,19 @@ const resolvers = {
     getRewardPrice: async (parent: any, args: any, ctx: any) => {
       const { chainId } = args
 
-      const today = new Date().setUTCHours(0, 0, 0, 0)
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
+      } else {
+        today = newDay - 86400000
+      }
 
       const yesterday = new Date(today - 86400000)
 
@@ -33,7 +45,30 @@ const resolvers = {
 
       const preyPrice = data.preyPrice
 
-      const totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund
+      const todayChangeGB = await db.Game.findAll({
+        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          start_time: {
+            [Op.gte]: today,
+          },
+        },
+      })
+
+      // console.log("todayGames", todayChangeGB[0].total)
+
+      const totalChangeGB = todayChangeGB[0].total
+
+      let totalDailyRewardFund
+
+      if (data.previousRemaindRewardFund > 0) {
+        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB
+      } else {
+        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
+      }
+
+      if (totalDailyRewardFund <= 0) totalDailyRewardFund = 0
 
       return { preyPrice, totalDailyRewardFund }
     },

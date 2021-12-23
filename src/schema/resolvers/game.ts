@@ -1,10 +1,11 @@
-import { Op } from "sequelize"
+import { Sequelize, Op } from "sequelize"
 import db from "../../database/models"
 import {
   getSnakeStats,
   getSignData,
   getApplyGameResultsNonce,
   getApplyGameResultsNonceBySnakeId,
+  updateSnakeLock,
 } from "../../services/nftManagerMethods"
 import { getCurrentSnakeOwner } from "../../services/snakeNftMethods"
 import { isCheckUser } from "../../utils/checkIsUser"
@@ -78,7 +79,19 @@ const resolvers = {
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id, chainId } = args
 
-      const startDay = new Date().setUTCHours(0, 0, 0, 0)
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let startDay
+
+      if (dif < 0) {
+        startDay = newDay
+      } else {
+        startDay = newDay - 86400000
+      }
 
       const dailyGames = await db.Game.findAll({
         //TODO: use count
@@ -108,7 +121,19 @@ const resolvers = {
     gamesQuantityBySnake: async (parent: any, args: any, ctx: any) => {
       const { snake_id } = args
 
-      const startDay = new Date().setUTCHours(0, 0, 0, 0)
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let startDay
+
+      if (dif < 0) {
+        startDay = newDay
+      } else {
+        startDay = newDay - 86400000
+      }
 
       const dailyGames = await db.Game.findAll({
         where: {
@@ -133,38 +158,88 @@ const resolvers = {
 
   Mutation: {
     createGame: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, idUser } = args.fields
+      const { snake_id, idUser, chainId } = args.fields
 
-      if (idUser == null) {
-        return new Error("Sign message in wallet")
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
       } else {
-        const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
+        today = newDay - 86400000
+      }
 
-        if (!isCheckedUser) {
-          return new Error("Not authenticated")
+      const yesterday = new Date(today - 86400000)
+
+      const data = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      const todayChangeGB = await db.Game.findAll({
+        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          start_time: {
+            [Op.gte]: today,
+          },
+        },
+      })
+
+      // console.log("todayGames", todayChangeGB[0].total)
+
+      const totalChangeGB = todayChangeGB[0].total
+
+      let totalDailyRewardFund
+
+      if (data.previousRemaindRewardFund > 0) {
+        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB
+      } else {
+        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
+      }
+
+      if (totalDailyRewardFund <= 0) {
+        return new Error("There is no remaind daily reward fund for today")
+      } else {
+        if (idUser == null) {
+          return new Error("Sign message in wallet")
         } else {
-          const start_time = new Date()
+          const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
 
-          const stats = await getSnakeStats(snake_id)
+          if (!isCheckedUser) {
+            return new Error("Not authenticated")
+          } else {
+            const start_time = new Date()
 
-          const tvl = stats.StakeAmount / 10 ** 18
+            const stats = await getSnakeStats(snake_id)
 
-          const game_balance = stats.GameBalance / 10 ** 18
+            const tvl = stats.StakeAmount / 10 ** 18
 
-          const nonce = await getApplyGameResultsNonceBySnakeId(snake_id)
+            const game_balance = stats.GameBalance / 10 ** 18
 
-          console.log("createGame nonce", nonce)
+            const nonce = await getApplyGameResultsNonceBySnakeId(snake_id)
 
-          const currentContractNonce = +nonce
+            console.log("createGame nonce", nonce)
 
-          const newGame = await db.Game.create({
-            ...args.fields,
-            start_time,
-            game_balance,
-            tvl,
-            nonce: currentContractNonce,
-          })
-          return newGame
+            const currentContractNonce = +nonce
+
+            const newGame = await db.Game.create({
+              ...args.fields,
+              start_time,
+              game_balance,
+              tvl,
+              nonce: currentContractNonce,
+            })
+            return newGame
+          }
         }
       }
     },
@@ -214,7 +289,19 @@ const resolvers = {
         if (!isCheckedUser) {
           throw new Error("Not authenticated")
         } else {
-          const today = new Date().setUTCHours(0, 0, 0, 0)
+          const now = new Date().getTime()
+
+          const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+          const dif = newDay - now
+
+          let today
+
+          if (dif < 0) {
+            today = newDay
+          } else {
+            today = newDay - 86400000
+          }
 
           const yesterday = new Date(today - 86400000)
 
@@ -253,8 +340,9 @@ const resolvers = {
 
           let score
 
-          if (received_score >= 400) {
-            score = 400
+          if (received_score >= 250) {
+            score = 250
+            await updateSnakeLock(snake_id, 2000000000)
             await db.Game.update(
               { rejection: 1 },
               {
@@ -298,7 +386,19 @@ const resolvers = {
         if (!isCheckedUser) {
           return new Error("Not authenticated")
         } else {
-          const today = new Date().setUTCHours(0, 0, 0, 0)
+          const now = new Date().getTime()
+
+          const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+          const dif = newDay - now
+
+          let today
+
+          if (dif < 0) {
+            today = newDay
+          } else {
+            today = newDay - 86400000
+          }
 
           const todayGames = await db.Game.findAll({
             order: [["id", "DESC"]],
@@ -319,7 +419,8 @@ const resolvers = {
             (snakeType === "1" && dailyGamesPlayed <= 5) ||
             (snakeType === "2" && dailyGamesPlayed <= 5) ||
             (snakeType === "3" && dailyGamesPlayed <= 7) ||
-            (snakeType === "4" && dailyGamesPlayed <= 10)
+            (snakeType === "4" && dailyGamesPlayed <= 10) ||
+            (snakeType === "5" && dailyGamesPlayed <= 3)
           ) {
             const yesterday = new Date(today - 86400000)
 
@@ -358,8 +459,9 @@ const resolvers = {
 
             let score
 
-            if (received_score >= 400) {
-              score = 400
+            if (received_score >= 250) {
+              score = 250
+              await updateSnakeLock(snake_id, 2000000000)
               await db.Game.update(
                 { rejection: 1 },
                 {

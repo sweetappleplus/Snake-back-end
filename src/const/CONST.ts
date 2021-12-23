@@ -12,8 +12,8 @@ export const networks = {
   eth_test_hard_staking: "https://ropsten.infura.io/v3/651a2f9f5ba542118f918b8a955440a8",
   eth_main_lend: "https://mainnet.infura.io/v3/c049fb557efc464186138358684f8bee", //lend
   eth_test_lend: "https://ropsten.infura.io/v3/c049fb557efc464186138358684f8bee",
-  // bsc_main: "https://bsc-dataseed.binance.org/",
-  bsc_main: "https://bsc-dataseed1.defibit.io/",
-  bsc_test: "https://data-seed-prebsc-1-s2.binance.org:8545",
+  bsc_main: "https://bsc-dataseed.binance.org/",
+  // bsc_main: "https://bsc-dataseed1.defibit.io/",
+  bsc_test: "https://data-seed-prebsc-2-s3.binance.org:8545",
   bsc_test_snake: "https://data-seed-prebsc-2-s3.binance.org:8545/",
 }

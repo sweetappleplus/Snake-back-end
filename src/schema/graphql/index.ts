@@ -2,7 +2,7 @@ import schema from "./schema.gql"
 import activationCodes from "./activationCodes.gql"
 import bloggers from "./bloggers.gql"
 import game from "./game.gql"
-import snake from "./snake.gql"
+import snakeStat from "./snakeStat.gql"
 import user from "./user.gql"
 import agregated from "./agregated.gql"
 import snakeShop from "./snakeShop.gql"
@@ -25,7 +25,7 @@ export const typeDefs = [
   activationCodes,
   bloggers,
   game,
-  snake,
+  snakeStat,
   user,
   chain,
   agregated,

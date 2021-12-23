@@ -1,7 +1,7 @@
 import activationCode from "./activationCodes"
 import bloggers from "./bloggers"
 import game from "./game"
-import snake from "./snake"
+import snakeStat from "./snakeStat"
 import person from "./person"
 import chain from "./chain"
 import agregated from "./agregated"
@@ -26,7 +26,7 @@ export const resolvers = [
   activationCode,
   bloggers,
   game,
-  snake,
+  snakeStat,
   chain,
   agregated,
   snakeShop,

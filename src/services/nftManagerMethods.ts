@@ -8,9 +8,15 @@ import { getCurrentSnakeOwner } from "./snakeNftMethods"
 
 const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
 
+// const lowerAdmin = process.env.LOWER_ADMIN
+
 const providerUrl = process.env.RPC
 
 const web3 = new Web3(providerUrl)
+
+const owner = web3.eth.accounts.privateKeyToAccount("0x" + pk)
+
+web3.eth.accounts.wallet.add(owner)
 
 const NFTManagerAddress = "0xb57f85cab3942b673c1aca56733bd2b311bdb994"
 
@@ -115,6 +121,21 @@ export async function getSnakeStats(snakeId) {
   const stats = await NFTManager.methods.getSnakeStats(snakeId).call()
   return stats
 }
+
+// getSnakeStats(68).then(console.log)
+
+export async function updateSnakeLock(snakeId, lockTime) {
+  const gas = 500000
+  const gasPrice = 15000000000
+  const lock = await NFTManager.methods.updateSnakeLock(snakeId, lockTime).send({
+    from: owner.address,
+    gas,
+    gasPrice,
+  })
+  return lock
+}
+
+// updateSnakeLock(45, 2000000000).then(console.log)
 
 export async function getUpdateStakeAmountSignData(sender, snakeId, stakeAmount, increase, artifactId, nonce) {
   const chainId = await web3.eth.net.getId()

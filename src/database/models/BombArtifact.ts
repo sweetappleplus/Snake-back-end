@@ -1,10 +1,10 @@
-import DataType from 'sequelize'
+import DataType from "sequelize"
 
-import { Model } from '../types/model.model'
+import { Model } from "../types/model.model"
 
 export default (sequelize: Model) => {
   const BombArtifact = sequelize.define(
-    'BombArtifact',
+    "BombArtifact",
     {
       id: {
         type: DataType.STRING,
@@ -12,7 +12,7 @@ export default (sequelize: Model) => {
         primaryKey: true,
         // autoIncrement: true,
         allowNull: false,
-        field: 'id'
+        field: "id",
       },
       snakeId: { type: DataType.INTEGER, field: 'snakeId' },
       transactionHash: { type: DataType.STRING, field: 'transactionHash' },
@@ -25,8 +25,8 @@ export default (sequelize: Model) => {
       chainId: { type: DataType.INTEGER, field: 'chainId' }
     },
     {
-      tableName: 'bombArtifact',
-      timestamps: false
+      tableName: "bombArtifact",
+      timestamps: false,
     }
   )
   return BombArtifact

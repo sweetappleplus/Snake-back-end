@@ -1,0 +1,30 @@
+type SnakeStats {
+  id: Int
+  snake_id: Int
+  chainId: Int
+  type: Int
+  hatching_time: Date
+  apr: Float
+  bonus_apr: Float
+  tvl: Float
+  game_balance: Float
+  rate: Float
+  market_price: Float
+  times_feeded: Int
+  times_feeded_mt_treshold: Int
+  previous_feeded_time: Date
+  last_feeded_time: Date
+  times_rate_updated: Int
+  dead: Boolean
+  destroy_lock: Date
+  burned: Boolean
+}
+
+input SnakeStatsInput {
+  snake_id: Int
+  type: Int
+}
+
+extend type Query {
+  getSnakeStats(countSnakes: Int!, chainId: Int!, filter: String): [SnakeStats]
+}
