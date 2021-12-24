@@ -97,8 +97,8 @@ Object.keys(db).forEach((key) => {
 // sequelize.sync()
 
 sequelize.sync().then(() => {
-  clearInactiveTrades();
-  //Cron();
+  //clearInactiveTrades();
+  Cron();
 })
 
 db.sequelize = sequelize
