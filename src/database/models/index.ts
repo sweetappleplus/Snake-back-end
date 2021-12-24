@@ -23,12 +23,12 @@ import Chat from "./Chat"
 import NewActivationCodes from "./NewActivationCodes"
 import ShadowSnakeCodes from "./ShadowSnakeCodes"
 
-import { runCodesGeneration, run, Cron } from "../../services/cron"
+import { runCodesGeneration, run, CronFoodShop, CronAgregatedStat } from "../../services/cron"
 import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
 import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
 import { shadowSnakeCodesGeneration } from "../../services/shadowSnakeCodesGeneration"
 import { writeSnakeDB } from "../../services/SnakeStatDB"
-import clearInactiveTrades from "../../services/clearInactiveTrades";
+import clearInactiveTrades from "../../services/clearInactiveTrades"
 
 let db: any = {}
 
@@ -98,7 +98,8 @@ Object.keys(db).forEach((key) => {
 
 sequelize.sync().then(() => {
   //clearInactiveTrades();
-  Cron();
+  CronFoodShop()
+  CronAgregatedStat()
 })
 
 db.sequelize = sequelize
