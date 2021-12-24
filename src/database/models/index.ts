@@ -28,6 +28,7 @@ import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTa
 import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
 import { shadowSnakeCodesGeneration } from "../../services/shadowSnakeCodesGeneration"
 import { writeSnakeDB } from "../../services/SnakeStatDB"
+import clearInactiveTrades from "../../services/clearInactiveTrades";
 
 let db: any = {}
 
@@ -43,10 +44,6 @@ const sequelize = new Sequelize(
     dialectOptions: {
       ssl: { require: true, rejectUnauthorized: false },
     },
-    // query: {
-    //   raw: true,
-    //   nest: true,
-    // },
     define: {
       freezeTableName: true,
     },
@@ -100,7 +97,8 @@ Object.keys(db).forEach((key) => {
 // sequelize.sync()
 
 sequelize.sync().then(() => {
-  Cron()
+  clearInactiveTrades();
+  //Cron();
 })
 
 db.sequelize = sequelize
