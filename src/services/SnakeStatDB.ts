@@ -145,4 +145,4 @@ export const writeSnakeStatDB = async () => {
   }
 }
 
-writeSnakeStatDB()
+// writeSnakeStatDB()
