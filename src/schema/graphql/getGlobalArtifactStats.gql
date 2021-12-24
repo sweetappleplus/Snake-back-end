@@ -8,6 +8,5 @@ type ArtifactStats {
 }
 
 extend type Query {
-  getGlobalArtifactStats(countArtifacts: Int): [ArtifactStats]
-  @auth(requires: UNKNOWN)
+  getGlobalArtifactStats(countArtifacts: Int): [ArtifactStats] @auth(requires: UNKNOWN)
 }
