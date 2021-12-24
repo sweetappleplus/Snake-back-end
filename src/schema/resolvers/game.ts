@@ -158,7 +158,7 @@ const resolvers = {
 
   Mutation: {
     createGame: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, idUser, chainId } = args.fields
+      const { snake_id, idUser, chainId, address } = args.fields
 
       const now = new Date().getTime()
 
@@ -206,7 +206,19 @@ const resolvers = {
         totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
       }
 
-      if (totalDailyRewardFund <= 0) {
+      const hackedGames = await db.Game.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("rejection")), "rejection"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          address,
+          rejection: 1,
+        },
+      })
+
+      const hacked = +hackedGames[0].rejection
+
+      if (totalDailyRewardFund <= 0 || hacked >= 3) {
         return new Error("There is no remaind daily reward fund for today")
       } else {
         if (idUser == null) {
