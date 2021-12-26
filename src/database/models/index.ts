@@ -99,9 +99,9 @@ Object.keys(db).forEach((key) => {
 
 sequelize.sync().then(() => {
   //clearInactiveTrades();
-  // CronFoodShop()
-  // CronAgregatedStat()
-  writeSnakeShopContracts()
+  CronFoodShop()
+  CronAgregatedStat()
+  // writeSnakeShopContracts()
 })
 
 db.sequelize = sequelize
