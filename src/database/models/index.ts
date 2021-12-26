@@ -29,6 +29,7 @@ import { activationNewCodesGeneration } from "../../services/activationNewCodesG
 import { shadowSnakeCodesGeneration } from "../../services/shadowSnakeCodesGeneration"
 import { writeSnakeDB } from "../../services/SnakeStatDB"
 import clearInactiveTrades from "../../services/clearInactiveTrades"
+import { writeSnakeShopContracts } from "../../services/saveData"
 
 let db: any = {}
 
@@ -98,8 +99,9 @@ Object.keys(db).forEach((key) => {
 
 sequelize.sync().then(() => {
   //clearInactiveTrades();
-  CronFoodShop()
-  CronAgregatedStat()
+  // CronFoodShop()
+  // CronAgregatedStat()
+  writeSnakeShopContracts()
 })
 
 db.sequelize = sequelize
