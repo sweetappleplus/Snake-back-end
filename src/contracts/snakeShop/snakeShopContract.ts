@@ -6,7 +6,7 @@ import snakeShopABI from "../../const/abi/snakeEggsShopABI.json"
 const BSC_MAIN = new Web3(networks.bsc_main)
 const BSC_TEST = new Web3(networks.bsc_test)
 
-const snakeEggsShopContract = "0xE577ff35FBB4d564a501C3be79f83d3D60422a43"
+const snakeEggsShopContract = "0x46Fa562b41C4e9c941b7b6B01C627C9feB825a3B"
 
 export const snakeShopContractTest = new BSC_TEST.eth.Contract(snakeShopABI, snakeEggsShopContract)
 
