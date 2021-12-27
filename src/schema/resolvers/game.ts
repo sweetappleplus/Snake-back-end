@@ -330,7 +330,15 @@ const resolvers = {
 
           const tvl = stats.StakeAmount / 10 ** 18
 
-          const tvlPercent = 0.01 * tvl
+          const snakeType = stats.Type
+
+          let percent = 0.01
+
+          if (snakeType === "5") {
+            percent = 0.05
+          }
+
+          const tvlPercent = tvl * percent
 
           const game = await db.Game.findAll({
             order: [["id", "DESC"]],
