@@ -332,14 +332,6 @@ const resolvers = {
 
           const snakeType = stats.Type
 
-          let percent = 0.01
-
-          if (snakeType === "5") {
-            percent = 0.05
-          }
-
-          const tvlPercent = tvl * percent
-
           const game = await db.Game.findAll({
             order: [["id", "DESC"]],
             where: {
@@ -347,6 +339,20 @@ const resolvers = {
               chainId,
             },
           })
+
+          const deaths = game[0].dataValues.death
+
+          let percent = 0.01
+
+          if (snakeType === "5") {
+            if (deaths <= 10) {
+              percent = 0.05 + deaths * 0.005
+            } else {
+              percent = 0.1
+            }
+          }
+
+          const tvlPercent = tvl * percent
 
           const endTime: any = new Date()
 
@@ -378,8 +384,10 @@ const resolvers = {
           const change_tvl = game[0].dataValues.change_tvl + tvlPercent
           // const change_tvl = 0
 
+          const death = game[0].dataValues.death + 1
+
           const updateGame = await db.Game.update(
-            { score, change_tvl, change_game_balance, duration, received_score },
+            { score, change_tvl, change_game_balance, duration, received_score, death },
             {
               where: { id: game[0].dataValues.id },
             }

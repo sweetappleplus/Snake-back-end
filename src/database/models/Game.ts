@@ -53,6 +53,11 @@ export default (sequelize: Model) => {
         defaultValue: 0,
         field: "rejection",
       },
+      death: {
+        type: DataType.INTEGER,
+        defaultValue: 0,
+        field: "death",
+      },
     },
     {
       tableName: "game",

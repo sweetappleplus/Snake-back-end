@@ -13,6 +13,7 @@ type Game {
   change_tvl: Float
   nonce: Int
   confirmed: Int
+  death: Int
 
   r: String
   s: String
@@ -42,6 +43,7 @@ input GameInput {
   nonce: Int
   confirmed: Int
   idUser: Int
+  death: Int
 
   r: String
   s: String
