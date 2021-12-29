@@ -592,6 +592,27 @@ const resolvers = {
       )
       return updateGame
     },
+
+    updateGameHash: async (parent: any, args: any, ctx: any) => {
+      const { address, snake_id, chainId, hash } = args.fields
+
+      const game = await db.Game.findAll({
+        order: [["id", "DESC"]],
+        where: {
+          address,
+          snake_id,
+          chainId,
+        },
+      })
+
+      const updateHash = await db.Game.update(
+        { hash },
+        {
+          where: { id: game[0].dataValues.id },
+        }
+      )
+      return updateHash
+    },
   },
 }
 

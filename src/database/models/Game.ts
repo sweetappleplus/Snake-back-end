@@ -58,6 +58,10 @@ export default (sequelize: Model) => {
         defaultValue: 0,
         field: "death",
       },
+      hash: {
+        type: DataType.STRING,
+        field: "hash",
+      },
     },
     {
       tableName: "game",

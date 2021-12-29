@@ -14,6 +14,7 @@ type Game {
   nonce: Int
   confirmed: Int
   death: Int
+  hash: String
 
   r: String
   s: String
@@ -44,6 +45,7 @@ input GameInput {
   confirmed: Int
   idUser: Int
   death: Int
+  hash: String
 
   r: String
   s: String
@@ -68,4 +70,5 @@ extend type Mutation {
   updateConfirmed(fields: GameInput): Game
   updateOwnerConfirmed(fields: GameInput): Game
   updateGameOver(fields: GameInput): Game
+  updateGameHash(fields: GameInput): Game
 }

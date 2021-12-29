@@ -21,6 +21,7 @@ export default (sequelize: Model) => {
       snake_id: { type: DataType.STRING, defaultValue: null, unique: true, field: "snake_id" },
       nonce: { type: DataType.INTEGER, defaultValue: 0, field: "nonce" },
       tx_done: { type: DataType.BOOLEAN, defaultValue: false, field: "tx_done" },
+      hash: { type: DataType.STRING, field: "hash" },
     },
     {
       tableName: "promo_coupon",
