@@ -29,6 +29,7 @@ export const writeFoodToAgregated = async () => {
 
   for (const chain of chains) {
     let totalScore = 0
+    let lostTvl = 0
 
     const yesterdayGames = await db.Game.findAll({
       where: {
@@ -42,6 +43,7 @@ export const writeFoodToAgregated = async () => {
 
     yesterdayGames.forEach((element) => {
       totalScore = totalScore + element.dataValues.score
+      lostTvl = lostTvl + element.dataValues.change_tvl
     })
 
     await db.Agregated.findOne({
@@ -52,11 +54,13 @@ export const writeFoodToAgregated = async () => {
           chainId: chain.chainId,
           time: startTime,
           totalScore,
+          lostTvl,
         })
       } else {
         await db.Agregated.update(
           {
             totalScore,
+            lostTvl,
           },
           {
             where: {
