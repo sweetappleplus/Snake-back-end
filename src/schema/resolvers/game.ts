@@ -206,7 +206,7 @@ const resolvers = {
         totalDailyRewardFund = data.dailyRewardFund - totalChangeGB + data.lostTvl
       }
 
-      const hackedGames = await db.Game.findAll({
+      const hackedGamesAccount = await db.Game.findAll({
         attributes: [[Sequelize.fn("COUNT", Sequelize.col("rejection")), "rejection"]],
         raw: true,
         where: {
@@ -216,9 +216,21 @@ const resolvers = {
         },
       })
 
-      const hacked = +hackedGames[0].rejection
+      const hackedGamesSnake = await db.Game.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("rejection")), "rejection"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          snake_id,
+          rejection: 1,
+        },
+      })
 
-      if (totalDailyRewardFund <= 0 || hacked >= 3) {
+      const hackerAccount = +hackedGamesAccount[0].rejection
+
+      const hackerSnake = +hackedGamesSnake[0].rejection
+
+      if (totalDailyRewardFund <= 0 || hackerAccount >= 3 || hackerSnake >= 3) {
         return new Error("There is no remaind daily reward fund for today")
       } else {
         if (idUser == null) {
