@@ -26,4 +26,4 @@ export async function getSnakeStatistic(snakeId, chainId) {
   return stats
 }
 
-// getSnakeStatistic(6, 56).then(console.log)
+// getSnakeStatistic(1682, 56).then(console.log)

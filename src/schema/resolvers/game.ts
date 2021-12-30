@@ -154,6 +154,50 @@ const resolvers = {
 
       return { snake_id, dailyGamesPlayed, totalGamesPlayed }
     },
+    getTop5Snakes: async (parent: any, args: any, ctx: any) => {
+      const { chainId } = args
+
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let startTime
+
+      let endTime
+
+      if (dif < 0) {
+        startTime = newDay
+        endTime = newDay + 86400000
+      } else {
+        startTime = newDay - 86400000
+        endTime = newDay
+      }
+
+      const topSnakes = await db.Game.findAll({
+        // attributes: [[Sequelize.fn("SUM", Sequelize.col("score")), "score"], "snake_id"],
+        attributes: [
+          "snake_id",
+          [Sequelize.fn("SUM", Sequelize.col("score")), "sum_score"],
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "sum_change_gb"],
+          [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost_tvl"],
+        ],
+        order: [[Sequelize.fn("SUM", Sequelize.col("score")), "DESC"]],
+        raw: true,
+        where: {
+          chainId,
+          start_time: { [Op.between]: [startTime, endTime] },
+          rejection: 0,
+        },
+        group: ["snake_id"],
+        limit: 5,
+      })
+
+      // console.log("snakes", topSnakes)
+
+      return topSnakes
+    },
   },
 
   Mutation: {
