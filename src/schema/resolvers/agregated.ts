@@ -72,6 +72,76 @@ const resolvers = {
 
       return { preyPrice, totalDailyRewardFund }
     },
+    getDailyRewardFund: async (parent: any, args: any, ctx: any) => {
+      const { chainId } = args
+
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
+      } else {
+        today = newDay - 86400000
+      }
+
+      const yesterday = new Date(today - 86400000)
+
+      const data = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      const todayChangeGB = await db.Game.findAll({
+        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          start_time: {
+            [Op.gte]: today,
+          },
+        },
+      })
+
+      // console.log("todayGames", todayChangeGB[0].total)
+
+      const totalChangeGB = todayChangeGB[0].total
+
+      const dailyRewardFund = data.dailyRewardFund
+
+      const previousRemaindRewardFund = data.previousRemaindRewardFund
+
+      const lostTvl = data.lostTvl
+
+      const totalSnakeAmount = data.totalSnakeAmount
+
+      let totalDailyRewardFund
+
+      if (previousRemaindRewardFund > 0) {
+        totalDailyRewardFund = dailyRewardFund - totalChangeGB + lostTvl + previousRemaindRewardFund
+      } else {
+        totalDailyRewardFund = dailyRewardFund - totalChangeGB + lostTvl
+      }
+
+      if (totalDailyRewardFund <= 0) totalDailyRewardFund = 0
+
+      return [
+        {
+          totalSnakeAmount,
+          totalChangeGB,
+          dailyRewardFund,
+          previousRemaindRewardFund,
+          lostTvl,
+          totalDailyRewardFund,
+        },
+      ]
+    },
   },
 
   Mutation: {
