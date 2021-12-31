@@ -111,7 +111,9 @@ const resolvers = {
 
       // console.log("todayGames", todayChangeGB[0].total)
 
-      const totalChangeGB = todayChangeGB[0].total
+      let totalChangeGB = todayChangeGB[0].total
+
+      if (!totalChangeGB) totalChangeGB = 0
 
       const dailyRewardFund = data.dailyRewardFund
 
@@ -133,12 +135,12 @@ const resolvers = {
 
       return [
         {
+          totalDailyRewardFund,
           totalSnakeAmount,
-          totalChangeGB,
           dailyRewardFund,
           previousRemaindRewardFund,
           lostTvl,
-          totalDailyRewardFund,
+          totalChangeGB,
         },
       ]
     },
