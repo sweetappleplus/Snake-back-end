@@ -65,19 +65,27 @@ export const writeRewardToAgregated = async () => {
     } else {
       totalScore = todayData.totalScore * coefficient
       // const totalScore = todayData.totalScore
-      // preyPrice = (dailyRewardFund + previousRemaindRewardFund) / todayData.totalScore
-      preyPrice = dailyRewardFund / totalScore
+      if (previousRemaindRewardFund > 0) {
+        preyPrice = (dailyRewardFund + todayData.lostTvl + previousRemaindRewardFund) / totalScore
+      } else {
+        preyPrice = (dailyRewardFund + todayData.lostTvl) / totalScore
+      }
+
       if (preyPrice / yesterdayData.preyPrice >= 2) {
         coefficient = 2.5
         totalScore = todayData.totalScore * coefficient
-        preyPrice = dailyRewardFund / totalScore
+        if (previousRemaindRewardFund > 0) {
+          preyPrice = (dailyRewardFund + todayData.lostTvl + previousRemaindRewardFund) / totalScore
+        } else {
+          preyPrice = (dailyRewardFund + todayData.lostTvl) / totalScore
+        }
       }
       if (preyPrice <= 0.1) preyPrice = 0.1
     }
 
     await db.Agregated.update(
-      { dailyRewardFund, preyPrice, previousRemaindRewardFund },
-      // { dailyRewardFund, previousRemaindRewardFund },
+      // { dailyRewardFund, preyPrice, previousRemaindRewardFund },
+      { dailyRewardFund, previousRemaindRewardFund },
       {
         where: {
           chainId: chain.chainId,
