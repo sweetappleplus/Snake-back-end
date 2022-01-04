@@ -128,6 +128,7 @@ export const writeSnakeStatDB = async () => {
                 times_rate_updated: stat.TimesRateUpdated,
                 dead: stat.IsDead,
                 destroy_lock: stat.DestroyLock * 1000,
+                burned: false,
               },
               {
                 where: {
