@@ -155,7 +155,7 @@ const resolvers = {
       return { snake_id, dailyGamesPlayed, totalGamesPlayed }
     },
     getTop5Snakes: async (parent: any, args: any, ctx: any) => {
-      const { chainId } = args
+      const { chainId, day } = args
 
       const now = new Date().getTime()
 
@@ -167,12 +167,22 @@ const resolvers = {
 
       let endTime
 
-      if (dif < 0) {
-        startTime = newDay
-        endTime = newDay + 86400000
+      if (day === "yesterday") {
+        if (dif < 0) {
+          startTime = newDay - 86400000
+          endTime = newDay
+        } else {
+          startTime = newDay - 86400000 * 2
+          endTime = newDay - 86400000
+        }
       } else {
-        startTime = newDay - 86400000
-        endTime = newDay
+        if (dif < 0) {
+          startTime = newDay
+          endTime = newDay + 86400000
+        } else {
+          startTime = newDay - 86400000
+          endTime = newDay
+        }
       }
 
       const topSnakes = await db.Game.findAll({
@@ -183,7 +193,7 @@ const resolvers = {
           [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "sum_change_gb"],
           [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost_tvl"],
         ],
-        order: [[Sequelize.fn("SUM", Sequelize.col("score")), "DESC"]],
+        order: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "DESC"]],
         raw: true,
         where: {
           chainId,
