@@ -65,7 +65,8 @@
     "build": "tsc -p . && webpack --config webpack.config.js && ncp src/schema build/schema",
     "start:dev": "npm run build:dev",
     "build:dev": "nodemon  ./src/index.ts --exec ts-node ./src/index.ts -e ts,graphql",
-    "lint": "eslint . --ext .ts"
+    "lint": "eslint . --ext .ts",
+    "bot": "nodemon ./src/services/telegramBot.ts"
   },
   "eslintConfig": {
     "extends": "node",

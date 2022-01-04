@@ -9,6 +9,7 @@ import {
 } from "../../services/nftManagerMethods"
 import { getCurrentSnakeOwner } from "../../services/snakeNftMethods"
 import { isCheckUser } from "../../utils/checkIsUser"
+import { startGameMessage, endGameMessage } from "../../services/telegramBot"
 
 const resolvers = {
   Query: {
@@ -309,6 +310,8 @@ const resolvers = {
 
             const currentContractNonce = +nonce
 
+            await startGameMessage(snake_id, start_time, tvl, game_balance)
+
             const newGame = await db.Game.create({
               ...args.fields,
               start_time,
@@ -545,6 +548,8 @@ const resolvers = {
 
             const duration = endTime - game[0].dataValues.start_time
 
+            const deaths = game[0].dataValues.death
+
             const decryptedScore = parseInt("0x" + args.fields.score) / 11451
 
             const received_score = game[0].dataValues.received_score + decryptedScore
@@ -579,6 +584,8 @@ const resolvers = {
             const nonce = game[0].dataValues.nonce.toString()
 
             const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
+
+            await endGameMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
 
             const updateGame = await db.Game.update(
               { score, duration, change_game_balance, received_score },
