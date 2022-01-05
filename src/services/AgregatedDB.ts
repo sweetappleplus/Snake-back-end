@@ -43,9 +43,10 @@ export const writeRewardToAgregated = async () => {
     let yesterdayRewardFund
 
     if (yesterdayData.previousRemaindRewardFund > 0) {
-      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.previousRemaindRewardFund
+      yesterdayRewardFund =
+        yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.lostTvl + yesterdayData.previousRemaindRewardFund
     } else {
-      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2
+      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.lostTvl
     }
 
     // const yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.previousRemaindRewardFund
@@ -84,8 +85,8 @@ export const writeRewardToAgregated = async () => {
     }
 
     await db.Agregated.update(
-      // { dailyRewardFund, preyPrice, previousRemaindRewardFund },
-      { dailyRewardFund, previousRemaindRewardFund },
+      { dailyRewardFund, preyPrice, previousRemaindRewardFund },
+      // { dailyRewardFund, previousRemaindRewardFund },
       {
         where: {
           chainId: chain.chainId,
