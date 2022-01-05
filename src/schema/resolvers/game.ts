@@ -310,7 +310,7 @@ const resolvers = {
 
             const currentContractNonce = +nonce
 
-            await startGameMessage(snake_id, start_time, tvl, game_balance)
+            startGameMessage(snake_id, start_time, tvl, game_balance)
 
             const newGame = await db.Game.create({
               ...args.fields,
@@ -585,7 +585,7 @@ const resolvers = {
 
             const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
 
-            await endGameMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
+            endGameMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
 
             const updateGame = await db.Game.update(
               { score, duration, change_game_balance, received_score },
