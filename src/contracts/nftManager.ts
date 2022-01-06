@@ -21,7 +21,7 @@ export async function getSnakeStatistic(snakeId, chainId) {
       stats = await NFTManagerTestnet.methods.getSnakeStats(snakeId).call()
     }
   } catch (e) {
-    return "snake burned"
+    return "snake isn`t hatched"
   }
   return stats
 }

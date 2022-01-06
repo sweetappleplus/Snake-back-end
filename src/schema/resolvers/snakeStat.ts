@@ -21,7 +21,7 @@ const resolvers = {
       const refetch = async () => {
         const snakes = await db.SnakeStat.findAll({
           // order: [["id", "DESC"]],
-          where: { burned: false, dead: false, chainId },
+          where: { destroyed: false, dead: false, hatched: true, chainId },
         })
 
         const stats = [...getData(snakes)] // .sort((a, b) => b.time - a.time)
