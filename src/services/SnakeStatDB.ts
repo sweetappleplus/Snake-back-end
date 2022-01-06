@@ -49,7 +49,7 @@ export const writeSnakeStatDB = async () => {
       try {
         const stat = await getSnakeStatistic(i, chain.chainId)
 
-        if (stat == "snake burned") {
+        if (stat == "snake isn`t hatched") {
           const foundItem = await db.SnakeStat.findOne({
             where: { chainId: chain.chainId, snake_id: i },
           })
@@ -57,21 +57,22 @@ export const writeSnakeStatDB = async () => {
             await db.SnakeStat.create({
               snake_id: i,
               chainId: chain.chainId,
-              burned: true,
+              hatched: false,
             })
-          } else {
-            await db.SnakeStat.update(
-              {
-                burned: true,
-              },
-              {
-                where: {
-                  snake_id: i,
-                  chainId: chain.chainId,
-                },
-              }
-            )
           }
+          // else {
+          //   await db.SnakeStat.update(
+          //     {
+          //       hatched: false,
+          //     },
+          //     {
+          //       where: {
+          //         snake_id: i,
+          //         chainId: chain.chainId,
+          //       },
+          //     }
+          //   )
+          // }
         } else {
           const snakeEarned = await earned(i, chain.chainId)
 
@@ -109,6 +110,7 @@ export const writeSnakeStatDB = async () => {
               times_rate_updated: stat.TimesRateUpdated,
               dead: stat.IsDead,
               destroy_lock: stat.DestroyLock * 1000,
+              hatched: true,
             })
           } else {
             await db.SnakeStat.update(
@@ -128,7 +130,7 @@ export const writeSnakeStatDB = async () => {
                 times_rate_updated: stat.TimesRateUpdated,
                 dead: stat.IsDead,
                 destroy_lock: stat.DestroyLock * 1000,
-                burned: false,
+                hatched: true,
               },
               {
                 where: {
