@@ -25,7 +25,8 @@ startBot()
 
 // const chatIds = [-1001555334562, 650722335]
 // const chatIds = [650722335]
-const chatIds = [-1001639338185, /* chat */ -1001625695980 /* channel */]
+// const chatIds = [-1001639338185, /* chat */ -1001625695980 /* channel */]
+const chatIds = [-1001625695980 /* channel */]
 
 export const startGameMessage = (snake_id, start_time, tvl, game_balance) => {
   chatIds.forEach((id) => {
