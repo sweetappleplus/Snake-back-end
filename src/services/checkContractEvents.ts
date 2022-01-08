@@ -88,7 +88,7 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
         if (temp.length !== 0) {
           temp.forEach((element) => {
             //bot
-            const snake_id = element.returnValues.tokenId
+            const snake_id = +element.returnValues.tokenId
             db.SnakeStat.update(
               {
                 destroyed: true,
@@ -110,7 +110,7 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
         if (temp.length !== 0) {
           temp.forEach((element) => {
             //bot
-            const snake_id = element.returnValues.tokenId
+            const snake_id = +element.returnValues.tokenId
             db.SnakeStat.update(
               {
                 destroyed: true,
@@ -131,8 +131,12 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
       case "NFTManagerTestDead":
         if (temp.length !== 0) {
           temp.forEach((element) => {
+            console.log("elemenet", element)
+
             //bot
-            const snake_id = element.returnValues.snakeId
+            const snake_id = +element.returnValues.snakeId
+            console.log("snake_id", snake_id)
+
             db.SnakeStat.update(
               {
                 dead: true,
@@ -154,7 +158,7 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
         if (temp.length !== 0) {
           temp.forEach((element) => {
             //bot
-            const snake_id = element.returnValues.snakeId
+            const snake_id = +element.returnValues.snakeId
             db.SnakeStat.update(
               {
                 dead: true,

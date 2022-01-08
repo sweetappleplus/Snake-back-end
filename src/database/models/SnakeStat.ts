@@ -35,6 +35,7 @@ export default (sequelize: Model) => {
       hatched: { type: DataType.BOOLEAN, defaultValue: false, field: "hatched" },
       destroyed: { type: DataType.BOOLEAN, defaultValue: false, field: "destroyed" },
       destroy_time: { type: DataType.DATE, field: "destroy_time" },
+      death_time: { type: DataType.DATE, field: "death_time" },
     },
     {
       tableName: "snake_stat",
