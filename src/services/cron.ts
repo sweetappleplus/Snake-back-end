@@ -58,7 +58,7 @@ export const CronAgregatedStat = () => {
 
 export const CronNftManagerEvents = () => {
   writeNftManagerEvents()
-  cron.schedule("30 */10 * * * *", () => {
-    writeNftManagerEvents()
-  })
+  // cron.schedule("30 */10 * * * *", () => {
+  //   writeNftManagerEvents()
+  // })
 }
