@@ -78,6 +78,8 @@ const resolvers = {
                 if (matches !== 1) return new Error("Querying for non existing token")
             }
 
+            if(address[0].dataValues.blocked) return  new Error("USER BLOCKED")
+
 
             if (!diff) {
                 const createAdvert = await db.Advert.create({

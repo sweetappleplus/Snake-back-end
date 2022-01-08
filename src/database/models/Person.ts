@@ -32,6 +32,13 @@ export default (sequelize: Model) => {
 			unique: true,
 			field: 'public_address',
 		},
+		blocked: {
+			defaultValue: false,
+			allowNull: true,
+			type: DataType.BOOLEAN,
+			unique: false,
+			field: 'blocked'
+		}
 	},{
 		tableName: 'person',
 		timestamps: false,
