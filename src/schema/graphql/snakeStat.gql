@@ -18,6 +18,8 @@ type SnakeStats {
   dead: Boolean
   destroy_lock: Date
   burned: Boolean
+  hatched: Boolean
+  destroyed: Boolean
 }
 
 input SnakeStatsInput {

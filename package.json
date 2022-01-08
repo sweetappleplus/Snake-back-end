@@ -24,6 +24,7 @@
     "jsonwebtoken": "^8.5.1",
     "ncp": "^2.0.0",
     "node-cron": "^3.0.0",
+    "node-telegram-bot-api": "^0.56.0",
     "path": "^0.12.7",
     "pg": "^8.7.1",
     "pg-hstore": "^2.3.4",
@@ -64,7 +65,8 @@
     "build": "tsc -p . && webpack --config webpack.config.js && ncp src/schema build/schema",
     "start:dev": "npm run build:dev",
     "build:dev": "nodemon  ./src/index.ts --exec ts-node ./src/index.ts -e ts,graphql",
-    "lint": "eslint . --ext .ts"
+    "lint": "eslint . --ext .ts",
+    "bot": "nodemon ./src/services/telegramBot.ts"
   },
   "eslintConfig": {
     "extends": "node",
