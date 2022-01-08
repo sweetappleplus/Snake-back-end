@@ -1,6 +1,7 @@
 //@ts-nocheck
 import db from "../database/models"
 import { formatedSnakeShopData } from "../utils/FormatedData"
+import { destroySnakeMessage, deadSnakeMessage } from "./telegramBot"
 let startFromBlock
 let count = 0
 
@@ -69,13 +70,6 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
 
     switch (contractTitle) {
       case "snakeShopContractMain":
-        if (temp.length !== 0) {
-          let arr = formatedSnakeShopData(temp)
-          db.SnakeShop.bulkCreate(arr, { ignoreDuplicates: true })
-        } else {
-          console.log("Object is empty")
-        }
-        break
       case "snakeShopContractTest":
         if (temp.length !== 0) {
           let arr = formatedSnakeShopData(temp)
@@ -84,37 +78,20 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
           console.log("Object is empty")
         }
         break
+
       case "NFTManagerTestDestroy":
-        if (temp.length !== 0) {
-          temp.forEach((element) => {
-            //bot
-            const snake_id = +element.returnValues.tokenId
-            db.SnakeStat.update(
-              {
-                destroyed: true,
-                destroy_time: element.timestamp,
-              },
-              {
-                where: {
-                  snake_id,
-                  chainId: element.chainId,
-                },
-              }
-            )
-          })
-        } else {
-          console.log("Object is empty")
-        }
-        break
       case "NFTManagerMainDestroy":
         if (temp.length !== 0) {
           temp.forEach((element) => {
-            //bot
             const snake_id = +element.returnValues.tokenId
+            const destroy_time = element.timestamp
+
+            destroySnakeMessage(snake_id, destroy_time)
+
             db.SnakeStat.update(
               {
                 destroyed: true,
-                destroy_time: element.timestamp,
+                destroy_time,
               },
               {
                 where: {
@@ -128,41 +105,20 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
           console.log("Object is empty")
         }
         break
+
       case "NFTManagerTestDead":
-        if (temp.length !== 0) {
-          temp.forEach((element) => {
-            console.log("elemenet", element)
-
-            //bot
-            const snake_id = +element.returnValues.snakeId
-            console.log("snake_id", snake_id)
-
-            db.SnakeStat.update(
-              {
-                dead: true,
-                death_time: element.timestamp,
-              },
-              {
-                where: {
-                  snake_id,
-                  chainId: element.chainId,
-                },
-              }
-            )
-          })
-        } else {
-          console.log("Object is empty")
-        }
-        break
       case "NFTManagerMainDead":
         if (temp.length !== 0) {
           temp.forEach((element) => {
-            //bot
             const snake_id = +element.returnValues.snakeId
+            const death_time = element.timestamp
+
+            deadSnakeMessage(snake_id, death_time)
+
             db.SnakeStat.update(
               {
                 dead: true,
-                death_time: element.timestamp,
+                death_time,
               },
               {
                 where: {
@@ -176,17 +132,8 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
           console.log("Object is empty")
         }
         break
+
       case "NFTManagerTestHatch":
-        if (temp.length !== 0) {
-          // temp.forEach((element) => {
-          //   const snake_id = element.returnValues.tokenId
-          //   //bot
-          // })
-          console.log("Eggs hatched")
-        } else {
-          console.log("Object is empty")
-        }
-        break
       case "NFTManagerMainHatch":
         if (temp.length !== 0) {
           // temp.forEach((element) => {

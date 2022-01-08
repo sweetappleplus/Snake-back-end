@@ -50,3 +50,15 @@ export const endGameMessage = (snake_id, end_time, change_game_balance, change_t
     )
   })
 }
+
+export const destroySnakeMessage = (snake_id, destroy_time) => {
+  chatIds.forEach((id) => {
+    bot.sendMessage(id, `Змея #${snake_id} была разбита пользователем ${new Date(destroy_time).toLocaleString()}`)
+  })
+}
+
+export const deadSnakeMessage = (snake_id, death_time) => {
+  chatIds.forEach((id) => {
+    bot.sendMessage(id, `Змея #${snake_id} погибла на арене ${new Date(death_time).toLocaleString()}`)
+  })
+}
