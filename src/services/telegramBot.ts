@@ -3,6 +3,7 @@ require("dotenv").config()
 import TelegramApi from "node-telegram-bot-api"
 
 const token = "5088737090:AAH2oHh9vjsm2EahCCLF4WHGYbhAXRzx7X0"
+// const token = "5011383303:AAHM_XqBt45lUe20G2NVCkViMK6UlTSETOU"
 
 const bot = new TelegramApi(token, { polling: true })
 

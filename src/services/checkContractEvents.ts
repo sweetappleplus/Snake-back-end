@@ -25,16 +25,16 @@ const checkEvents = async (network, chainId, contract, event, fromBlock, toBlock
     count = 0
 
     let tmpWithData = await Promise.all(
-      tmp.map((e) => {
-        // let data = await network.eth.getBlock(e.blockNumber).then((block) => {
-        let data = {
-          chainId: chainId,
-        }
-        //   return {
-        //     chainId: chainId,
-        //     timestamp: block.timestamp * 1000,
-        //   }
-        // })
+      tmp.map(async (e) => {
+        let data = await network.eth.getBlock(e.blockNumber).then((block) => {
+          // let data = {
+          //   chainId: chainId,
+          // }
+          return {
+            chainId: chainId,
+            timestamp: block.timestamp * 1000,
+          }
+        })
 
         let objWithChain = Object.assign(e, data)
         return objWithChain
@@ -80,6 +80,116 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
         if (temp.length !== 0) {
           let arr = formatedSnakeShopData(temp)
           db.SnakeShop.bulkCreate(arr, { ignoreDuplicates: true })
+        } else {
+          console.log("Object is empty")
+        }
+        break
+      case "NFTManagerTestDestroy":
+        if (temp.length !== 0) {
+          temp.forEach((element) => {
+            //bot
+            const snake_id = element.returnValues.tokenId
+            db.SnakeStat.update(
+              {
+                destroyed: true,
+                destroy_time: element.timestamp,
+              },
+              {
+                where: {
+                  snake_id,
+                  chainId: element.chainId,
+                },
+              }
+            )
+          })
+        } else {
+          console.log("Object is empty")
+        }
+        break
+      case "NFTManagerMainDestroy":
+        if (temp.length !== 0) {
+          temp.forEach((element) => {
+            //bot
+            const snake_id = element.returnValues.tokenId
+            db.SnakeStat.update(
+              {
+                destroyed: true,
+                destroy_time: element.timestamp,
+              },
+              {
+                where: {
+                  snake_id,
+                  chainId: element.chainId,
+                },
+              }
+            )
+          })
+        } else {
+          console.log("Object is empty")
+        }
+        break
+      case "NFTManagerTestDead":
+        if (temp.length !== 0) {
+          temp.forEach((element) => {
+            //bot
+            const snake_id = element.returnValues.snakeId
+            db.SnakeStat.update(
+              {
+                dead: true,
+                death_time: element.timestamp,
+              },
+              {
+                where: {
+                  snake_id,
+                  chainId: element.chainId,
+                },
+              }
+            )
+          })
+        } else {
+          console.log("Object is empty")
+        }
+        break
+      case "NFTManagerMainDead":
+        if (temp.length !== 0) {
+          temp.forEach((element) => {
+            //bot
+            const snake_id = element.returnValues.snakeId
+            db.SnakeStat.update(
+              {
+                dead: true,
+                death_time: element.timestamp,
+              },
+              {
+                where: {
+                  snake_id,
+                  chainId: element.chainId,
+                },
+              }
+            )
+          })
+        } else {
+          console.log("Object is empty")
+        }
+        break
+      case "NFTManagerTestHatch":
+        if (temp.length !== 0) {
+          // temp.forEach((element) => {
+          //   const snake_id = element.returnValues.tokenId
+          //   //bot
+          // })
+          console.log("Eggs hatched")
+        } else {
+          console.log("Object is empty")
+        }
+        break
+      case "NFTManagerMainHatch":
+        if (temp.length !== 0) {
+          // temp.forEach((element) => {
+          //   const snake_id = element.returnValues.tokenId
+          //   //bot
+          // })
+          console.log("Eggs hatched")
         } else {
           console.log("Object is empty")
         }
