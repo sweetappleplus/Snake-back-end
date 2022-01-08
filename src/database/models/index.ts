@@ -98,8 +98,8 @@ Object.keys(db).forEach((key) => {
 // sequelize.sync()
 
 sequelize.sync().then(() => {
-  // CronFoodShop()
-  // CronAgregatedStat()
+  CronFoodShop()
+  CronAgregatedStat()
   CronNftManagerEvents()
 })
 
