@@ -17,9 +17,11 @@ type SnakeStats {
   times_rate_updated: Int
   dead: Boolean
   destroy_lock: Date
-  burned: Boolean
+  owner: String
   hatched: Boolean
   destroyed: Boolean
+  destroy_time: Date
+  death_time: Date
 }
 
 input SnakeStatsInput {

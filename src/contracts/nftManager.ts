@@ -27,3 +27,54 @@ export async function getSnakeStatistic(snakeId, chainId) {
 }
 
 // getSnakeStatistic(1682, 56).then(console.log)
+
+export const nftManagerEvents = [
+  {
+    BSC_TEST,
+    chainId: 97,
+    NFTManagerTestnet,
+    contractTitle: "NFTManagerTestDestroy",
+    event: "DestroySnake",
+    startBlock: 14574706,
+  },
+  {
+    BSC_MAIN,
+    chainId: 56,
+    NFTManagerMainnet,
+    contractTitle: "NFTManagerMainDestroy",
+    event: "DestroySnake",
+    startBlock: 13081958,
+  },
+  {
+    BSC_TEST,
+    chainId: 97,
+    NFTManagerTestnet,
+    contractTitle: "NFTManagerTestDead",
+    event: "UpdateStakeIsDead",
+    startBlock: 14574706,
+  },
+  {
+    BSC_MAIN,
+    chainId: 56,
+    NFTManagerMainnet,
+    contractTitle: "NFTManagerMainDead",
+    event: "UpdateStakeIsDead",
+    startBlock: 13081958,
+  },
+  {
+    BSC_TEST,
+    chainId: 97,
+    NFTManagerTestnet,
+    contractTitle: "NFTManagerTestHatch",
+    event: "HatchEgg",
+    startBlock: 14574706,
+  },
+  {
+    BSC_MAIN,
+    chainId: 56,
+    NFTManagerMainnet,
+    contractTitle: "NFTManagerMainHatch",
+    event: "HatchEgg",
+    startBlock: 13081958,
+  },
+]

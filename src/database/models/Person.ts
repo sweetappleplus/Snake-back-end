@@ -1,7 +1,7 @@
-import DataType from 'sequelize';
-import * as ethUtil from 'ethereumjs-util';
+import DataType from "sequelize"
+import * as ethUtil from "ethereumjs-util"
 
-import { Model } from '../types/model.model';
+import { Model } from "../types/model.model"
 
 export default (sequelize: Model) => {
 	const Person = sequelize.define('Person', {
@@ -34,9 +34,7 @@ export default (sequelize: Model) => {
 		},
 		blocked: {
 			defaultValue: false,
-			allowNull: true,
 			type: DataType.BOOLEAN,
-			unique: false,
 			field: 'blocked'
 		}
 	},{
@@ -44,5 +42,5 @@ export default (sequelize: Model) => {
 		timestamps: false,
 	})
 
-	return Person
+  return Person
 }

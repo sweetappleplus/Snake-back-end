@@ -60,19 +60,6 @@ export const writeSnakeStatDB = async () => {
               hatched: false,
             })
           }
-          // else {
-          //   await db.SnakeStat.update(
-          //     {
-          //       hatched: false,
-          //     },
-          //     {
-          //       where: {
-          //         snake_id: i,
-          //         chainId: chain.chainId,
-          //       },
-          //     }
-          //   )
-          // }
         } else {
           const snakeEarned = await earned(i, chain.chainId)
 

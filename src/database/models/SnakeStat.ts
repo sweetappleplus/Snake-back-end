@@ -31,9 +31,10 @@ export default (sequelize: Model) => {
       times_rate_updated: { type: DataType.INTEGER, field: "times_rate_updated" },
       dead: { type: DataType.BOOLEAN, field: "dead" },
       destroy_lock: { type: DataType.DATE, field: "destroy_lock" },
-      burned: { type: DataType.BOOLEAN, defaultValue: false, field: "burned" },
+      owner: { type: DataType.STRING, field: "owner" },
       hatched: { type: DataType.BOOLEAN, defaultValue: false, field: "hatched" },
       destroyed: { type: DataType.BOOLEAN, defaultValue: false, field: "destroyed" },
+      destroy_time: { type: DataType.DATE, field: "destroy_time" },
     },
     {
       tableName: "snake_stat",
