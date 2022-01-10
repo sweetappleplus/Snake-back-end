@@ -68,6 +68,26 @@ const resolvers = {
                 },
             });
 
+            const advertsForUser = await db.Advert.findAll({
+                where: {
+                    idSellAsset,
+                    idBuyAsset,
+                    idPerson,
+                    chainId,
+                    nft_id,
+                }
+            });
+
+            let counter: number = 0;
+
+            for(let i:number = 0; i < advertsForUser.length; i++) {
+                if(!advertsForUser[i].dataValues.isArchived) ++counter;
+            }
+
+            console.log(counter);
+            if(counter > 0) return new Error("Maximum 1 allowed advert per same token")
+
+
             if (idSellAsset === 9 || idSellAsset === 1) {
                 const snakeOwns = await GetUserArtifacts(address[0].dataValues.publicAddress, idSellAsset);
                 let matches = 0;
@@ -78,7 +98,7 @@ const resolvers = {
                 if (matches !== 1) return new Error("Querying for non existing token")
             }
 
-            if(address[0].dataValues.blocked) return  new Error("USER BLOCKED")
+            if (address[0].dataValues.blocked) return new Error("USER BLOCKED")
 
 
             if (!diff) {
