@@ -24,7 +24,7 @@ const resolvers = {
       const yesterday = new Date(today - 86400000)
 
       const todaySnakeAmount = await db.SnakeShop.findAll({
-        attributes: [[Sequelize.fn("SUM", Sequelize.col("purhaseAmount")), "total"]],
+        attributes: [[Sequelize.fn("SUM", Sequelize.col("purchaseAmount")), "total"]],
         raw: true,
         where: {
           chainId,
@@ -68,7 +68,7 @@ const resolvers = {
 
       let todayLostTvl = todayGames[0].lost_tvl
 
-      if (!lostTvl) lostTvl = 0
+      if (!todayLostTvl) todayLostTvl = 0
 
       const dailyRewardFund = todayTotalSnakeAmount * 0.2
 
