@@ -1,7 +1,7 @@
 //@ts-nocheck
 import db from "../database/models"
 import { formatedSnakeShopData } from "../utils/FormatedData"
-import { destroySnakeMessage, deadSnakeMessage } from "./telegramBot"
+import { destroySnakeMessage, deadSnakeMessage, hatchSnakeMessage, buyEggMessage } from "./telegramBot"
 let startFromBlock
 let count = 0
 
@@ -73,6 +73,15 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
       case "snakeShopContractTest":
         if (temp.length !== 0) {
           let arr = formatedSnakeShopData(temp)
+          arr.forEach((element) => {
+            const eggId = element.eggId
+            const typeId = element.typeId
+            const chainId = element.chainId
+            const purchaseAmount = element.purchaseAmount
+            const purchaseTime = element.purchaseTime
+
+            buyEggMessage(eggId, typeId, chainId, purchaseAmount, purchaseTime)
+          })
           db.SnakeShop.bulkCreate(arr, { ignoreDuplicates: true })
         } else {
           console.log("Object is empty")
@@ -136,11 +145,12 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
       case "NFTManagerTestHatch":
       case "NFTManagerMainHatch":
         if (temp.length !== 0) {
-          // temp.forEach((element) => {
-          //   const snake_id = element.returnValues.tokenId
-          //   //bot
-          // })
-          console.log("Eggs hatched")
+          temp.forEach((element) => {
+            const snake_id = +element.returnValues.tokenId
+            const hatch_time = element.timestamp
+
+            hatchSnakeMessage(snake_id, hatch_time)
+          })
         } else {
           console.log("Object is empty")
         }
