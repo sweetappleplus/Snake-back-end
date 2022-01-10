@@ -9,6 +9,14 @@ type Agregated {
   totalDailyRewardFund: Float
   lostTvl: Float
   totalChangeGB: Float
+  supposedPreyPrice: Float
+  todayPreyPrice: Float
+  todayTotalSnakeAmount: Float
+  todayTotalScore: Float
+  coefficient: Float
+  totalScore: Float
+  remaindDailyRewardFund: Float
+  todayLostTvl: Float
 
   chain: Chain
 }
@@ -20,6 +28,7 @@ input AgregatedInput {
 }
 
 extend type Query {
+  getSupposedPreyPrice(chainId: Int!): [Agregated]
   getSnakeAmountByRange(time: Date!): [Agregated]
   getRewardPrice(chainId: Int!): Agregated
   getDailyRewardFund(chainId: Int!): [Agregated]

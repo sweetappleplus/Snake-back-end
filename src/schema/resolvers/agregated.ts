@@ -4,6 +4,130 @@ import db from "../../database/models"
 
 const resolvers = {
   Query: {
+    getSupposedPreyPrice: async (parent: any, args: any, ctx: any) => {
+      const { chainId } = args
+
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
+      } else {
+        today = newDay - 86400000
+      }
+
+      const yesterday = new Date(today - 86400000)
+
+      const todaySnakeAmount = await db.SnakeShop.findAll({
+        attributes: [[Sequelize.fn("SUM", Sequelize.col("purhaseAmount")), "total"]],
+        raw: true,
+        where: {
+          chainId,
+          purchaseTime: {
+            [Op.gte]: today,
+          },
+        },
+      })
+
+      const todayTotalSnakeAmount = todaySnakeAmount[0].total
+
+      const yesterdayData = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      const todayGames = await db.Game.findAll({
+        attributes: [
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "change_gb"],
+          [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost_tvl"],
+          [Sequelize.fn("SUM", Sequelize.col("score")), "total_score"],
+        ],
+        raw: true,
+        where: {
+          chainId: chainId,
+          start_time: {
+            [Op.gte]: today,
+          },
+        },
+      })
+
+      let todayTotalScore = todayGames[0].total_score
+
+      if (!todayTotalScore) todayTotalScore = 0
+
+      let totalChangeGB = todayGames[0].change_gb
+
+      if (!totalChangeGB) totalChangeGB = 0
+
+      let todayLostTvl = todayGames[0].lost_tvl
+
+      if (!lostTvl) lostTvl = 0
+
+      const dailyRewardFund = todayTotalSnakeAmount * 0.2
+
+      const previousRemaindRewardFund = yesterdayData.previousRemaindRewardFund
+
+      const yesterdayLostTvl = yesterdayData.lostTvl
+
+      let remaindDailyRewardFund
+
+      if (previousRemaindRewardFund > 0) {
+        remaindDailyRewardFund = dailyRewardFund - totalChangeGB + yesterdayLostTvl + previousRemaindRewardFund
+      } else {
+        remaindDailyRewardFund = dailyRewardFund - totalChangeGB + yesterdayLostTvl
+      }
+
+      const todayPreyPrice = yesterdayData.preyPrice
+
+      let supposedPreyPrice = 0.1
+
+      let coefficient = 2
+
+      let totalScore
+
+      if (todayTotalScore === 0) {
+        supposedPreyPrice = 0.1
+      } else {
+        totalScore = todayTotalScore * coefficient
+        if (remaindDailyRewardFund > 0) {
+          supposedPreyPrice = (dailyRewardFund + todayLostTvl + remaindDailyRewardFund) / totalScore
+        } else {
+          supposedPreyPrice = (dailyRewardFund + todayLostTvl) / totalScore
+        }
+
+        if (preyPrice / todayPreyPrice >= 2) {
+          coefficient = 2.5
+          totalScore = todayTotalScore * coefficient
+          if (remaindDailyRewardFund > 0) {
+            supposedPreyPrice = (dailyRewardFund + todayLostTvl + remaindDailyRewardFund) / totalScore
+          } else {
+            supposedPreyPrice = (dailyRewardFund + todayLostTvl) / totalScore
+          }
+        }
+      }
+
+      return [
+        {
+          supposedPreyPrice,
+          todayPreyPrice,
+          todayTotalSnakeAmount,
+          dailyRewardFund,
+          todayTotalScore,
+          coefficient,
+          totalScore,
+          remaindDailyRewardFund,
+          todayLostTvl,
+          totalChangeGB,
+        },
+      ]
+    },
     getSnakeAmountByRange: async (parent: any, args: any, ctx: any) => {
       const snakeAmountByRange = await db.Agregated.findAll({
         include: ["chain"],
