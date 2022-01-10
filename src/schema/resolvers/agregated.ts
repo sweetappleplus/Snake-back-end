@@ -102,7 +102,7 @@ const resolvers = {
           supposedPreyPrice = (dailyRewardFund + todayLostTvl) / totalScore
         }
 
-        if (preyPrice / todayPreyPrice >= 2) {
+        if (supposedPreyPrice / todayPreyPrice >= 2) {
           coefficient = 2.5
           totalScore = todayTotalScore * coefficient
           if (remaindDailyRewardFund > 0) {
