@@ -27,14 +27,14 @@ const resolvers = {
         attributes: [[Sequelize.fn("SUM", Sequelize.col("purchaseAmount")), "total"]],
         raw: true,
         where: {
-          chainId,
+          chainId: chainId,
           purchaseTime: {
             [Op.gte]: today,
           },
         },
       })
 
-      const todayTotalSnakeAmount = todaySnakeAmount[0].total
+      const todayTotalSnakeAmount = +todaySnakeAmount[0].total
 
       const yesterdayData = await db.Agregated.findOne({
         where: {
