@@ -1,3 +1,5 @@
+//@ts-nocheck
+require("dotenv").config()
 import { Sequelize, Op } from "sequelize"
 import db from "../../database/models"
 import {
@@ -530,9 +532,11 @@ const resolvers = {
 
             // console.log("yesterdayData", yesterdayData)
 
-            const preyPrice = yesterdayData.preyPrice
+            let preyPrice = yesterdayData.preyPrice
 
-            // console.log("preyPrice", preyPrice)
+            const newMambaId = process.env.NEW_MAMBA_ID
+
+            if (snakeType === "5" && +snake_id > +newMambaId) preyPrice = yesterdayData.preyPrice * 0.25
 
             const game = await db.Game.findAll({
               order: [["id", "DESC"]],
