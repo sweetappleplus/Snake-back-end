@@ -534,9 +534,9 @@ const resolvers = {
 
             let preyPrice = yesterdayData.preyPrice
 
-            const newMambaId = process.env.NEW_MAMBA_ID
+            const newSnakesId = process.env.NEW_SNAKE_ID
 
-            if (snakeType === "5" && +snake_id > +newMambaId) preyPrice = yesterdayData.preyPrice * 0.25
+            if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
             const game = await db.Game.findAll({
               order: [["id", "DESC"]],
