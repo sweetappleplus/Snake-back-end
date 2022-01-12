@@ -5,6 +5,7 @@ import {isSupportChainId} from "../../utils/isSupportChainId"
 import {isCheckUser} from "../../utils/checkIsUser"
 import {GetUserArtifacts} from "../../contracts/checkUserArtifacts";
 import {Error} from "sequelize";
+import {ApolloError} from "apollo-server-express";
 
 const resolvers = {
     Query: {
@@ -85,7 +86,7 @@ const resolvers = {
             }
 
             console.log(counter);
-            if(counter > 0) return new Error("Maximum 1 allowed advert per same token")
+            if(counter > 0) return new ApolloError("Maximum 1 allowed advert per same token", "0xf1")
 
 
             if (idSellAsset === 9 || idSellAsset === 1) {
