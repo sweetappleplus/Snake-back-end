@@ -18,6 +18,7 @@ type Game {
   sum_score: Int
   sum_change_gb: Float
   lost_tvl: Float
+  win: Boolean
 
   r: String
   s: String
@@ -69,8 +70,8 @@ extend type Query {
 
 extend type Mutation {
   createGame(fields: GameInput): Game
-  playGame(fields: GameInput): Game
   updateEndGame(fields: GameInput): [Game]
+  updateBonusBox(fields: GameInput): [Game]
   updateConfirmed(fields: GameInput): Game
   updateOwnerConfirmed(fields: GameInput): Game
   updateGameOver(fields: GameInput): Game

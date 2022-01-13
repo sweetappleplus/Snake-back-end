@@ -62,6 +62,10 @@ export default (sequelize: Model) => {
         type: DataType.STRING,
         field: "hash",
       },
+      win_box: {
+        type: DataType.BOOLEAN,
+        field: "win_box",
+      },
     },
     {
       tableName: "game",

@@ -115,3 +115,27 @@ export const buyEggMessage = (eggId, typeId, chainId, purchaseAmount, purchaseTi
     )
   })
 }
+
+export const bonusBoxWinMessage = (snake_id, end_time, change_game_balance, change_tvl, deaths) => {
+  chatIds.forEach((id) => {
+    bot.sendMessage(
+      id,
+      `Змея #${snake_id} вскрыла Bonus Box ${new Date(
+        end_time
+      ).toLocaleString()}, выиграв ${change_game_balance.toFixed(2)} SNK и потратив ${change_tvl.toFixed(
+        2
+      )} SNK после ${deaths} столкновений`
+    )
+  })
+}
+
+export const bonusBoxLooseMessage = (snake_id, end_time, change_tvl, deaths) => {
+  chatIds.forEach((id) => {
+    bot.sendMessage(
+      id,
+      `Змея #${snake_id} вскрыла Bonus Box ${new Date(
+        end_time
+      ).toLocaleString()} и проиграла, потратив ${change_tvl.toFixed(2)} SNK после ${deaths} столкновений`
+    )
+  })
+}
