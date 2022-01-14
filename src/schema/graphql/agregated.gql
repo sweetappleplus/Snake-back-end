@@ -17,6 +17,7 @@ type Agregated {
   totalScore: Float
   remaindDailyRewardFund: Float
   todayLostTvl: Float
+  remaindBonusBoxFund: Float
 
   chain: Chain
 }
@@ -32,6 +33,7 @@ extend type Query {
   getSnakeAmountByRange(time: Date!): [Agregated]
   getRewardPrice(chainId: Int!): Agregated
   getDailyRewardFund(chainId: Int!): [Agregated]
+  getBonusBoxFund(chainId: Int!): Agregated
 }
 
 extend type Mutation {

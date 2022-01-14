@@ -268,6 +268,55 @@ const resolvers = {
         },
       ]
     },
+    getBonusBoxFund: async (parent: any, args: any, ctx: any) => {
+      const { chainId } = args
+
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
+      } else {
+        today = newDay - 86400000
+      }
+
+      const yesterday = new Date(today - 86400000)
+
+      const agregated = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      const todayBonusAmount = await db.Game.findAll({
+        attributes: [[Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          start_time: {
+            [Op.gte]: today,
+          },
+        },
+      })
+
+      let todaySpentBonus = +todayBonusAmount[0].total
+
+      if (!todaySpentBonus) todaySpentBonus = 0
+
+      const bonusBoxFund = agregated.lostTvl
+
+      let remaindBonusBoxFund = bonusBoxFund - todaySpentBonus
+
+      if (remaindBonusBoxFund < 0) remaindBonusBoxFund = 0
+
+      return { remaindBonusBoxFund }
+    },
   },
 
   Mutation: {
