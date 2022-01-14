@@ -18,7 +18,8 @@ type Game {
   sum_score: Int
   sum_change_gb: Float
   lost_tvl: Float
-  win: Boolean
+  win_box: Boolean
+  bonus_amount: Float
 
   r: String
   s: String

@@ -66,6 +66,11 @@ export default (sequelize: Model) => {
         type: DataType.BOOLEAN,
         field: "win_box",
       },
+      bonus_amount: {
+        type: DataType.FLOAT,
+        defaultValue: 0,
+        field: "bonus_amount",
+      },
     },
     {
       tableName: "game",

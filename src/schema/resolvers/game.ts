@@ -715,7 +715,7 @@ const resolvers = {
 
             const nonce = game[0].dataValues.nonce.toString()
 
-            let win = false
+            let win_box = false
 
             const realTvl = game[0].dataValues.tvl
 
@@ -743,10 +743,22 @@ const resolvers = {
 
             // console.log("k = ", k, " rangeVariant = ", rangeVariant)
 
-            if (rangeVariant < k) win = true
+            if (rangeVariant < k) win_box = true
 
-            if (win) {
-              change_game_balance = change_game_balance * 2
+            if (win_box) {
+              const yesterdayBoxes = await db.Game.findAll({
+                attributes: [[Sequelize.fn("COUNT", Sequelize.col("win_box")), "count"]],
+                raw: true,
+                where: {
+                  win_box: true,
+                  chainId,
+                  start_time: { [Op.between]: [yesterday, today] },
+                },
+              })
+
+              let winBoxQuantity = +yesterdayBoxes[0].count
+
+              change_game_balance = change_game_balance + bonus_amount
 
               // bonusBoxWinMessage(snake_id, end_time, change_game_balance, change_tvl, deaths)
             } else {
@@ -758,7 +770,7 @@ const resolvers = {
             const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
 
             const updateGame = await db.Game.update(
-              { score, duration, change_game_balance, received_score, win },
+              { score, duration, change_game_balance, received_score, win_box, bonus_amount },
               {
                 where: { id: game[0].dataValues.id },
               }
@@ -766,7 +778,7 @@ const resolvers = {
 
             const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
 
-            const box_result = { ...signData, gameBalanceAmount, tvlAmount, win }
+            const box_result = { ...signData, gameBalanceAmount, tvlAmount, win_box }
 
             const obj = [updateGame, box_result]
 
