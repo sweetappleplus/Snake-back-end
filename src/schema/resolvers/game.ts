@@ -682,8 +682,6 @@ const resolvers = {
               (snakeType === "4" && dailyGamesPlayed <= 10) ||
               (snakeType === "5" && dailyGamesPlayed <= 3)
             ) {
-              // console.log("yesterdayData", yesterdayData)
-
               let preyPrice = yesterdayData.preyPrice
 
               const newSnakesId = process.env.NEW_SNAKE_ID
@@ -697,8 +695,6 @@ const resolvers = {
                   chainId,
                 },
               })
-
-              // console.log("updateEndGame[0]", game[0])
 
               const endTime: any = new Date()
 
@@ -761,6 +757,8 @@ const resolvers = {
 
               if (rangeVariant < k) win_box = true
 
+              let bonus_amount
+
               if (win_box) {
                 const yesterdayBoxes = await db.Game.findAll({
                   attributes: [[Sequelize.fn("COUNT", Sequelize.col("win_box")), "count"]],
@@ -776,13 +774,14 @@ const resolvers = {
 
                 if (!winBoxQuantity) winBoxQuantity = 100
 
-                const bonus_amount = bonusBoxFund / winBoxQuantity
+                bonus_amount = bonusBoxFund / winBoxQuantity
 
                 change_game_balance = change_game_balance + bonus_amount
 
                 // bonusBoxWinMessage(snake_id, end_time, change_game_balance, change_tvl, deaths)
               } else {
                 change_game_balance = 0
+                bonus_amount = 0
 
                 // bonusBoxLooseMessage(snake_id, end_time, change_tvl, deaths)
               }
@@ -798,7 +797,7 @@ const resolvers = {
 
               const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
 
-              const box_result = { ...signData, gameBalanceAmount, tvlAmount, win_box }
+              const box_result = { ...signData, gameBalanceAmount, tvlAmount, win_box, bonus_amount }
 
               const obj = [updateGame, box_result]
 
