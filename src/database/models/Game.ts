@@ -63,7 +63,7 @@ export default (sequelize: Model) => {
         field: "hash",
       },
       win_box: {
-        type: DataType.BOOLEAN,
+        type: DataType.INTEGER,
         field: "win_box",
       },
       bonus_amount: {

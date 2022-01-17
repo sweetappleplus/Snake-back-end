@@ -294,6 +294,22 @@ const resolvers = {
         },
       })
 
+      const yesterdayBoxes = await db.Game.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("win_box")), "count"]],
+        raw: true,
+        where: {
+          win_box: 1,
+          chainId,
+          start_time: { [Op.between]: [yesterday, today] },
+        },
+      })
+
+      let winBoxQuantity = +yesterdayBoxes[0].count
+
+      if (!winBoxQuantity) winBoxQuantity = 100
+
+      const bonusBoxAmount = bonusBoxFund / winBoxQuantity
+
       const todayBonusAmount = await db.Game.findAll({
         attributes: [[Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"]],
         raw: true,
@@ -315,7 +331,7 @@ const resolvers = {
 
       if (remaindBonusBoxFund < 0) remaindBonusBoxFund = 0
 
-      return { remaindBonusBoxFund }
+      return { remaindBonusBoxFund, bonusBoxAmount }
     },
   },
 

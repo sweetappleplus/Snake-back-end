@@ -18,6 +18,7 @@ type Agregated {
   remaindDailyRewardFund: Float
   todayLostTvl: Float
   remaindBonusBoxFund: Float
+  bonusBoxAmount: Float
 
   chain: Chain
 }
