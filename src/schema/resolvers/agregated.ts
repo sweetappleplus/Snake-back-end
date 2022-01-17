@@ -308,8 +308,6 @@ const resolvers = {
 
       if (!winBoxQuantity) winBoxQuantity = 100
 
-      const bonusBoxAmount = bonusBoxFund / winBoxQuantity
-
       const todayBonusAmount = await db.Game.findAll({
         attributes: [[Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"]],
         raw: true,
@@ -326,6 +324,8 @@ const resolvers = {
       if (!todaySpentBonus) todaySpentBonus = 0
 
       const bonusBoxFund = agregated.lostTvl
+
+      const bonusBoxAmount = bonusBoxFund / winBoxQuantity
 
       let remaindBonusBoxFund = bonusBoxFund - todaySpentBonus
 
