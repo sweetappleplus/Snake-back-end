@@ -34,7 +34,7 @@ extend type Query {
   getSnakeAmountByRange(time: Date!): [Agregated]
   getRewardPrice(chainId: Int!): Agregated
   getDailyRewardFund(chainId: Int!): [Agregated]
-  getBonusBoxFund(chainId: Int!): Agregated
+  getBonusBoxFund(chainId: Int!): [Agregated]
 }
 
 extend type Mutation {

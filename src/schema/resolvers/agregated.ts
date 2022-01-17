@@ -331,7 +331,7 @@ const resolvers = {
 
       if (remaindBonusBoxFund < 0) remaindBonusBoxFund = 0
 
-      return { remaindBonusBoxFund, bonusBoxAmount }
+      return [{ remaindBonusBoxFund, bonusBoxAmount }]
     },
   },
 
