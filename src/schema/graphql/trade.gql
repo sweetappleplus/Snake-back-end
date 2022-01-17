@@ -35,6 +35,7 @@ input TradeInput {
   idTradeContract: Int
   statusTrade: String
   chainId: Int
+  transactionHash: String
 }
 
 extend type Query {
