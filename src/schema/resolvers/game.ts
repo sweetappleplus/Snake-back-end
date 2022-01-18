@@ -79,6 +79,7 @@ const resolvers = {
       }
       return []
     },
+
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id, chainId } = args
 
@@ -121,6 +122,7 @@ const resolvers = {
 
       return { address, snake_id, dailyGamesPlayed, totalGamesPlayed }
     },
+
     gamesQuantityBySnake: async (parent: any, args: any, ctx: any) => {
       const { snake_id } = args
 
@@ -157,6 +159,7 @@ const resolvers = {
 
       return { snake_id, dailyGamesPlayed, totalGamesPlayed }
     },
+
     getTop5Snakes: async (parent: any, args: any, ctx: any) => {
       const { chainId, day } = args
 
@@ -327,6 +330,117 @@ const resolvers = {
       }
     },
 
+    updateScore: async (parent: any, args: any, ctx: any) => {
+      const { snake_id, idUser, chainId, address } = args.fields
+
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
+      } else {
+        today = newDay - 86400000
+      }
+
+      const yesterday = new Date(today - 86400000)
+
+      const data = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      const todayChangeGB = await db.Game.findAll({
+        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          start_time: {
+            [Op.gte]: today,
+          },
+        },
+      })
+
+      // console.log("todayGames", todayChangeGB[0].total)
+
+      const totalChangeGB = todayChangeGB[0].total
+
+      let totalDailyRewardFund
+
+      if (data.previousRemaindRewardFund > 0) {
+        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB + data.lostTvl
+      } else {
+        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB + data.lostTvl
+      }
+
+      const hackedGamesAccount = await db.Game.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("rejection")), "rejection"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          address,
+          rejection: 1,
+        },
+      })
+
+      const hackedGamesSnake = await db.Game.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("rejection")), "rejection"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          snake_id,
+          rejection: 1,
+        },
+      })
+
+      const hackerAccount = +hackedGamesAccount[0].rejection
+
+      const hackerSnake = +hackedGamesSnake[0].rejection
+
+      if (totalDailyRewardFund <= 0 || hackerAccount >= 3 || hackerSnake >= 3) {
+        return new Error("There is no remaind daily reward fund for today")
+      } else {
+        if (idUser == null) {
+          return new Error("Sign message in wallet")
+        } else {
+          const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
+
+          if (!isCheckedUser) {
+            throw new Error("Not authenticated")
+          } else {
+            const game = await db.Game.findAll({
+              order: [["id", "DESC"]],
+              where: {
+                snake_id,
+                chainId,
+              },
+            })
+
+            // const endTime: any = new Date()
+
+            // const duration = endTime - game[0].dataValues.start_time
+
+            const score = game[0].dataValues.score + 1
+
+            const updateGame = await db.Game.update(
+              { score },
+              {
+                where: { id: game[0].dataValues.id },
+              }
+            )
+
+            return updateGame
+          }
+        }
+      }
+    },
+
     updateGameOver: async (parent: any, args: any, ctx: any) => {
       const { snake_id, chainId, idUser } = args.fields
 
@@ -401,10 +515,9 @@ const resolvers = {
 
           // const received_score = game[0].dataValues.received_score + args.fields.score
 
-          let score
+          const score = game[0].dataValues.score
 
-          if (received_score >= 250) {
-            score = 250
+          if ((received_score - score) / received_score > 0.1) {
             await updateSnakeLock(snake_id, 2000000000)
             await db.Game.update(
               { rejection: 1 },
@@ -412,8 +525,6 @@ const resolvers = {
                 where: { id: game[0].dataValues.id },
               }
             )
-          } else {
-            score = received_score
           }
 
           const change_game_balance = score * preyPrice
@@ -424,17 +535,11 @@ const resolvers = {
           const death = game[0].dataValues.death + 1
 
           const updateGame = await db.Game.update(
-            { score, change_tvl, change_game_balance, duration, received_score, death },
+            { change_tvl, change_game_balance, duration, received_score, death },
             {
               where: { id: game[0].dataValues.id },
             }
           )
-
-          // const signData = await getSignData(address, snake_id, amount)
-
-          // let newObj = { ...signData, amount }
-
-          // const obj = [updateGame, newObj]
 
           return updateGame
         }
@@ -527,10 +632,9 @@ const resolvers = {
 
             // const received_score = game[0].dataValues.received_score + args.fields.score
 
-            let score
+            const score = game[0].dataValues.score
 
-            if (received_score >= 250) {
-              score = 250
+            if ((received_score - score) / received_score > 0.1) {
               await updateSnakeLock(snake_id, 2000000000)
               await db.Game.update(
                 { rejection: 1 },
@@ -538,8 +642,6 @@ const resolvers = {
                   where: { id: game[0].dataValues.id },
                 }
               )
-            } else {
-              score = received_score
             }
 
             const change_game_balance = score * preyPrice
@@ -559,7 +661,7 @@ const resolvers = {
             endGameMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
 
             const updateGame = await db.Game.update(
-              { score, duration, change_game_balance, received_score },
+              { duration, change_game_balance, received_score },
               {
                 where: { id: game[0].dataValues.id },
               }
@@ -703,10 +805,9 @@ const resolvers = {
 
             const received_score = game[0].dataValues.received_score + decryptedScore
 
-            let score
+            const score = game[0].dataValues.score
 
-            if (received_score >= 250) {
-              score = 250
+            if ((received_score - score) / received_score > 0.1) {
               await updateSnakeLock(snake_id, 2000000000)
               await db.Game.update(
                 { rejection: 1 },
@@ -714,8 +815,6 @@ const resolvers = {
                   where: { id: game[0].dataValues.id },
                 }
               )
-            } else {
-              score = received_score
             }
 
             let change_game_balance = score * preyPrice
@@ -793,7 +892,7 @@ const resolvers = {
             const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
 
             const updateGame = await db.Game.update(
-              { score, duration, change_game_balance, received_score, win_box, bonus_amount },
+              { duration, change_game_balance, received_score, win_box, bonus_amount },
               {
                 where: { id: game[0].dataValues.id },
               }
@@ -827,12 +926,6 @@ const resolvers = {
 
     updateConfirmed: async (parent: any, args: any, ctx: any) => {
       const { address, chainId } = args.fields
-
-      // const nonce = await getApplyGameResultsNonce(address)
-
-      // console.log("updateConfirmed nonce", nonce)
-
-      // const currentContractNonce = +nonce
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],

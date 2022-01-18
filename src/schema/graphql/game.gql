@@ -77,4 +77,5 @@ extend type Mutation {
   updateOwnerConfirmed(fields: GameInput): Game
   updateGameOver(fields: GameInput): Game
   updateGameHash(fields: GameInput): Game
+  updateScore(fields: GameInput): Game
 }
