@@ -778,11 +778,11 @@ const resolvers = {
 
                 change_game_balance = change_game_balance + bonus_amount
 
-                // bonusBoxWinMessage(snake_id, end_time, change_game_balance, change_tvl, deaths)
+                bonusBoxWinMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
               } else {
                 change_game_balance = 0
 
-                // bonusBoxLooseMessage(snake_id, end_time, change_tvl, deaths)
+                bonusBoxLooseMessage(snake_id, endTime, change_tvl, deaths)
               }
             } else {
               win_box = 2
