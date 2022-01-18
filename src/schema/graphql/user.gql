@@ -5,6 +5,8 @@ type User {
   nonce: Int
   publicAddress: String
   token: String
+  admin: Boolean
+  blocked: Boolean
 }
 
 input UserInput {
@@ -19,10 +21,12 @@ extend type Query {
   user(id: Int!): User @auth(requires: USER)
   users: [User] @auth(requires: USER)
   getIdUser(publicAddress: String!): User
+  findUser(publicAddress: String!): User  @auth(requires: USER)
 }
 
 extend type Mutation {
   createUser(fields: UserInput!): User @auth(requires: UNKNOWN)
+  blockOrUnblockUser(executor: String!, publicAddress: String!, blocked: Boolean!): User @auth(requires: USER)
   authUser(publicAddress: String!, signature: String!): User @auth(requires: UNKNOWN)
   checkUser(publicAddress: String!): User
   updateName(id: Int!, name: String!): User @auth(requires: USER)
