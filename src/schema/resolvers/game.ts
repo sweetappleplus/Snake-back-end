@@ -720,6 +720,8 @@ const resolvers = {
 
             let change_game_balance = score * preyPrice
 
+            const deaths = game[0].dataValues.death
+
             const change_tvl = game[0].dataValues.change_tvl
 
             const tvlAmount = "0x" + (change_tvl * 10 ** 18).toString(16)
