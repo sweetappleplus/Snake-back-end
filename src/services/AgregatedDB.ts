@@ -43,10 +43,9 @@ export const writeRewardToAgregated = async () => {
     let yesterdayRewardFund
 
     if (yesterdayData.previousRemaindRewardFund > 0) {
-      yesterdayRewardFund =
-        yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.lostTvl + yesterdayData.previousRemaindRewardFund
+      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.previousRemaindRewardFund
     } else {
-      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.lostTvl
+      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2
     }
 
     // const yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.previousRemaindRewardFund
@@ -67,18 +66,18 @@ export const writeRewardToAgregated = async () => {
       totalScore = todayData.totalScore * coefficient
       // const totalScore = todayData.totalScore
       if (previousRemaindRewardFund > 0) {
-        preyPrice = (dailyRewardFund + todayData.lostTvl + previousRemaindRewardFund) / totalScore
+        preyPrice = (dailyRewardFund + previousRemaindRewardFund) / totalScore
       } else {
-        preyPrice = (dailyRewardFund + todayData.lostTvl) / totalScore
+        preyPrice = dailyRewardFund / totalScore
       }
 
       if (preyPrice / yesterdayData.preyPrice >= 2) {
         coefficient = 2.5
         totalScore = todayData.totalScore * coefficient
         if (previousRemaindRewardFund > 0) {
-          preyPrice = (dailyRewardFund + todayData.lostTvl + previousRemaindRewardFund) / totalScore
+          preyPrice = (dailyRewardFund + previousRemaindRewardFund) / totalScore
         } else {
-          preyPrice = (dailyRewardFund + todayData.lostTvl) / totalScore
+          preyPrice = dailyRewardFund / totalScore
         }
       }
       if (preyPrice <= 0.2) preyPrice = 0.2

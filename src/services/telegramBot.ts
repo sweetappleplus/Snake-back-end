@@ -4,6 +4,7 @@ import TelegramApi from "node-telegram-bot-api"
 
 const logToken = process.env.TG_LOG_TOKEN
 const agregatedToken = process.env.TG_AGREGATED_TOKEN
+const adminToken = process.env.TG_ADMIN_TOKEN
 // console.log(logToken)
 
 const bot = new TelegramApi(logToken, { polling: true })
