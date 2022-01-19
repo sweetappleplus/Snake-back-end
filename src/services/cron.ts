@@ -48,7 +48,7 @@ export const CronFoodShop = () => {
 }
 
 export const CronAgregatedStat = () => {
-  writeRewardToAgregated()
+  // writeRewardToAgregated()
   // writeSnakeStatDB()
   cron.schedule("10 0 */1 * * *", () => {
     writeRewardToAgregated()

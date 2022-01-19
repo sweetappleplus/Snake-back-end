@@ -187,7 +187,7 @@ const resolvers = {
       if (data.previousRemaindRewardFund > 0) {
         totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB
       } else {
-        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB 
+        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
       }
 
       if (totalDailyRewardFund <= 0) totalDailyRewardFund = 0
@@ -304,7 +304,7 @@ const resolvers = {
 
       let winBoxQuantity = +yesterdayBoxes[0].count
 
-      if (!winBoxQuantity) winBoxQuantity = 100
+      if (!winBoxQuantity) winBoxQuantity = 1000
 
       const todayBonusAmount = await db.Game.findAll({
         attributes: [[Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"]],
