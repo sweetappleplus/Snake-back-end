@@ -517,14 +517,16 @@ const resolvers = {
 
           const score = game[0].dataValues.score
 
-          if ((received_score - score) / received_score > 0.1) {
-            await updateSnakeLock(snake_id, 2000000000)
-            await db.Game.update(
-              { rejection: 1 },
-              {
-                where: { id: game[0].dataValues.id },
-              }
-            )
+          if (received_score !== 0) {
+            if ((received_score - score) / received_score > 0.1) {
+              await updateSnakeLock(snake_id, 2000000000)
+              await db.Game.update(
+                { rejection: 1 },
+                {
+                  where: { id: game[0].dataValues.id },
+                }
+              )
+            }
           }
 
           const change_game_balance = score * preyPrice
@@ -634,14 +636,16 @@ const resolvers = {
 
             const score = game[0].dataValues.score
 
-            if ((received_score - score) / received_score > 0.1) {
-              await updateSnakeLock(snake_id, 2000000000)
-              await db.Game.update(
-                { rejection: 1 },
-                {
-                  where: { id: game[0].dataValues.id },
-                }
-              )
+            if (received_score !== 0) {
+              if ((received_score - score) / received_score > 0.1) {
+                await updateSnakeLock(snake_id, 2000000000)
+                await db.Game.update(
+                  { rejection: 1 },
+                  {
+                    where: { id: game[0].dataValues.id },
+                  }
+                )
+              }
             }
 
             const change_game_balance = score * preyPrice
@@ -807,14 +811,16 @@ const resolvers = {
 
             const score = game[0].dataValues.score
 
-            if ((received_score - score) / received_score > 0.1) {
-              await updateSnakeLock(snake_id, 2000000000)
-              await db.Game.update(
-                { rejection: 1 },
-                {
-                  where: { id: game[0].dataValues.id },
-                }
-              )
+            if (received_score !== 0) {
+              if ((received_score - score) / received_score > 0.1) {
+                await updateSnakeLock(snake_id, 2000000000)
+                await db.Game.update(
+                  { rejection: 1 },
+                  {
+                    where: { id: game[0].dataValues.id },
+                  }
+                )
+              }
             }
 
             let change_game_balance = score * preyPrice
