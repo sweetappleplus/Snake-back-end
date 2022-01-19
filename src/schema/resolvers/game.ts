@@ -79,6 +79,7 @@ const resolvers = {
       }
       return []
     },
+
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id, chainId } = args
 
@@ -121,6 +122,7 @@ const resolvers = {
 
       return { address, snake_id, dailyGamesPlayed, totalGamesPlayed }
     },
+
     gamesQuantityBySnake: async (parent: any, args: any, ctx: any) => {
       const { snake_id } = args
 
@@ -157,6 +159,7 @@ const resolvers = {
 
       return { snake_id, dailyGamesPlayed, totalGamesPlayed }
     },
+
     getTop5Snakes: async (parent: any, args: any, ctx: any) => {
       const { chainId, day } = args
 
@@ -774,7 +777,7 @@ const resolvers = {
 
                 let winBoxQuantity = +yesterdayBoxes[0].count
 
-                if (!winBoxQuantity) winBoxQuantity = 100
+                if (!winBoxQuantity) winBoxQuantity = 1000
 
                 bonus_amount = bonusBoxFund / winBoxQuantity
 
