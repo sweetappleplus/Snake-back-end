@@ -400,8 +400,7 @@ const resolvers = {
 
           const decryptedScore = parseInt("0x" + args.fields.score) / 11451
 
-          //TODO delete new_score
-          const received_score = game[0].dataValues.received_score + decryptedScore
+          const received_score = decryptedScore
 
           // const received_score = game[0].dataValues.received_score + args.fields.score
 
@@ -527,8 +526,7 @@ const resolvers = {
 
             const decryptedScore = parseInt("0x" + args.fields.score) / 11451
 
-            //TODO delete new_score
-            const received_score = game[0].dataValues.received_score + decryptedScore
+            const received_score = decryptedScore
 
             // const received_score = game[0].dataValues.received_score + args.fields.score
 
@@ -740,8 +738,7 @@ const resolvers = {
 
             const decryptedScore = parseInt("0x" + args.fields.score) / 11451
 
-            //TODO delete new_score
-            const received_score = game[0].dataValues.received_score + decryptedScore
+            const received_score = decryptedScore
 
             let score
 
