@@ -284,16 +284,27 @@ const resolvers = {
       }
 
       const yesterday = new Date(today - 86400000)
+      const twoDaysAgo = new Date(today - 86400000 * 2)
 
-      const agregated = await db.Agregated.findOne({
+      const agregatedYesterday = await db.Agregated.findOne({
         where: {
           chainId,
           time: yesterday,
         },
       })
 
+      const agregatedTwoDaysAgo = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: twoDaysAgo,
+        },
+      })
+
       const yesterdayBoxes = await db.Game.findAll({
-        attributes: [[Sequelize.fn("COUNT", Sequelize.col("win_box")), "count"]],
+        attributes: [
+          [Sequelize.fn("COUNT", Sequelize.col("win_box")), "count"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"],
+        ],
         raw: true,
         where: {
           win_box: 1,
@@ -304,7 +315,15 @@ const resolvers = {
 
       let winBoxQuantity = +yesterdayBoxes[0].count
 
-      if (!winBoxQuantity) winBoxQuantity = 1000
+      if (!winBoxQuantity || winBoxQuantity < 200) winBoxQuantity = 200
+
+      let yesterdayBonusAmount = +yesterdayBoxes[0].total
+
+      if (!yesterdayBonusAmount) yesterdayBonusAmount = 0
+
+      const yesterdayBonusBoxFund = agregatedTwoDaysAgo.lostTvl
+
+      const yesterdayRemaindBonusBoxFund = yesterdayBonusBoxFund - yesterdayBonusAmount
 
       const todayBonusAmount = await db.Game.findAll({
         attributes: [[Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"]],
@@ -321,7 +340,9 @@ const resolvers = {
 
       if (!todaySpentBonus) todaySpentBonus = 0
 
-      const bonusBoxFund = agregated.lostTvl
+      let bonusBoxFund = agregatedYesterday.lostTvl
+
+      if (yesterdayRemaindBonusBoxFund > 0) bonusBoxFund += yesterdayRemaindBonusBoxFund
 
       const bonusBoxAmount = bonusBoxFund / winBoxQuantity
 

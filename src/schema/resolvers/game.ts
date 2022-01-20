@@ -400,6 +400,7 @@ const resolvers = {
 
           const decryptedScore = parseInt("0x" + args.fields.score) / 11451
 
+          //TODO delete new_score
           const received_score = game[0].dataValues.received_score + decryptedScore
 
           // const received_score = game[0].dataValues.received_score + args.fields.score
@@ -526,6 +527,7 @@ const resolvers = {
 
             const decryptedScore = parseInt("0x" + args.fields.score) / 11451
 
+            //TODO delete new_score
             const received_score = game[0].dataValues.received_score + decryptedScore
 
             // const received_score = game[0].dataValues.received_score + args.fields.score
@@ -630,6 +632,7 @@ const resolvers = {
           const dailyGamesPlayed = todayGames.length
 
           const yesterday = new Date(today - 86400000)
+          const twoDaysAgo = new Date(today - 86400000 * 2)
 
           const yesterdayData = await db.Agregated.findOne({
             where: {
@@ -638,7 +641,40 @@ const resolvers = {
             },
           })
 
-          const bonusBoxFund = yesterdayData.lostTvl
+          const twoDaysAgoData = await db.Agregated.findOne({
+            where: {
+              chainId,
+              time: twoDaysAgo,
+            },
+          })
+          const yesterdayBonusBoxFund = twoDaysAgoData.lostTvl
+
+          const yesterdayBoxes = await db.Game.findAll({
+            attributes: [
+              [Sequelize.fn("COUNT", Sequelize.col("win_box")), "count"],
+              [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"],
+            ],
+            raw: true,
+            where: {
+              win_box: 1,
+              chainId,
+              start_time: { [Op.between]: [yesterday, today] },
+            },
+          })
+
+          let winBoxQuantity = +yesterdayBoxes[0].count
+
+          if (!winBoxQuantity || winBoxQuantity < 200) winBoxQuantity = 200
+
+          let yesterdayBonusAmount = +yesterdayBoxes[0].total
+
+          if (!yesterdayBonusAmount) yesterdayBonusAmount = 0
+
+          const yesterdayRemaindBonusBoxFund = yesterdayBonusBoxFund - yesterdayBonusAmount
+
+          let bonusBoxFund = yesterdayData.lostTvl
+
+          if (yesterdayRemaindBonusBoxFund > 0) bonusBoxFund += yesterdayRemaindBonusBoxFund
 
           const todayBonusAmount = await db.Game.findAll({
             attributes: [[Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"]],
@@ -704,6 +740,7 @@ const resolvers = {
 
             const decryptedScore = parseInt("0x" + args.fields.score) / 11451
 
+            //TODO delete new_score
             const received_score = game[0].dataValues.received_score + decryptedScore
 
             let score
@@ -765,22 +802,7 @@ const resolvers = {
               if (rangeVariant < k) win_box = 1
 
               if (win_box === 1) {
-                const yesterdayBoxes = await db.Game.findAll({
-                  attributes: [[Sequelize.fn("COUNT", Sequelize.col("win_box")), "count"]],
-                  raw: true,
-                  where: {
-                    win_box: 1,
-                    chainId,
-                    start_time: { [Op.between]: [yesterday, today] },
-                  },
-                })
-
-                let winBoxQuantity = +yesterdayBoxes[0].count
-
-                if (!winBoxQuantity) winBoxQuantity = 1000
-
                 bonus_amount = bonusBoxFund / winBoxQuantity
-
                 change_game_balance = change_game_balance + bonus_amount
 
                 bonusBoxWinMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
