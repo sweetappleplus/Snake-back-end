@@ -50,10 +50,7 @@ export const writeFoodToAgregated = async () => {
     const twoDaysAgoData = await db.Agregated.findAll({
       where: {
         chainId: chain.chainId,
-        start_time: {
-          [Op.gte]: startTime,
-          [Op.lt]: endTime,
-        },
+        time: twoDaysAgo,
       },
     })
 
