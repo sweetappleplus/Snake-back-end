@@ -66,7 +66,7 @@ export const CronNftManagerEvents = () => {
 
 export const CronStatBot = () => {
   agregatedStatBot()
-  cron.schedule("1 * */1 * * *", () => {
+  cron.schedule("1 0 */1 * * *", () => {
     agregatedStatBot()
   })
 }
