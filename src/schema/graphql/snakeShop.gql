@@ -3,7 +3,7 @@ type SnakeShop {
   blockNumber: Int
   transactionHash: String
   buyer: String
-  eggId: Int
+  eggId: String
   typeId: Int
   token: String
   purchaseAmount: Int
@@ -15,7 +15,7 @@ input SnakeShopInput {
   blockNumber: Int
   transactionHash: String
   buyer: String
-  eggId: Int
+  eggId: String
   typeId: Int
   token: String
   purchaseAmount: Int

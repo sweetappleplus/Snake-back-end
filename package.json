@@ -57,7 +57,7 @@
     "webpack-node-externals": "^3.0.0"
   },
   "scripts": {
-    "start:stat": "nodemon ./src/contracts/nftManager.ts",
+    "start:stat": "nodemon ./src/services/agregatedStat.ts",
     "start:snake": "nodemon ./src/services/SnakeStatDB.ts",
     "start:earned": "nodemon ./src/contracts/stakingPool.ts",
     "start:nft": "nodemon ./src/services/nftManagerMethods.ts",

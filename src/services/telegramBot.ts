@@ -7,33 +7,34 @@ const agregatedToken = process.env.TG_AGREGATED_TOKEN
 const adminToken = process.env.TG_ADMIN_TOKEN
 // console.log(logToken)
 
-const bot = new TelegramApi(logToken, { polling: true })
+const logBot = new TelegramApi(logToken, { polling: true })
+const statsBot = new TelegramApi(agregatedToken, { polling: true })
 
-export const startBot = async () => {
-  bot.setMyCommands([{ command: "/start", description: "Начальное приветствие" }])
+export const startLogBot = async () => {
+  logBot.setMyCommands([{ command: "/start", description: "Начальное приветствие" }])
 
-  bot.on("message", async (msg) => {
+  logBot.on("message", async (msg) => {
     console.log(msg)
 
     const text = msg.text
     const chatId = msg.chat.id
 
     if (text === "/start") {
-      await bot.sendMessage(chatId, "Добро пожаловать в телеграм бот статистики игры Cryptosnake")
+      await logBot.sendMessage(chatId, "Добро пожаловать в телеграм бот статистики игры Cryptosnake")
     }
   })
 }
 
-startBot()
+startLogBot()
 
 // const chatIds = [-1001555334562, 650722335]
-// const chatIds = [650722335] /* main bot */
+const statIds = [650722335] /* main bot */
 // const chatIds = [-1001639338185, /* chat */ -1001625695980 /* channel */]
-const chatIds = [-1001625695980 /* channel */]
+const channelIds = [-1001625695980 /* channel */]
 
 export const startGameMessage = (snake_id, start_time, tvl, game_balance) => {
-  chatIds.forEach((id) => {
-    bot.sendMessage(
+  channelIds.forEach((id) => {
+    logBot.sendMessage(
       id,
       `Змея #${snake_id} начала игру ${new Date(start_time).toLocaleString()} с TVL ${tvl.toFixed(
         2
@@ -43,8 +44,8 @@ export const startGameMessage = (snake_id, start_time, tvl, game_balance) => {
 }
 
 export const endGameMessage = (snake_id, end_time, change_game_balance, change_tvl, deaths) => {
-  chatIds.forEach((id) => {
-    bot.sendMessage(
+  channelIds.forEach((id) => {
+    logBot.sendMessage(
       id,
       `Змея #${snake_id} закончила игру ${new Date(end_time).toLocaleString()}, заработав ${change_game_balance.toFixed(
         2
@@ -54,20 +55,20 @@ export const endGameMessage = (snake_id, end_time, change_game_balance, change_t
 }
 
 export const destroySnakeMessage = (snake_id, destroy_time) => {
-  chatIds.forEach((id) => {
-    bot.sendMessage(id, `Змея #${snake_id} была разбита пользователем ${new Date(destroy_time).toLocaleString()}`)
+  channelIds.forEach((id) => {
+    logBot.sendMessage(id, `Змея #${snake_id} была разбита пользователем ${new Date(destroy_time).toLocaleString()}`)
   })
 }
 
 export const deadSnakeMessage = (snake_id, death_time) => {
-  chatIds.forEach((id) => {
-    bot.sendMessage(id, `Змея #${snake_id} погибла на арене ${new Date(death_time).toLocaleString()}`)
+  channelIds.forEach((id) => {
+    logBot.sendMessage(id, `Змея #${snake_id} погибла на арене ${new Date(death_time).toLocaleString()}`)
   })
 }
 
 export const hatchSnakeMessage = (snake_id, hatch_time) => {
-  chatIds.forEach((id) => {
-    bot.sendMessage(id, `Змея #${snake_id} была вылуплена ${new Date(hatch_time).toLocaleString()}`)
+  channelIds.forEach((id) => {
+    logBot.sendMessage(id, `Змея #${snake_id} была вылуплена ${new Date(hatch_time).toLocaleString()}`)
   })
 }
 
@@ -107,8 +108,8 @@ export const buyEggMessage = (eggId, typeId, chainId, purchaseAmount, purchaseTi
       break
   }
 
-  chatIds.forEach((id) => {
-    bot.sendMessage(
+  channelIds.forEach((id) => {
+    logBot.sendMessage(
       id,
       `Яйцо ${snakeType} #${eggId} было куплено ${new Date(purchaseTime).toLocaleString()} за ${purchaseAmount.toFixed(
         2
@@ -118,8 +119,8 @@ export const buyEggMessage = (eggId, typeId, chainId, purchaseAmount, purchaseTi
 }
 
 export const bonusBoxWinMessage = (snake_id, end_time, change_game_balance, change_tvl, deaths) => {
-  chatIds.forEach((id) => {
-    bot.sendMessage(
+  channelIds.forEach((id) => {
+    logBot.sendMessage(
       id,
       `Змея #${snake_id} вскрыла Bonus Box ${new Date(
         end_time
@@ -131,12 +132,62 @@ export const bonusBoxWinMessage = (snake_id, end_time, change_game_balance, chan
 }
 
 export const bonusBoxLooseMessage = (snake_id, end_time, change_tvl, deaths) => {
-  chatIds.forEach((id) => {
-    bot.sendMessage(
+  channelIds.forEach((id) => {
+    logBot.sendMessage(
       id,
       `Змея #${snake_id} вскрыла Bonus Box ${new Date(
         end_time
       ).toLocaleString()} и проиграла, потратив ${change_tvl.toFixed(2)} SNK после ${deaths} столкновений`
+    )
+  })
+}
+
+export const agregatedStatsMessage = (
+  time,
+  hatch_qty,
+  eggs_qty,
+  purchase_amount,
+  dasypeltis_games,
+  dasypeltis_earn,
+  dasypeltis_lost,
+  viper_games,
+  viper_earn,
+  viper_lost,
+  python_games,
+  python_earn,
+  python_lost,
+  anaconda_games,
+  anaconda_earn,
+  anaconda_lost,
+  mamba_games,
+  mamba_earn,
+  mamba_lost
+) => {
+  statIds.forEach((id) => {
+    statsBot.sendMessage(
+      id,
+      `По состоянию на ${new Date(
+        time
+      ).toLocaleString()} за прошедший час вылуплено ${hatch_qty} змей, куплено ${eggs_qty} яиц на сумму ${purchase_amount} SNK. 
+      Змеями типа Dasypeltis сыграно ${dasypeltis_games} игр, выиграно ${dasypeltis_earn.toFixed(
+        2
+      )} SNK и потрачено ${dasypeltis_lost.toFixed(
+        2
+      )} SNK. Змеями типа Viper сыграно ${viper_games} игр, выиграно ${viper_earn.toFixed(
+        2
+      )} SNK и потрачено ${viper_lost.toFixed(
+        2
+      )} SNK. Змеями типа Python сыграно ${python_games} игр, выиграно ${python_earn.toFixed(
+        2
+      )} SNK и потрачено ${python_lost.toFixed(
+        2
+      )} SNK. Змеями типа Anaconda сыграно ${anaconda_games} игр, выиграно ${anaconda_earn.toFixed(
+        2
+      )} SNK и потрачено ${anaconda_lost.toFixed(
+        2
+      )} SNK. Змеями типа Black Mamba сыграно ${mamba_games} игр, выиграно ${mamba_earn.toFixed(
+        2
+      )} SNK и потрачено ${mamba_lost.toFixed(2)} SNK.`
     )
   })
 }

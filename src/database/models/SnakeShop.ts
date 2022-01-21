@@ -19,7 +19,7 @@ export default (sequelize: Model) => {
         field: "transactionHash",
       },
       buyer: { type: DataType.STRING, field: "buyer" },
-      eggId: { type: DataType.INTEGER, field: "eggId" },
+      eggId: { type: DataType.STRING, field: "eggId" },
       typeId: { type: DataType.INTEGER, field: "typeId" },
       token: { type: DataType.STRING, field: "token" },
       purchaseAmount: { type: DataType.INTEGER, field: "purchaseAmount" },
