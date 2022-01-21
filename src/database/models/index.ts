@@ -23,7 +23,14 @@ import Chat from "./Chat"
 import NewActivationCodes from "./NewActivationCodes"
 import ShadowSnakeCodes from "./ShadowSnakeCodes"
 
-import { runCodesGeneration, run, CronFoodShop, CronAgregatedStat, CronNftManagerEvents } from "../../services/cron"
+import {
+  runCodesGeneration,
+  run,
+  CronFoodShop,
+  CronAgregatedStat,
+  CronNftManagerEvents,
+  CronStatBot,
+} from "../../services/cron"
 import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
 import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
 import { shadowSnakeCodesGeneration } from "../../services/shadowSnakeCodesGeneration"
@@ -101,6 +108,7 @@ sequelize.sync().then(() => {
   CronFoodShop()
   CronAgregatedStat()
   CronNftManagerEvents()
+  CronStatBot()
 })
 
 db.sequelize = sequelize
