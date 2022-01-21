@@ -1,10 +1,9 @@
 // @ts-nocheck
-import { Sequelize, Op, QueryTypes } from "sequelize"
+import { Sequelize, Op } from "sequelize"
 import db from "../database/models"
-import SnakeStat from "../database/models/SnakeStat"
 import { agregatedStatsMessage } from "./telegramBot"
 
-export const agregatedStat = async () => {
+export const agregatedStatBot = async () => {
   const chainId = 56
   const now = new Date().getTime()
   const hourAgo = now - 3600000
@@ -36,7 +35,7 @@ export const agregatedStat = async () => {
   const eggs_qty = +eggs[0].quantity
   const purchase_amount = +eggs[0].amount
 
-  const dasypeltis = await db.Game.findAll({
+  const dasypeltisGames = await db.Game.findAll({
     include: [
       {
         model: db.SnakeShop,
@@ -45,9 +44,9 @@ export const agregatedStat = async () => {
           chainId: chainId,
           typeId: 1,
         },
-        group: ["SnakeShop.id"],
       },
     ],
+    group: ["SnakeShop.id", "snake_id", "change_game_balance", "change_tvl"],
     attributes: [
       [Sequelize.fn("COUNT", Sequelize.col("snake_id")), "games"],
       [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "earned"],
@@ -58,40 +57,183 @@ export const agregatedStat = async () => {
       chainId: chainId,
       start_time: { [Op.between]: [hourAgo, now] },
     },
-    group: ["snake_id", "change_game_balance", "change_tvl"],
   })
 
-  // const dasypeltis = Sequelize.query(
-  //   "SELECT COUNT(a.snake_id), SUM(a.change_game_balance), SUM(a.change_tvl) FROM (SELECT snake_id, change_game_balance, change_tvl FROM public.game WHERE start_time BETWEEN '2022-01-19 12:00:00.000+00' AND '2022-01-21 12:00:00.000+00' AND chainId = 56 GROUP BY snake_id, change_game_balance, change_tvl) a INNER JOIN public.snake_stat b ON b.snake_id = CAST (a.snake_id as integer) WHERE b.type = 5 AND b.chainId = 56",
-  //   { type: QueryTypes.SELECT }
-  // )
+  let dasypeltis_games = 0
+  let dasypeltis_earn = 0
+  let dasypeltis_lost = 0
 
-  // Sequelize.query("SELECT * FROM public.game WHERE snake_id = '1766'").then(console.log)
+  if (dasypeltisGames.length > 0) {
+    dasypeltisGames.forEach((dasypeltis) => {
+      dasypeltis_games += +dasypeltis.games
+      dasypeltis_earn += dasypeltis.earned
+      dasypeltis_lost += dasypeltis.lost
+    })
+  }
 
-  // console.log("=========+++++++++++++++++================+++++++++++++++=", dasypeltis)
-  // console.log("=========+++++++++++++++++================+++++++++++++++=", purchase_amount)
+  const viperGames = await db.Game.findAll({
+    include: [
+      {
+        model: db.SnakeShop,
+        required: true,
+        where: {
+          chainId: chainId,
+          typeId: 2,
+        },
+      },
+    ],
+    group: ["SnakeShop.id", "snake_id", "change_game_balance", "change_tvl"],
+    attributes: [
+      [Sequelize.fn("COUNT", Sequelize.col("snake_id")), "games"],
+      [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "earned"],
+      [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost"],
+    ],
+    raw: true,
+    where: {
+      chainId: chainId,
+      start_time: { [Op.between]: [hourAgo, now] },
+    },
+  })
 
-  // agregatedStatsMessage(
-  //   now,
-  //   hatch_qty,
-  //   eggs_qty,
-  //   purchase_amount,
-  //   dasypeltis_games,
-  //   dasypeltis_earn,
-  //   dasypeltis_lost,
-  //   viper_games,
-  //   viper_earn,
-  //   viper_lost,
-  //   python_games,
-  //   python_earn,
-  //   python_lost,
-  //   anaconda_games,
-  //   anaconda_earn,
-  //   anaconda_lost,
-  //   mamba_games,
-  //   mamba_earn,
-  //   mamba_lost
-  // )
+  let viper_games = 0
+  let viper_earn = 0
+  let viper_lost = 0
+
+  if (viperGames.length > 0) {
+    viperGames.forEach((viper) => {
+      viper_games += +viper.games
+      viper_earn += viper.earned
+      viper_lost += viper.lost
+    })
+  }
+
+  const pythonGames = await db.Game.findAll({
+    include: [
+      {
+        model: db.SnakeShop,
+        required: true,
+        where: {
+          chainId: chainId,
+          typeId: 3,
+        },
+      },
+    ],
+    group: ["SnakeShop.id", "snake_id", "change_game_balance", "change_tvl"],
+    attributes: [
+      [Sequelize.fn("COUNT", Sequelize.col("snake_id")), "games"],
+      [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "earned"],
+      [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost"],
+    ],
+    raw: true,
+    where: {
+      chainId: chainId,
+      start_time: { [Op.between]: [hourAgo, now] },
+    },
+  })
+
+  let python_games = 0
+  let python_earn = 0
+  let python_lost = 0
+
+  if (pythonGames.length > 0) {
+    pythonGames.forEach((python) => {
+      python_games += +python.games
+      python_earn += python.earned
+      python_lost += python.lost
+    })
+  }
+
+  const anacondaGames = await db.Game.findAll({
+    include: [
+      {
+        model: db.SnakeShop,
+        required: true,
+        where: {
+          chainId: chainId,
+          typeId: 4,
+        },
+      },
+    ],
+    group: ["SnakeShop.id", "snake_id", "change_game_balance", "change_tvl"],
+    attributes: [
+      [Sequelize.fn("COUNT", Sequelize.col("snake_id")), "games"],
+      [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "earned"],
+      [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost"],
+    ],
+    raw: true,
+    where: {
+      chainId: chainId,
+      start_time: { [Op.between]: [hourAgo, now] },
+    },
+  })
+
+  let anaconda_games = 0
+  let anaconda_earn = 0
+  let anaconda_lost = 0
+
+  if (anacondaGames.length > 0) {
+    anacondaGames.forEach((anaconda) => {
+      anaconda_games += +anaconda.games
+      anaconda_earn += anaconda.earned
+      anaconda_lost += anaconda.lost
+    })
+  }
+
+  const mambaGames = await db.Game.findAll({
+    include: [
+      {
+        model: db.SnakeShop,
+        required: true,
+        where: {
+          chainId: chainId,
+          typeId: 5,
+        },
+      },
+    ],
+    group: ["SnakeShop.id", "snake_id", "change_game_balance", "change_tvl"],
+    attributes: [
+      [Sequelize.fn("COUNT", Sequelize.col("snake_id")), "games"],
+      [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "earned"],
+      [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost"],
+    ],
+    raw: true,
+    where: {
+      chainId: chainId,
+      start_time: { [Op.between]: [hourAgo, now] },
+    },
+  })
+
+  let mamba_games = 0
+  let mamba_earn = 0
+  let mamba_lost = 0
+
+  if (mambaGames.length > 0) {
+    mambaGames.forEach((mamba) => {
+      mamba_games += +mamba.games
+      mamba_earn += mamba.earned
+      mamba_lost += mamba.lost
+    })
+  }
+
+  agregatedStatsMessage(
+    now,
+    hatch_qty,
+    eggs_qty,
+    purchase_amount,
+    dasypeltis_games,
+    dasypeltis_earn,
+    dasypeltis_lost,
+    viper_games,
+    viper_earn,
+    viper_lost,
+    python_games,
+    python_earn,
+    python_lost,
+    anaconda_games,
+    anaconda_earn,
+    anaconda_lost,
+    mamba_games,
+    mamba_earn,
+    mamba_lost
+  )
 }
-
-// agregatedStat()

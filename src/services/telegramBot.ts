@@ -25,7 +25,23 @@ export const startLogBot = async () => {
   })
 }
 
+export const startStatsBot = async () => {
+  statsBot.setMyCommands([{ command: "/start", description: "Начальное приветствие" }])
+
+  statsBot.on("message", async (msg) => {
+    console.log(msg)
+
+    const text = msg.text
+    const chatId = msg.chat.id
+
+    if (text === "/start") {
+      await statsBot.sendMessage(chatId, "Добро пожаловать в телеграм бот статистики игры Cryptosnake")
+    }
+  })
+}
+
 startLogBot()
+startStatsBot()
 
 // const chatIds = [-1001555334562, 650722335]
 const statIds = [650722335] /* main bot */
