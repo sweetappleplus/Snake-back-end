@@ -184,24 +184,24 @@ export const agregatedStatsMessage = (
       id,
       `По состоянию на ${new Date(
         time
-      ).toLocaleString()} за прошедший час вылуплено ${hatch_qty} змей, куплено ${eggs_qty} яиц на сумму ${purchase_amount} SNK. 
-      Змеями типа Dasypeltis сыграно ${dasypeltis_games} игр, выиграно ${dasypeltis_earn.toFixed(
+      ).toLocaleString()} за прошедший час вылуплено змей ${hatch_qty}, куплено яиц ${eggs_qty} на сумму ${purchase_amount} SNK. 
+      Змеями типа Dasypeltis сыграно игр ${dasypeltis_games}, выиграно ${dasypeltis_earn.toFixed(
         2
       )} SNK и потрачено ${dasypeltis_lost.toFixed(
         2
-      )} SNK. Змеями типа Viper сыграно ${viper_games} игр, выиграно ${viper_earn.toFixed(
+      )} SNK. Змеями типа Viper сыграно игр ${viper_games}, выиграно ${viper_earn.toFixed(
         2
       )} SNK и потрачено ${viper_lost.toFixed(
         2
-      )} SNK. Змеями типа Python сыграно ${python_games} игр, выиграно ${python_earn.toFixed(
+      )} SNK. Змеями типа Python сыграно игр ${python_games}, выиграно ${python_earn.toFixed(
         2
       )} SNK и потрачено ${python_lost.toFixed(
         2
-      )} SNK. Змеями типа Anaconda сыграно ${anaconda_games} игр, выиграно ${anaconda_earn.toFixed(
+      )} SNK. Змеями типа Anaconda сыграно игр ${anaconda_games}, выиграно ${anaconda_earn.toFixed(
         2
       )} SNK и потрачено ${anaconda_lost.toFixed(
         2
-      )} SNK. Змеями типа Black Mamba сыграно ${mamba_games} игр, выиграно ${mamba_earn.toFixed(
+      )} SNK. Змеями типа Black Mamba сыграно игр ${mamba_games}, выиграно ${mamba_earn.toFixed(
         2
       )} SNK и потрачено ${mamba_lost.toFixed(2)} SNK.`
     )

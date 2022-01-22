@@ -237,3 +237,5 @@ export const agregatedStatBot = async () => {
     mamba_lost
   )
 }
+
+// agregatedStatBot()
