@@ -45,7 +45,7 @@ export const writeSnakeStatDB = async () => {
       },
     })
 
-    for (let i = 1; i <= lastSnake[0].eggId; i++) {
+    for (let i = 1; i <= +lastSnake[0].eggId; i++) {
       try {
         const stat = await getSnakeStatistic(i, chain.chainId)
 

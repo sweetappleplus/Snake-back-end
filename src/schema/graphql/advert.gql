@@ -30,6 +30,7 @@ extend type Query {
   listAdverts(chainId: Int!): [Advert] @auth(requires: UNKNOWN)
   getAdvert(id: Int!): Advert @auth(requires: UNKNOWN)
   myAdverts(idUser: Int!, chainId: Int!): [Advert] @auth(requires: USER)
+  listAdvertsForAdmin(executor: String!, publicAddress: String!, chainId: Int!): [Advert] @auth(requires: USER)
 }
 
 extend type Mutation {

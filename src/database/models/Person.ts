@@ -36,6 +36,11 @@ export default (sequelize: Model) => {
 			defaultValue: false,
 			type: DataType.BOOLEAN,
 			field: 'blocked'
+		},
+		admin: {
+			defaultValue: false,
+			type: DataType.BOOLEAN,
+			field: 'admin'
 		}
 	},{
 		tableName: 'person',

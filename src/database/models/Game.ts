@@ -1,4 +1,4 @@
-import DataType from "sequelize"
+import DataType, { INTEGER, IntegerDataType, IntegerDataTypeConstructor } from "sequelize"
 
 import { Model } from "../types/model.model"
 
@@ -82,12 +82,12 @@ export default (sequelize: Model) => {
   //   Game.belongsTo(models.Chain, { foreignKey: "chainId", as: "chain" })
   // }
 
-  // Game.associate = function (models: any) {
-  //   Game.belongsTo(models.Snake, {
-  //     foreignKey: "snake_id",
-  //     as: "snake",
-  //   })
-  // }
+  Game.associate = function (models: any) {
+    Game.belongsTo(models.SnakeShop, {
+      foreignKey: "snake_id",
+      targetKey: "eggId",
+    })
+  }
 
   return Game
 }

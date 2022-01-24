@@ -19,6 +19,7 @@ type Agregated {
   todayLostTvl: Float
   remaindBonusBoxFund: Float
   bonusBoxAmount: Float
+  previousRemaindBonusBoxFund: Float
 
   chain: Chain
 }

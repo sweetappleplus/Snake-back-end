@@ -22,6 +22,34 @@ const resolvers = {
 
             return adverts
         },
+
+        listAdvertsForAdmin: async (parent: any, args: any, ctx: any) => {
+            const executor = await db.Person.findOne({
+                where: {
+                    publicAddress: args.executor
+                }
+            })
+
+            if (!executor.dataValues.admin) return new ApolloError("Not allowed");
+
+            const idPerson = await db.Person.findOne({
+                where: {
+                    publicAddress: args.publicAddress
+                }
+            })
+
+            const adverts = await db.Advert.findAll({
+                include: ["person", "sellAsset", "buyAsset"],
+                order: [["id", "DESC"]],
+                where: {
+                    idPerson: idPerson.dataValues.id,
+                    chainId: args.chainId,
+                },
+            })
+            return adverts
+        },
+
+
         myAdverts: async (parent: any, args: any, ctx: any) => {
             isSupportChainId(args.chainId)
             const isUser = await isCheckUser(

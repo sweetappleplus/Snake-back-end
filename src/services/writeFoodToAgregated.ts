@@ -24,6 +24,7 @@ export const writeFoodToAgregated = async () => {
   const endTime = new Date(today)
 
   const yesterday = today - 86400000
+  const twoDaysAgo = today - 86400000 * 2
 
   const startTime = new Date(yesterday)
 
@@ -46,6 +47,33 @@ export const writeFoodToAgregated = async () => {
       lostTvl = lostTvl + element.dataValues.change_tvl
     })
 
+    const twoDaysAgoData = await db.Agregated.findAll({
+      where: {
+        chainId: chain.chainId,
+        time: twoDaysAgo,
+      },
+    })
+
+    const yesterdayRemaindBonusBoxFund = twoDaysAgoData[0].previousRemaindBonusBoxFund
+
+    const yesterdayBonus = await db.Game.findAll({
+      attributes: [[Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "amount"]],
+      raw: true,
+      where: {
+        chainId: chain.chainId,
+        win_box: 1,
+        start_time: {
+          [Op.between]: [yesterday, today],
+        },
+      },
+    })
+
+    const yesterdayBonusAmount = +yesterdayBonus[0].amount
+
+    let previousRemaindBonusBoxFund = lostTvl - yesterdayBonusAmount
+
+    if (yesterdayRemaindBonusBoxFund > 0) previousRemaindBonusBoxFund += yesterdayRemaindBonusBoxFund
+
     await db.Agregated.findOne({
       where: { chainId: chain.chainId, time: startTime },
     }).then(async (result) => {
@@ -55,12 +83,14 @@ export const writeFoodToAgregated = async () => {
           time: startTime,
           totalScore,
           lostTvl,
+          previousRemaindBonusBoxFund,
         })
       } else {
         await db.Agregated.update(
           {
             totalScore,
             lostTvl,
+            previousRemaindBonusBoxFund,
           },
           {
             where: {

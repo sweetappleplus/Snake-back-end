@@ -7,6 +7,7 @@ import { writeFoodToAgregated } from "./writeFoodToAgregated"
 import { writeRewardToAgregated } from "./AgregatedDB"
 import { writeSnakeStatDB } from "./SnakeStatDB"
 import { writeNftManagerEvents } from "./saveData"
+import { agregatedStatBot } from "./agregatedStat"
 
 export const runCodesGeneration = async (): Promise<void> => {
   let dataExist
@@ -41,7 +42,7 @@ export const Cron = () => {
 export const CronFoodShop = () => {
   // writeSnakeShopContracts()
   // writeFoodToAgregated()
-  cron.schedule("2 0 */1 * * *", () => {
+  cron.schedule("1 0 */1 * * *", () => {
     writeSnakeShopContracts()
     writeFoodToAgregated()
   })
@@ -60,5 +61,12 @@ export const CronNftManagerEvents = () => {
   // writeNftManagerEvents()
   cron.schedule("30 */10 * * * *", () => {
     writeNftManagerEvents()
+  })
+}
+
+export const CronStatBot = () => {
+  agregatedStatBot()
+  cron.schedule("0 1 */1 * * *", () => {
+    agregatedStatBot()
   })
 }

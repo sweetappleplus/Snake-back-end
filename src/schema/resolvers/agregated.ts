@@ -74,14 +74,12 @@ const resolvers = {
 
       const previousRemaindRewardFund = yesterdayData.previousRemaindRewardFund
 
-      const yesterdayLostTvl = yesterdayData.lostTvl
-
       let remaindDailyRewardFund
 
       if (previousRemaindRewardFund > 0) {
-        remaindDailyRewardFund = dailyRewardFund - totalChangeGB + yesterdayLostTvl + previousRemaindRewardFund
+        remaindDailyRewardFund = dailyRewardFund - totalChangeGB + previousRemaindRewardFund
       } else {
-        remaindDailyRewardFund = dailyRewardFund - totalChangeGB + yesterdayLostTvl
+        remaindDailyRewardFund = dailyRewardFund - totalChangeGB
       }
 
       const todayPreyPrice = yesterdayData.preyPrice
@@ -97,18 +95,18 @@ const resolvers = {
       } else {
         totalScore = todayTotalScore * coefficient
         if (remaindDailyRewardFund > 0) {
-          supposedPreyPrice = (dailyRewardFund + todayLostTvl + remaindDailyRewardFund) / totalScore
+          supposedPreyPrice = (dailyRewardFund + remaindDailyRewardFund) / totalScore
         } else {
-          supposedPreyPrice = (dailyRewardFund + todayLostTvl) / totalScore
+          supposedPreyPrice = dailyRewardFund / totalScore
         }
 
         if (supposedPreyPrice / todayPreyPrice >= 2) {
           coefficient = 2.5
           totalScore = todayTotalScore * coefficient
           if (remaindDailyRewardFund > 0) {
-            supposedPreyPrice = (dailyRewardFund + todayLostTvl + remaindDailyRewardFund) / totalScore
+            supposedPreyPrice = (dailyRewardFund + remaindDailyRewardFund) / totalScore
           } else {
-            supposedPreyPrice = (dailyRewardFund + todayLostTvl) / totalScore
+            supposedPreyPrice = dailyRewardFund / totalScore
           }
         }
       }
@@ -187,9 +185,9 @@ const resolvers = {
       let totalDailyRewardFund
 
       if (data.previousRemaindRewardFund > 0) {
-        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB + data.lostTvl
+        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB
       } else {
-        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB + data.lostTvl
+        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
       }
 
       if (totalDailyRewardFund <= 0) totalDailyRewardFund = 0
@@ -250,9 +248,9 @@ const resolvers = {
       let totalDailyRewardFund
 
       if (previousRemaindRewardFund > 0) {
-        totalDailyRewardFund = dailyRewardFund - totalChangeGB + lostTvl + previousRemaindRewardFund
+        totalDailyRewardFund = dailyRewardFund - totalChangeGB + previousRemaindRewardFund
       } else {
-        totalDailyRewardFund = dailyRewardFund - totalChangeGB + lostTvl
+        totalDailyRewardFund = dailyRewardFund - totalChangeGB
       }
 
       if (totalDailyRewardFund <= 0) totalDailyRewardFund = 0
@@ -287,7 +285,7 @@ const resolvers = {
 
       const yesterday = new Date(today - 86400000)
 
-      const agregated = await db.Agregated.findOne({
+      const agregatedYesterday = await db.Agregated.findOne({
         where: {
           chainId,
           time: yesterday,
@@ -306,7 +304,9 @@ const resolvers = {
 
       let winBoxQuantity = +yesterdayBoxes[0].count
 
-      if (!winBoxQuantity) winBoxQuantity = 100
+      if (!winBoxQuantity || winBoxQuantity < 200) winBoxQuantity = 200
+
+      const previousRemaindBonusBoxFund = agregatedYesterday.previousRemaindBonusBoxFund
 
       const todayBonusAmount = await db.Game.findAll({
         attributes: [[Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"]],
@@ -323,7 +323,9 @@ const resolvers = {
 
       if (!todaySpentBonus) todaySpentBonus = 0
 
-      const bonusBoxFund = agregated.lostTvl
+      let bonusBoxFund = agregatedYesterday.lostTvl
+
+      if (previousRemaindBonusBoxFund > 0) bonusBoxFund += previousRemaindBonusBoxFund
 
       const bonusBoxAmount = bonusBoxFund / winBoxQuantity
 

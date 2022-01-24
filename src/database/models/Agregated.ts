@@ -22,6 +22,7 @@ export default (sequelize: Model) => {
       chainId: { type: DataType.INTEGER, field: "chainId" },
       previousRemaindRewardFund: { type: DataType.FLOAT, defaultValue: 0, field: "previousRemaindRewardFund" },
       lostTvl: { type: DataType.FLOAT, defaultValue: 0, field: "lostTvl" },
+      previousRemaindBonusBoxFund: { type: DataType.FLOAT, defaultValue: 0, field: "previousRemaindBonusBoxFund" },
     },
     {
       tableName: "agregated",
