@@ -30,6 +30,7 @@ import {
   CronAgregatedStat,
   CronNftManagerEvents,
   CronStatBot,
+  CronWalletBalanceBot,
 } from "../../services/cron"
 import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
 import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
@@ -109,6 +110,7 @@ sequelize.sync().then(() => {
   CronAgregatedStat()
   CronNftManagerEvents()
   CronStatBot()
+  CronWalletBalanceBot()
 })
 
 db.sequelize = sequelize
