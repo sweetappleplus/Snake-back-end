@@ -62,7 +62,7 @@ startStatsBot()
 
 // const chatIds = [-1001555334562, 650722335]
 const statIds = [650722335] /* main bot */
-const adminIds = [] /* main bot */
+const adminIds = [237755397] /* system monitoring bot */
 // const statIds = [] /* main bot */
 // const chatIds = [-1001639338185, /* chat */ -1001625695980 /* channel */]
 const channelIds = [-1001625695980 /* channel */]
