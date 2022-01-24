@@ -57,6 +57,7 @@
     "webpack-node-externals": "^3.0.0"
   },
   "scripts": {
+    "start:balance": "nodemon ./src/services/walletBalance.ts",
     "start:stat": "nodemon ./src/services/agregatedStat.ts",
     "start:snake": "nodemon ./src/services/SnakeStatDB.ts",
     "start:earned": "nodemon ./src/contracts/stakingPool.ts",
