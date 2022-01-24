@@ -1,50 +1,39 @@
 type Trade {
-  id: Int
-  idPerson: Int
-  idSeller: Int
-  idAdvert: Int
-  idSellAsset: Int
-  idBuyAsset: Int
-  sellAssetAddress: String
-  buyAssetAddress: String
-  sellAmount: Float
-  buyAmount: Float
-  deadline: Date
-  idTradeContract: Int
-  statusTrade: String
+  id: Int!
+  idSeller: Int!
+  idSellAsset: Int!
+  idBuyAsset: Int!
+  sellAmount: Float!
   chainId: Int!
+  statusTrade: String!
+  nftId: Int!
+  artifactAmount: Int
 
-  personSend: User
-  personNotify: User
-  sellAsset: Asset
-  buyAsset: Asset
-  advert: Advert
+  sellAsset: Asset!
+  buyAsset: Asset!
+  person: User
 }
 
 input TradeInput {
   idPerson: Int
   idSeller: Int
   idSellAsset: Int
-  idAdvert: Int
   idBuyAsset: Int
-  sellAssetAddress: String
-  buyAssetAddress: String
   sellAmount: Float
-  buyAmount: Float
+  nftId: Int
+  artifactAmount: Int
   deadline: Date
-  idTradeContract: Int
-  statusTrade: String
   chainId: Int
+  transactionHashSuccess: String
   transactionHash: String
 }
 
 extend type Query {
-  listTrades(idPerson: Int, chainId: Int!, idSeller: Int): [Trade] @auth(requires: UNKNOWN)
-  getTrade(id: Int!): Trade @auth(requires: UNKNOWN)
+  listTrades(chainId: Int!): [Trade] @auth(requires: UNKNOWN)
+  listTradesForCounterpartyOrInitiator(id: Int!): [Trade] @auth(requires: USER)
 }
 
 extend type Mutation {
   createTrade(fields: TradeInput!): Trade @auth(requires: USER)
-  editTrade(id: Int!, fields: TradeInput!): Trade @auth(requires: USER)
-  deleteTrade(id: Int!): Trade @auth(requires: USER)
+  acceptTradeOrCancel(id: Int!, mode: Int!, hash: String!, idPerson: Int! ): [Int] @auth(requires: USER)
 }
