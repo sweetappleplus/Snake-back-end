@@ -147,9 +147,22 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
         if (temp.length !== 0) {
           temp.forEach((element) => {
             const snake_id = +element.returnValues.tokenId
-            const hatch_time = element.timestamp
+            const hatching_time = element.timestamp
 
-            hatchSnakeMessage(snake_id, hatch_time)
+            hatchSnakeMessage(snake_id, hatching_time)
+
+            db.SnakeStat.update(
+              {
+                hatch: true,
+                hatching_time,
+              },
+              {
+                where: {
+                  snake_id,
+                  chainId: element.chainId,
+                },
+              }
+            )
           })
         } else {
           console.log("Object is empty")
