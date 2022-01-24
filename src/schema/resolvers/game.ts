@@ -8,6 +8,7 @@ import {
   getApplyGameResultsNonce,
   getApplyGameResultsNonceBySnakeId,
   updateSnakeLock,
+  updateUserBlock,
 } from "../../services/nftManagerMethods"
 import { getCurrentSnakeOwner } from "../../services/snakeNftMethods"
 import { isCheckUser } from "../../utils/checkIsUser"
@@ -633,6 +634,7 @@ const resolvers = {
           if (received_score !== 0) {
             if ((received_score - score) / received_score > 0.1) {
               await updateSnakeLock(snake_id, 2000000000)
+              await updateUserBlock(address)
               await db.Game.update(
                 { rejection: 1 },
                 {
@@ -752,6 +754,7 @@ const resolvers = {
             if (received_score !== 0) {
               if ((received_score - score) / received_score > 0.1) {
                 await updateSnakeLock(snake_id, 2000000000)
+                await updateUserBlock(address)
                 await db.Game.update(
                   { rejection: 1 },
                   {
@@ -963,6 +966,7 @@ const resolvers = {
             if (received_score !== 0) {
               if ((received_score - score) / received_score > 0.1) {
                 await updateSnakeLock(snake_id, 2000000000)
+                await updateUserBlock(address)
                 await db.Game.update(
                   { rejection: 1 },
                   {
