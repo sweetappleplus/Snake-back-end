@@ -78,4 +78,5 @@ extend type Mutation {
   updateGameOver(fields: GameInput): Game
   updateGameHash(fields: GameInput): Game
   updateScore(fields: GameInput): Game
+  updateBomb(fields: GameInput): Game
 }
