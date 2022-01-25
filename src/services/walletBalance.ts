@@ -24,18 +24,6 @@ export const getLowWalletBalance = async () => {
   if (unvestingAdminBalance < 0.01) lowBalanceMessage("Unvesting Admin", unvestingAdminBalance)
 }
 
-export const getLowWalletBalance = async () => {
-  const laBalance = await web3.eth.getBalance(lowerAdmin)
-  const uaBalance = await web3.eth.getBalance(unvestingAdmin)
-
-  const lowerAdminBalance = laBalance / 10 ** 18
-  const unvestingAdminBalance = uaBalance / 10 ** 18
-
-  // console.log(unvestingAdminBalance)
-
-  lowBalanceMessage("Lower Admin", lowerAdminBalance)
-  lowBalanceMessage("Unvesting Admin", unvestingAdminBalance)
-}
 // getWalletBalance()
 
 export const getWalletBalance = async () => {
