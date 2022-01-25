@@ -229,6 +229,17 @@ export const agregatedStatsMessage = (
 
 export const lowBalanceMessage = (wallet, balance) => {
   adminIds.forEach((id) => {
-    adminBot.sendMessage(id, `На кошельке ${wallet} осталось ${balance.toFixed(3)} BNB на балансе`)
+    adminBot.sendMessage(id, `На кошельке ${wallet} низкий баланс! Осталось ${balance.toFixed(3)} BNB на балансе!`)
+  })
+}
+
+export const balanceMessage = (lowerAdminBalance, unvestingAdminBalance) => {
+  adminIds.forEach((id) => {
+    adminBot.sendMessage(
+      id,
+      `На кошельке Lower Admin осталось ${lowerAdminBalance.toFixed(
+        3
+      )} BNB, на кошельке Unvesting Admin осталось ${unvestingAdminBalance.toFixed(3)} BNB.`
+    )
   })
 }
