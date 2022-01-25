@@ -79,7 +79,7 @@ export const CronWalletLowBalanceBot = () => {
   })
 }
 
-export const CronWalletLowBalanceBot = () => {
+export const CronWalletBalanceBot = () => {
   getWalletBalance()
   cron.schedule("0 0 */12 * * *", () => {
     getWalletBalance()
