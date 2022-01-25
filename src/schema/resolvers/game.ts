@@ -375,9 +375,9 @@ const resolvers = {
       let totalDailyRewardFund
 
       if (data.previousRemaindRewardFund > 0) {
-        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB + data.lostTvl
+        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB
       } else {
-        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB + data.lostTvl
+        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
       }
 
       const hackedGamesAccount = await db.Game.findAll({
@@ -486,9 +486,9 @@ const resolvers = {
       let totalDailyRewardFund
 
       if (data.previousRemaindRewardFund > 0) {
-        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB + data.lostTvl
+        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB
       } else {
-        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB + data.lostTvl
+        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
       }
 
       const hackedGamesAccount = await db.Game.findAll({
