@@ -21,6 +21,8 @@ export const writeRewardToAgregated = async () => {
 
   const twoDaysAgo = new Date(today - 86400000 * 2)
 
+  const threeDaysAgo = new Date(today - 86400000 * 3)
+
   const chains = await db.SnakeShop.findAll({
     attributes: [[Sequelize.fn("DISTINCT", Sequelize.col("chainId")), "chainId"]],
   })
@@ -40,12 +42,22 @@ export const writeRewardToAgregated = async () => {
       },
     })
 
+    const threeDaysData = await db.Agregated.findOne({
+      where: {
+        chainId: chain.chainId,
+        time: threeDaysAgo,
+      },
+    })
+
     let yesterdayRewardFund
 
     if (yesterdayData.previousRemaindRewardFund > 0) {
-      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.previousRemaindRewardFund
+      yesterdayRewardFund =
+        yesterdayData.totalSnakeAmount * 0.2 -
+        yesterdayData.totalScore * threeDaysData.preyPrice +
+        yesterdayData.previousRemaindRewardFund
     } else {
-      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2
+      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 - yesterdayData.totalScore * threeDaysData.preyPrice
     }
 
     // const yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.previousRemaindRewardFund

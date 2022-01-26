@@ -8,7 +8,7 @@ import { writeRewardToAgregated } from "./AgregatedDB"
 import { writeSnakeStatDB } from "./SnakeStatDB"
 import { writeNftManagerEvents } from "./saveData"
 import { agregatedStatBot } from "./agregatedStat"
-import { getWalletBalance } from "./walletBalance"
+import { getWalletBalance, getLowWalletBalance } from "./walletBalance"
 
 export const runCodesGeneration = async (): Promise<void> => {
   let dataExist
@@ -72,9 +72,16 @@ export const CronStatBot = () => {
   })
 }
 
-export const CronWalletBalanceBot = () => {
-  // getWalletBalance()
+export const CronWalletLowBalanceBot = () => {
+  // getLowWalletBalance()
   cron.schedule("0 5 */1 * * *", () => {
+    getLowWalletBalance()
+  })
+}
+
+export const CronWalletBalanceBot = () => {
+  getWalletBalance()
+  cron.schedule("0 0 */12 * * *", () => {
     getWalletBalance()
   })
 }

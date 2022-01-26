@@ -375,9 +375,9 @@ const resolvers = {
       let totalDailyRewardFund
 
       if (data.previousRemaindRewardFund > 0) {
-        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB + data.lostTvl
+        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB
       } else {
-        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB + data.lostTvl
+        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
       }
 
       const hackedGamesAccount = await db.Game.findAll({
@@ -386,7 +386,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           address,
-          rejection: 1,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
         },
       })
 
@@ -396,7 +396,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           snake_id,
-          rejection: 1,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
         },
       })
 
@@ -415,6 +415,42 @@ const resolvers = {
           if (!isCheckedUser) {
             throw new Error("Not authenticated")
           } else {
+            const stat = await getSnakeStats(snake_id)
+
+            const snakeType = stat.Type
+
+            let nominalTvl
+            let sessionTime
+            let gamesQuantityLimit
+
+            switch (snakeType) {
+              case "1":
+                nominalTvl = 11000
+                sessionTime = 900000 * 1.2
+                gamesQuantityLimit = 5
+                break
+              case "2":
+                nominalTvl = 50000
+                sessionTime = 1800000 * 1.2
+                gamesQuantityLimit = 5
+                break
+              case "3":
+                nominalTvl = 500000
+                sessionTime = 1800000 * 1.2
+                gamesQuantityLimit = 7
+                break
+              case "4":
+                nominalTvl = 2500000
+                sessionTime = 3600000 * 1.2
+                gamesQuantityLimit = 10
+                break
+              case "5":
+                nominalTvl = 495
+                sessionTime = 600000 * 1.2
+                gamesQuantityLimit = 3
+                break
+            }
+
             const game = await db.Game.findAll({
               order: [["id", "DESC"]],
               where: {
@@ -423,20 +459,44 @@ const resolvers = {
               },
             })
 
-            // const endTime: any = new Date()
+            const endTime: any = new Date()
 
-            // const duration = endTime - game[0].dataValues.start_time
+            const duration = endTime - game[0].dataValues.start_time
 
-            const score = game[0].dataValues.score + 1
+            if (duration <= sessionTime) {
+              if (dailyGamesPlayed <= gamesQuantityLimit) {
+                const score = game[0].dataValues.score + 1
 
-            const updateGame = await db.Game.update(
-              { score },
-              {
-                where: { id: game[0].dataValues.id },
+                const updateGame = await db.Game.update(
+                  { score, duration },
+                  {
+                    where: { id: game[0].dataValues.id },
+                  }
+                )
+
+                return updateGame
+              } else {
+                await db.Game.update(
+                  { score: 0, duration, change_game_balance: 0, rejection: 2 },
+                  {
+                    where: { id: todayGames[0].dataValues.id },
+                  }
+                )
+
+                return new Error("It`s not good to hack games. You have already played maximum games for today!)))")
               }
-            )
+            } else {
+              await updateSnakeLock(snake_id, 2000000000)
+              await updateUserBlock(address)
+              await db.Game.update(
+                { score: 0, duration, change_game_balance: 0, rejection: 5 },
+                {
+                  where: { id: todayGames[0].dataValues.id },
+                }
+              )
 
-            return updateGame
+              return new Error("You have exceeded session duration!")
+            }
           }
         }
       }
@@ -486,9 +546,9 @@ const resolvers = {
       let totalDailyRewardFund
 
       if (data.previousRemaindRewardFund > 0) {
-        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB + data.lostTvl
+        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB
       } else {
-        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB + data.lostTvl
+        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
       }
 
       const hackedGamesAccount = await db.Game.findAll({
@@ -497,7 +557,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           address,
-          rejection: 1,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
         },
       })
 
@@ -507,7 +567,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           snake_id,
-          rejection: 1,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
         },
       })
 
@@ -534,16 +594,16 @@ const resolvers = {
               },
             })
 
-            // const endTime: any = new Date()
+            const endTime: any = new Date()
 
-            // const duration = endTime - game[0].dataValues.start_time
+            const duration = endTime - game[0].dataValues.start_time
 
             let score = game[0].dataValues.score - 10
 
             if (score < 0) score = 0
 
             const updateGame = await db.Game.update(
-              { score },
+              { score, duration },
               {
                 where: { id: game[0].dataValues.id },
               }
@@ -556,176 +616,362 @@ const resolvers = {
     },
 
     updateGameOver: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, chainId, idUser } = args.fields
+      const { snake_id, chainId, idUser, address } = args.fields
 
-      if (idUser == null) {
-        return new Error("Sign message in wallet")
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
       } else {
-        const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
+        today = newDay - 86400000
+      }
 
-        if (!isCheckedUser) {
-          throw new Error("Not authenticated")
+      const yesterday = new Date(today - 86400000)
+
+      const yesterdayData = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      const todayChangeGB = await db.Game.findAll({
+        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          start_time: {
+            [Op.gte]: today,
+          },
+        },
+      })
+
+      // console.log("todayGames", todayChangeGB[0].total)
+
+      const totalChangeGB = todayChangeGB[0].total
+
+      let totalDailyRewardFund
+
+      if (yesterdayData.previousRemaindRewardFund > 0) {
+        totalDailyRewardFund = yesterdayData.dailyRewardFund + yesterdayData.previousRemaindRewardFund - totalChangeGB
+      } else {
+        totalDailyRewardFund = yesterdayData.dailyRewardFund - totalChangeGB
+      }
+
+      const hackedGamesAccount = await db.Game.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("rejection")), "rejection"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          address,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+        },
+      })
+
+      const hackedGamesSnake = await db.Game.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("rejection")), "rejection"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          snake_id,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+        },
+      })
+
+      const hackerAccount = +hackedGamesAccount[0].rejection
+
+      const hackerSnake = +hackedGamesSnake[0].rejection
+
+      if (totalDailyRewardFund <= 0 || hackerAccount >= 3 || hackerSnake >= 3) {
+        return new Error("There is no remaind daily reward fund for today")
+      } else {
+        if (idUser == null) {
+          return new Error("Sign message in wallet")
         } else {
-          const now = new Date().getTime()
+          const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
 
-          const newDay = new Date().setUTCHours(12, 0, 0, 0)
-
-          const dif = newDay - now
-
-          let today
-
-          if (dif < 0) {
-            today = newDay
+          if (!isCheckedUser) {
+            throw new Error("Not authenticated")
           } else {
-            today = newDay - 86400000
-          }
+            const todayGames = await db.Game.findAll({
+              order: [["id", "DESC"]],
+              where: {
+                snake_id,
+                chainId,
+                start_time: { [Op.gte]: today },
+              },
+            })
 
-          const yesterday = new Date(today - 86400000)
+            const dailyGamesPlayed = todayGames.length
 
-          const yesterdayData = await db.Agregated.findOne({
-            where: {
-              chainId,
-              time: yesterday,
-            },
-          })
+            const stats = await getSnakeStats(snake_id)
 
-          const preyPrice = yesterdayData.preyPrice
+            const tvl = stats.StakeAmount / 10 ** 18
 
-          const stats = await getSnakeStats(snake_id)
+            const snakeType = stats.Type
 
-          const tvl = stats.StakeAmount / 10 ** 18
+            let nominalTvl
+            let sessionTime
+            let gamesQuantityLimit
 
-          const snakeType = stats.Type
-
-          const game = await db.Game.findAll({
-            order: [["id", "DESC"]],
-            where: {
-              snake_id,
-              chainId,
-            },
-          })
-
-          const deaths = game[0].dataValues.death
-
-          let percent = 0.01
-
-          if (snakeType === "5") {
-            if (deaths <= 10) {
-              percent = 0.05 + deaths * 0.005
-            } else {
-              percent = 0.1
+            switch (snakeType) {
+              case "1":
+                nominalTvl = 11000
+                sessionTime = 900000 * 1.2
+                gamesQuantityLimit = 5
+                break
+              case "2":
+                nominalTvl = 50000
+                sessionTime = 1800000 * 1.2
+                gamesQuantityLimit = 5
+                break
+              case "3":
+                nominalTvl = 500000
+                sessionTime = 1800000 * 1.2
+                gamesQuantityLimit = 7
+                break
+              case "4":
+                nominalTvl = 2500000
+                sessionTime = 3600000 * 1.2
+                gamesQuantityLimit = 10
+                break
+              case "5":
+                nominalTvl = 495
+                sessionTime = 600000 * 1.2
+                gamesQuantityLimit = 3
+                break
             }
-          }
 
-          const tvlPercent = tvl * percent
+            const game = await db.Game.findAll({
+              order: [["id", "DESC"]],
+              where: {
+                snake_id,
+                chainId,
+              },
+            })
+            const endTime: any = new Date()
 
-          const endTime: any = new Date()
+            const duration = endTime - game[0].dataValues.start_time
 
-          const duration = endTime - game[0].dataValues.start_time
+            const decryptedScore = parseInt("0x" + args.fields.score) / 11451
 
-          const decryptedScore = parseInt("0x" + args.fields.score) / 11451
+            const received_score = decryptedScore
 
-          const received_score = decryptedScore
+            if (duration <= sessionTime) {
+              if (dailyGamesPlayed <= gamesQuantityLimit) {
+                let preyPrice = yesterdayData.preyPrice
 
-          // const received_score = game[0].dataValues.received_score + args.fields.score
+                const newSnakesId = process.env.NEW_SNAKE_ID
 
-          const score = game[0].dataValues.score
+                if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
-          if (received_score !== 0) {
-            if ((received_score - score) / received_score > 0.1) {
+                const deaths = game[0].dataValues.death
+
+                let percent = 0.01
+
+                if (snakeType === "5") {
+                  if (deaths <= 10) {
+                    percent = 0.05 + deaths * 0.005
+                  } else {
+                    percent = 0.1
+                  }
+                }
+
+                const tvlPercent = tvl * percent
+
+                const score = game[0].dataValues.score
+
+                if (received_score !== 0) {
+                  if ((received_score - score) / received_score > 0.1) {
+                    await updateSnakeLock(snake_id, 2000000000)
+                    await updateUserBlock(address)
+                    await db.Game.update(
+                      { rejection: 1 },
+                      {
+                        where: { id: game[0].dataValues.id },
+                      }
+                    )
+                  }
+                }
+
+                const change_game_balance = score * preyPrice
+
+                const change_tvl = game[0].dataValues.change_tvl + tvlPercent
+                // const change_tvl = 0
+
+                const death = game[0].dataValues.death + 1
+
+                const updateGame = await db.Game.update(
+                  { change_tvl, change_game_balance, duration, received_score, death },
+                  {
+                    where: { id: game[0].dataValues.id },
+                  }
+                )
+
+                return updateGame
+              } else {
+                await db.Game.update(
+                  { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
+                  {
+                    where: { id: todayGames[0].dataValues.id },
+                  }
+                )
+
+                return new Error("It`s not good to hack games. You have already played maximum games for today!)))")
+              }
+            } else {
               await updateSnakeLock(snake_id, 2000000000)
               await updateUserBlock(address)
               await db.Game.update(
-                { rejection: 1 },
+                { score: 0, duration, change_game_balance: 0, received_score, rejection: 5 },
                 {
-                  where: { id: game[0].dataValues.id },
+                  where: { id: todayGames[0].dataValues.id },
                 }
               )
+
+              return new Error("You have exceeded session duration!")
             }
           }
-
-          const change_game_balance = score * preyPrice
-
-          const change_tvl = game[0].dataValues.change_tvl + tvlPercent
-          // const change_tvl = 0
-
-          const death = game[0].dataValues.death + 1
-
-          const updateGame = await db.Game.update(
-            { change_tvl, change_game_balance, duration, received_score, death },
-            {
-              where: { id: game[0].dataValues.id },
-            }
-          )
-
-          return updateGame
         }
       }
     },
 
     updateEndGame: async (parent: any, args: any, ctx: any) => {
-      const { address, snake_id, chainId, idUser } = args.fields
+      const { snake_id, chainId, idUser, address } = args.fields
 
-      if (idUser == null) {
-        return new Error("Sign message in wallet")
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
       } else {
-        const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
+        today = newDay - 86400000
+      }
 
-        if (!isCheckedUser) {
-          return new Error("Not authenticated")
+      const yesterday = new Date(today - 86400000)
+
+      const yesterdayData = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      const todayChangeGB = await db.Game.findAll({
+        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          start_time: {
+            [Op.gte]: today,
+          },
+        },
+      })
+
+      // console.log("todayGames", todayChangeGB[0].total)
+
+      const totalChangeGB = todayChangeGB[0].total
+
+      let totalDailyRewardFund
+
+      if (yesterdayData.previousRemaindRewardFund > 0) {
+        totalDailyRewardFund = yesterdayData.dailyRewardFund + yesterdayData.previousRemaindRewardFund - totalChangeGB
+      } else {
+        totalDailyRewardFund = yesterdayData.dailyRewardFund - totalChangeGB
+      }
+
+      const hackedGamesAccount = await db.Game.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("rejection")), "rejection"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          address,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+        },
+      })
+
+      const hackedGamesSnake = await db.Game.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("rejection")), "rejection"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          snake_id,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+        },
+      })
+
+      const hackerAccount = +hackedGamesAccount[0].rejection
+
+      const hackerSnake = +hackedGamesSnake[0].rejection
+
+      if (totalDailyRewardFund <= 0 || hackerAccount >= 3 || hackerSnake >= 3) {
+        return new Error("There is no remaind daily reward fund for today")
+      } else {
+        if (idUser == null) {
+          return new Error("Sign message in wallet")
         } else {
-          const now = new Date().getTime()
+          const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
 
-          const newDay = new Date().setUTCHours(12, 0, 0, 0)
-
-          const dif = newDay - now
-
-          let today
-
-          if (dif < 0) {
-            today = newDay
+          if (!isCheckedUser) {
+            return new Error("Not authenticated")
           } else {
-            today = newDay - 86400000
-          }
-
-          const todayGames = await db.Game.findAll({
-            order: [["id", "DESC"]],
-            where: {
-              snake_id,
-              chainId,
-              start_time: { [Op.gte]: today },
-            },
-          })
-
-          const dailyGamesPlayed = todayGames.length
-
-          const stat = await getSnakeStats(snake_id)
-
-          const snakeType = stat.Type
-
-          if (
-            (snakeType === "1" && dailyGamesPlayed <= 5) ||
-            (snakeType === "2" && dailyGamesPlayed <= 5) ||
-            (snakeType === "3" && dailyGamesPlayed <= 7) ||
-            (snakeType === "4" && dailyGamesPlayed <= 10) ||
-            (snakeType === "5" && dailyGamesPlayed <= 3)
-          ) {
-            const yesterday = new Date(today - 86400000)
-
-            const yesterdayData = await db.Agregated.findOne({
+            const todayGames = await db.Game.findAll({
+              order: [["id", "DESC"]],
               where: {
+                snake_id,
                 chainId,
-                time: yesterday,
+                start_time: { [Op.gte]: today },
               },
             })
 
-            // console.log("yesterdayData", yesterdayData)
+            const dailyGamesPlayed = todayGames.length
 
-            let preyPrice = yesterdayData.preyPrice
+            const stat = await getSnakeStats(snake_id)
 
-            const newSnakesId = process.env.NEW_SNAKE_ID
+            const snakeType = stat.Type
 
-            if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+            let nominalTvl
+            let sessionTime
+            let gamesQuantityLimit
+
+            switch (snakeType) {
+              case "1":
+                nominalTvl = 11000
+                sessionTime = 900000 * 1.2
+                gamesQuantityLimit = 5
+                break
+              case "2":
+                nominalTvl = 50000
+                sessionTime = 1800000 * 1.2
+                gamesQuantityLimit = 5
+                break
+              case "3":
+                nominalTvl = 500000
+                sessionTime = 1800000 * 1.2
+                gamesQuantityLimit = 7
+                break
+              case "4":
+                nominalTvl = 2500000
+                sessionTime = 3600000 * 1.2
+                gamesQuantityLimit = 10
+                break
+              case "5":
+                nominalTvl = 495
+                sessionTime = 600000 * 1.2
+                gamesQuantityLimit = 3
+                break
+            }
 
             const game = await db.Game.findAll({
               order: [["id", "DESC"]],
@@ -735,215 +981,258 @@ const resolvers = {
               },
             })
 
-            // console.log("updateEndGame[0]", game[0])
-
             const endTime: any = new Date()
 
             const duration = endTime - game[0].dataValues.start_time
-
-            const deaths = game[0].dataValues.death
 
             const decryptedScore = parseInt("0x" + args.fields.score) / 11451
 
             const received_score = decryptedScore
 
-            // const received_score = game[0].dataValues.received_score + args.fields.score
+            if (duration <= sessionTime) {
+              if (dailyGamesPlayed <= gamesQuantityLimit) {
+                let preyPrice = yesterdayData.preyPrice
 
-            const score = game[0].dataValues.score
+                const newSnakesId = process.env.NEW_SNAKE_ID
 
-            if (received_score !== 0) {
-              if ((received_score - score) / received_score > 0.1) {
-                await updateSnakeLock(snake_id, 2000000000)
-                await updateUserBlock(address)
-                await db.Game.update(
-                  { rejection: 1 },
+                if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+
+                const deaths = game[0].dataValues.death
+
+                const score = game[0].dataValues.score
+
+                if (received_score !== 0) {
+                  if ((received_score - score) / received_score > 0.1) {
+                    await updateSnakeLock(snake_id, 2000000000)
+                    await updateUserBlock(address)
+                    await db.Game.update(
+                      { rejection: 1 },
+                      {
+                        where: { id: game[0].dataValues.id },
+                      }
+                    )
+                  }
+                }
+
+                const change_game_balance = score * preyPrice
+
+                const change_tvl = game[0].dataValues.change_tvl
+
+                const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
+
+                const tvlAmount = "0x" + (change_tvl * 10 ** 18).toString(16)
+
+                const nonce = game[0].dataValues.nonce.toString()
+
+                const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
+
+                endGameMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
+
+                const updateGame = await db.Game.update(
+                  { duration, change_game_balance, received_score },
                   {
                     where: { id: game[0].dataValues.id },
                   }
                 )
+
+                let newObj = { ...signData, gameBalanceAmount, tvlAmount }
+
+                const obj = [updateGame, newObj]
+
+                return obj
+              } else {
+                await db.Game.update(
+                  { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
+                  {
+                    where: { id: todayGames[0].dataValues.id },
+                  }
+                )
+
+                return new Error("It`s not good to hack games. You have already played maximum games for today!)))")
               }
+            } else {
+              await updateSnakeLock(snake_id, 2000000000)
+              await updateUserBlock(address)
+              await db.Game.update(
+                { score: 0, duration, change_game_balance: 0, received_score, rejection: 5 },
+                {
+                  where: { id: todayGames[0].dataValues.id },
+                }
+              )
+
+              return new Error("You have exceeded session duration!")
             }
-
-            const change_game_balance = score * preyPrice
-
-            const change_tvl = game[0].dataValues.change_tvl
-
-            const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
-
-            const tvlAmount = "0x" + (change_tvl * 10 ** 18).toString(16)
-
-            // const nonce = await getApplyGameResultsNonce(address)
-            // const currentContractNonce = +nonce
-            const nonce = game[0].dataValues.nonce.toString()
-
-            const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
-
-            endGameMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
-
-            const updateGame = await db.Game.update(
-              { duration, change_game_balance, received_score },
-              {
-                where: { id: game[0].dataValues.id },
-              }
-            )
-
-            let newObj = { ...signData, gameBalanceAmount, tvlAmount }
-
-            const obj = [updateGame, newObj]
-
-            return obj
-          } else {
-            const received_score = todayGames[0].dataValues.received_score + args.fields.score
-
-            const endTime: any = new Date()
-
-            const duration = endTime - todayGames[0].dataValues.start_time
-
-            await db.Game.update(
-              { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
-              {
-                where: { id: todayGames[0].dataValues.id },
-              }
-            )
-
-            return new Error("It`s not good to hack games. You have already played maximum games for today!)))")
           }
         }
       }
     },
 
     updateBonusBox: async (parent: any, args: any, ctx: any) => {
-      const { address, snake_id, chainId, idUser } = args.fields
+      const { snake_id, chainId, idUser, address } = args.fields
 
-      if (idUser == null) {
-        return new Error("Sign message in wallet")
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
       } else {
-        const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
+        today = newDay - 86400000
+      }
 
-        if (!isCheckedUser) {
-          return new Error("Not authenticated")
+      const yesterday = new Date(today - 86400000)
+
+      const yesterdayData = await db.Agregated.findOne({
+        where: {
+          chainId,
+          time: yesterday,
+        },
+      })
+
+      const todayChangeGB = await db.Game.findAll({
+        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          start_time: {
+            [Op.gte]: today,
+          },
+        },
+      })
+
+      // console.log("todayGames", todayChangeGB[0].total)
+
+      const totalChangeGB = todayChangeGB[0].total
+
+      let totalDailyRewardFund
+
+      if (yesterdayData.previousRemaindRewardFund > 0) {
+        totalDailyRewardFund = yesterdayData.dailyRewardFund + yesterdayData.previousRemaindRewardFund - totalChangeGB
+      } else {
+        totalDailyRewardFund = yesterdayData.dailyRewardFund - totalChangeGB
+      }
+
+      const hackedGamesAccount = await db.Game.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("rejection")), "rejection"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          address,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+        },
+      })
+
+      const hackedGamesSnake = await db.Game.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("rejection")), "rejection"]],
+        raw: true,
+        where: {
+          chainId: chainId,
+          snake_id,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+        },
+      })
+
+      const hackerAccount = +hackedGamesAccount[0].rejection
+
+      const hackerSnake = +hackedGamesSnake[0].rejection
+
+      if (totalDailyRewardFund <= 0 || hackerAccount >= 3 || hackerSnake >= 3) {
+        return new Error("There is no remaind daily reward fund for today")
+      } else {
+        if (idUser == null) {
+          return new Error("Sign message in wallet")
         } else {
-          const now = new Date().getTime()
+          const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
 
-          const newDay = new Date().setUTCHours(12, 0, 0, 0)
-
-          const dif = newDay - now
-
-          let today
-
-          if (dif < 0) {
-            today = newDay
+          if (!isCheckedUser) {
+            return new Error("Not authenticated")
           } else {
-            today = newDay - 86400000
-          }
-
-          const todayGames = await db.Game.findAll({
-            order: [["id", "DESC"]],
-            where: {
-              snake_id,
-              chainId,
-              start_time: { [Op.gte]: today },
-            },
-          })
-
-          const dailyGamesPlayed = todayGames.length
-
-          const yesterday = new Date(today - 86400000)
-          // const twoDaysAgo = new Date(today - 86400000 * 2)
-
-          const yesterdayData = await db.Agregated.findOne({
-            where: {
-              chainId,
-              time: yesterday,
-            },
-          })
-
-          // const twoDaysAgoData = await db.Agregated.findOne({
-          //   where: {
-          //     chainId,
-          //     time: twoDaysAgo,
-          //   },
-          // })
-          // const yesterdayBonusBoxFund = twoDaysAgoData.lostTvl
-
-          const yesterdayBoxes = await db.Game.findAll({
-            attributes: [
-              [Sequelize.fn("COUNT", Sequelize.col("win_box")), "count"],
-              // [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"],
-            ],
-            raw: true,
-            where: {
-              win_box: 1,
-              chainId,
-              start_time: { [Op.between]: [yesterday, today] },
-            },
-          })
-
-          let winBoxQuantity = +yesterdayBoxes[0].count
-
-          if (!winBoxQuantity || winBoxQuantity < 200) winBoxQuantity = 200
-
-          // let yesterdayBonusAmount = +yesterdayBoxes[0].total
-
-          // if (!yesterdayBonusAmount) yesterdayBonusAmount = 0
-
-          // const yesterdayRemaindBonusBoxFund = yesterdayBonusBoxFund - yesterdayBonusAmount
-
-          const previousRemaindBonusBoxFund = yesterdayData.previousRemaindBonusBoxFund
-
-          let bonusBoxFund = yesterdayData.lostTvl
-
-          if (previousRemaindBonusBoxFund > 0) bonusBoxFund += previousRemaindBonusBoxFund
-
-          const todayBonusAmount = await db.Game.findAll({
-            attributes: [[Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"]],
-            raw: true,
-            where: {
-              chainId: chainId,
-              start_time: {
-                [Op.gte]: today,
+            const todayGames = await db.Game.findAll({
+              order: [["id", "DESC"]],
+              where: {
+                snake_id,
+                chainId,
+                start_time: { [Op.gte]: today },
               },
-            },
-          })
+            })
 
-          const spentTodayBonus = +todayBonusAmount[0].total
+            const dailyGamesPlayed = todayGames.length
 
-          const stat = await getSnakeStats(snake_id)
+            const yesterdayBoxes = await db.Game.findAll({
+              attributes: [
+                [Sequelize.fn("COUNT", Sequelize.col("win_box")), "count"],
+                // [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"],
+              ],
+              raw: true,
+              where: {
+                win_box: 1,
+                chainId,
+                start_time: { [Op.between]: [yesterday, today] },
+              },
+            })
 
-          const snakeType = stat.Type
+            let winBoxQuantity = +yesterdayBoxes[0].count
 
-          let nominalTvl
+            if (!winBoxQuantity || winBoxQuantity < 200) winBoxQuantity = 200
 
-          switch (snakeType) {
-            case "1":
-              nominalTvl = 11000
-              break
-            case "2":
-              nominalTvl = 50000
-              break
-            case "3":
-              nominalTvl = 500000
-              break
-            case "4":
-              nominalTvl = 2500000
-              break
-            case "5":
-              nominalTvl = 495
-              break
-          }
+            const previousRemaindBonusBoxFund = yesterdayData.previousRemaindBonusBoxFund
 
-          if (
-            (snakeType === "1" && dailyGamesPlayed <= 5) ||
-            (snakeType === "2" && dailyGamesPlayed <= 5) ||
-            (snakeType === "3" && dailyGamesPlayed <= 7) ||
-            (snakeType === "4" && dailyGamesPlayed <= 10) ||
-            (snakeType === "5" && dailyGamesPlayed <= 3)
-          ) {
-            let preyPrice = yesterdayData.preyPrice
+            let bonusBoxFund = yesterdayData.lostTvl
 
-            const newSnakesId = process.env.NEW_SNAKE_ID
+            if (previousRemaindBonusBoxFund > 0) bonusBoxFund += previousRemaindBonusBoxFund
 
-            if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+            const todayBonusAmount = await db.Game.findAll({
+              attributes: [[Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "total"]],
+              raw: true,
+              where: {
+                chainId: chainId,
+                start_time: {
+                  [Op.gte]: today,
+                },
+              },
+            })
+
+            const spentTodayBonus = +todayBonusAmount[0].total
+
+            const stat = await getSnakeStats(snake_id)
+
+            const snakeType = stat.Type
+
+            let nominalTvl
+            let sessionTime
+            let gamesQuantityLimit
+
+            switch (snakeType) {
+              case "1":
+                nominalTvl = 11000
+                sessionTime = 900000 * 1.2
+                gamesQuantityLimit = 5
+                break
+              case "2":
+                nominalTvl = 50000
+                sessionTime = 1800000 * 1.2
+                gamesQuantityLimit = 5
+                break
+              case "3":
+                nominalTvl = 500000
+                sessionTime = 1800000 * 1.2
+                gamesQuantityLimit = 7
+                break
+              case "4":
+                nominalTvl = 2500000
+                sessionTime = 3600000 * 1.2
+                gamesQuantityLimit = 10
+                break
+              case "5":
+                nominalTvl = 495
+                sessionTime = 600000 * 1.2
+                gamesQuantityLimit = 3
+                break
+            }
 
             const game = await db.Game.findAll({
               order: [["id", "DESC"]],
@@ -961,108 +1250,119 @@ const resolvers = {
 
             const received_score = decryptedScore
 
-            const score = game[0].dataValues.score
+            if (duration <= sessionTime) {
+              if (dailyGamesPlayed <= gamesQuantityLimit) {
+                let preyPrice = yesterdayData.preyPrice
 
-            if (received_score !== 0) {
-              if ((received_score - score) / received_score > 0.1) {
-                await updateSnakeLock(snake_id, 2000000000)
-                await updateUserBlock(address)
-                await db.Game.update(
-                  { rejection: 1 },
+                const newSnakesId = process.env.NEW_SNAKE_ID
+
+                if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+
+                const score = game[0].dataValues.score
+
+                if (received_score !== 0) {
+                  if ((received_score - score) / received_score > 0.1) {
+                    await updateSnakeLock(snake_id, 2000000000)
+                    await updateUserBlock(address)
+                    await db.Game.update(
+                      { rejection: 1 },
+                      {
+                        where: { id: game[0].dataValues.id },
+                      }
+                    )
+                  }
+                }
+
+                let change_game_balance = score * preyPrice
+
+                const deaths = game[0].dataValues.death
+
+                const change_tvl = game[0].dataValues.change_tvl
+
+                const tvlAmount = "0x" + (change_tvl * 10 ** 18).toString(16)
+
+                const nonce = game[0].dataValues.nonce.toString()
+
+                let win_box = 0
+
+                let bonus_amount = 0
+
+                if (bonusBoxFund - spentTodayBonus > 0) {
+                  const realTvl = game[0].dataValues.tvl
+
+                  const precision = 1000000
+
+                  let k
+
+                  if (nominalTvl > realTvl) {
+                    k = (precision * realTvl) / (2 * nominalTvl)
+                  } else if (realTvl > nominalTvl && realTvl / nominalTvl < 2.1) {
+                    k = precision * 0.55
+                  } else {
+                    k = (precision * (realTvl - nominalTvl)) / realTvl
+                  }
+
+                  function randomInteger(min, max) {
+                    // случайное число от min до max
+                    let rand = min + Math.random() * (max - min)
+                    return Math.floor(rand)
+                  }
+
+                  const rangeVariant = randomInteger(0, precision)
+
+                  if (rangeVariant < k) win_box = 1
+
+                  if (win_box === 1) {
+                    bonus_amount = bonusBoxFund / winBoxQuantity
+                    change_game_balance = change_game_balance + bonus_amount
+
+                    bonusBoxWinMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
+                  } else {
+                    change_game_balance = 0
+
+                    bonusBoxLooseMessage(snake_id, endTime, change_tvl, deaths)
+                  }
+                } else {
+                  win_box = 2
+                }
+
+                const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
+
+                const updateGame = await db.Game.update(
+                  { duration, change_game_balance, received_score, win_box, bonus_amount },
                   {
                     where: { id: game[0].dataValues.id },
                   }
                 )
-              }
-            }
 
-            let change_game_balance = score * preyPrice
+                const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
 
-            const deaths = game[0].dataValues.death
+                const box_result = { ...signData, gameBalanceAmount, tvlAmount, win_box, bonus_amount }
 
-            const change_tvl = game[0].dataValues.change_tvl
-
-            const tvlAmount = "0x" + (change_tvl * 10 ** 18).toString(16)
-
-            const nonce = game[0].dataValues.nonce.toString()
-
-            let win_box = 0
-
-            let bonus_amount = 0
-
-            if (bonusBoxFund - spentTodayBonus > 0) {
-              const realTvl = game[0].dataValues.tvl
-
-              const precision = 1000000
-
-              let k
-
-              if (nominalTvl > realTvl) {
-                k = (precision * realTvl) / (2 * nominalTvl)
-              } else if (realTvl > nominalTvl && realTvl / nominalTvl < 2.1) {
-                k = precision * 0.55
+                const obj = [updateGame, box_result]
+                return obj
               } else {
-                k = (precision * (realTvl - nominalTvl)) / realTvl
-              }
+                await db.Game.update(
+                  { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
+                  {
+                    where: { id: todayGames[0].dataValues.id },
+                  }
+                )
 
-              function randomInteger(min, max) {
-                // случайное число от min до max
-                let rand = min + Math.random() * (max - min)
-                return Math.floor(rand)
-              }
-
-              const rangeVariant = randomInteger(0, precision)
-
-              // console.log("realTvl", realTvl, "nominalTvl", nominalTvl)
-
-              // console.log("k = ", k, " rangeVariant = ", rangeVariant)
-
-              if (rangeVariant < k) win_box = 1
-
-              if (win_box === 1) {
-                bonus_amount = bonusBoxFund / winBoxQuantity
-                change_game_balance = change_game_balance + bonus_amount
-
-                bonusBoxWinMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
-              } else {
-                change_game_balance = 0
-
-                bonusBoxLooseMessage(snake_id, endTime, change_tvl, deaths)
+                return new Error("It`s not good to hack games. You have already played maximum games for today!)))")
               }
             } else {
-              win_box = 2
+              await updateSnakeLock(snake_id, 2000000000)
+              await updateUserBlock(address)
+              await db.Game.update(
+                { score: 0, duration, change_game_balance: 0, received_score, rejection: 5 },
+                {
+                  where: { id: todayGames[0].dataValues.id },
+                }
+              )
+
+              return new Error("You have exceeded session duration!")
             }
-
-            const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
-
-            const updateGame = await db.Game.update(
-              { duration, change_game_balance, received_score, win_box, bonus_amount },
-              {
-                where: { id: game[0].dataValues.id },
-              }
-            )
-
-            const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
-
-            const box_result = { ...signData, gameBalanceAmount, tvlAmount, win_box, bonus_amount }
-
-            const obj = [updateGame, box_result]
-            return obj
-          } else {
-            const received_score = todayGames[0].dataValues.received_score + args.fields.score
-
-            const endTime: any = new Date()
-
-            const duration = endTime - todayGames[0].dataValues.start_time
-
-            await db.Game.update(
-              { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
-              {
-                where: { id: todayGames[0].dataValues.id },
-              }
-            )
-
-            return new Error("It`s not good to hack games. You have already played maximum games for today!)))")
           }
         }
       }

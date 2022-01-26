@@ -60,12 +60,10 @@ startLogBot()
 startStatsBot()
 // startAdminBot()
 
-// const chatIds = [-1001555334562, 650722335]
-const statIds = [650722335] /* main bot */
-const adminIds = [237755397] /* system monitoring bot */
-// const statIds = [] /* main bot */
+const statIds = [+process.env.MY_TG_ID]
+const adminIds = [+process.env.SYSTEM_MONITORING_ID]
 // const chatIds = [-1001639338185, /* chat */ -1001625695980 /* channel */]
-const channelIds = [-1001625695980 /* channel */]
+const channelIds = [+process.env.CHANNEL_ID]
 
 export const startGameMessage = (snake_id, start_time, tvl, game_balance) => {
   channelIds.forEach((id) => {
@@ -229,6 +227,17 @@ export const agregatedStatsMessage = (
 
 export const lowBalanceMessage = (wallet, balance) => {
   adminIds.forEach((id) => {
-    adminBot.sendMessage(id, `На кошельке ${wallet} осталось ${balance.toFixed(3)} BNB на балансе`)
+    adminBot.sendMessage(id, `На кошельке ${wallet} низкий баланс! Осталось ${balance.toFixed(3)} BNB на балансе!`)
+  })
+}
+
+export const balanceMessage = (lowerAdminBalance, unvestingAdminBalance) => {
+  adminIds.forEach((id) => {
+    adminBot.sendMessage(
+      id,
+      `На кошельке Lower Admin осталось ${lowerAdminBalance.toFixed(
+        3
+      )} BNB, на кошельке Unvesting Admin осталось ${unvestingAdminBalance.toFixed(3)} BNB.`
+    )
   })
 }
