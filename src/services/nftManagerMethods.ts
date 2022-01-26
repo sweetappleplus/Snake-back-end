@@ -137,6 +137,30 @@ export async function updateSnakeLock(snakeId, lockTime) {
 
 // updateSnakeLock(45, 2000000000).then(console.log)
 
+export async function updateUserBlock(address) {
+  const gas = 500000
+  const gasPrice = 10000000000
+  const lock = await NFTManager.methods.updateUserBlock(address, true).send({
+    from: owner.address,
+    gas,
+    gasPrice,
+  })
+  return lock
+}
+
+// updateUserBlock("0xff574B534Fd1Ae6F763BDce70f42fc82ef48A163").then(console.log)
+
+export async function getIsUserBlocked(address) {
+  const stats = await NFTManager.methods.isUserBlocked(address).call()
+  return stats
+}
+
+// getIsUserBlocked("0xff574B534Fd1Ae6F763BDce70f42fc82ef48A163").then(console.log)
+
+// 1. updateSnakeLock(uint snakeId, uint lockTime) - блок змеи с указанием времени блока
+// 2. updateUserBlock(address user, bool lock) - блок пользователя по адресу
+// 3. isUserBlocked(address user) - возвращает bool, для проверки, заблочен ли юзер и есть ли у него хоть одна змея заблочна больше чем на 2000000000
+
 export async function getUpdateStakeAmountSignData(sender, snakeId, stakeAmount, increase, artifactId, nonce) {
   const chainId = await web3.eth.net.getId()
 

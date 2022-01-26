@@ -9,6 +9,7 @@ const adminToken = process.env.TG_ADMIN_TOKEN
 
 const logBot = new TelegramApi(logToken, { polling: true })
 const statsBot = new TelegramApi(agregatedToken, { polling: true })
+const adminBot = new TelegramApi(adminToken, { polling: true })
 
 export const startLogBot = async () => {
   logBot.setMyCommands([{ command: "/start", description: "Начальное приветствие" }])
@@ -40,13 +41,29 @@ export const startStatsBot = async () => {
   })
 }
 
+export const startAdminBot = async () => {
+  adminBot.setMyCommands([{ command: "/start", description: "Начальное приветствие" }])
+
+  adminBot.on("message", async (msg) => {
+    console.log(msg)
+
+    const text = msg.text
+    const chatId = msg.chat.id
+
+    if (text === "/start") {
+      await statsBot.sendMessage(chatId, "Добро пожаловать в админ бот игры Cryptosnake")
+    }
+  })
+}
+
 startLogBot()
 startStatsBot()
+// startAdminBot()
 
-// const chatIds = [-1001555334562, 650722335]
-const statIds = [650722335] /* main bot */
+const statIds = [+process.env.MY_TG_ID]
+const adminIds = [+process.env.SYSTEM_MONITORING_ID]
 // const chatIds = [-1001639338185, /* chat */ -1001625695980 /* channel */]
-const channelIds = [-1001625695980 /* channel */]
+const channelIds = [+process.env.CHANNEL_ID]
 
 export const startGameMessage = (snake_id, start_time, tvl, game_balance) => {
   channelIds.forEach((id) => {
@@ -204,6 +221,23 @@ export const agregatedStatsMessage = (
       )} SNK. Змеями типа Black Mamba сыграно игр ${mamba_games}, выиграно ${mamba_earn.toFixed(
         2
       )} SNK и потрачено ${mamba_lost.toFixed(2)} SNK.`
+    )
+  })
+}
+
+export const lowBalanceMessage = (wallet, balance) => {
+  adminIds.forEach((id) => {
+    adminBot.sendMessage(id, `На кошельке ${wallet} низкий баланс! Осталось ${balance.toFixed(3)} BNB на балансе!`)
+  })
+}
+
+export const balanceMessage = (lowerAdminBalance, unvestingAdminBalance) => {
+  adminIds.forEach((id) => {
+    adminBot.sendMessage(
+      id,
+      `На кошельке Lower Admin осталось ${lowerAdminBalance.toFixed(
+        3
+      )} BNB, на кошельке Unvesting Admin осталось ${unvestingAdminBalance.toFixed(3)} BNB.`
     )
   })
 }
