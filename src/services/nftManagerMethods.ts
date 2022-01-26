@@ -148,14 +148,14 @@ export async function updateUserBlock(address) {
   return lock
 }
 
-// updateUserBlock("0xff574B534Fd1Ae6F763BDce70f42fc82ef48A163").then(console.log)
+// updateUserBlock("0x9BF04b1F35d0E91451747Ef3C984Cf46d4B3c4eC").then(console.log)
 
 export async function getIsUserBlocked(address) {
   const stats = await NFTManager.methods.isUserBlocked(address).call()
   return stats
 }
 
-// getIsUserBlocked("0xff574B534Fd1Ae6F763BDce70f42fc82ef48A163").then(console.log)
+// getIsUserBlocked("0x9BF04b1F35d0E91451747Ef3C984Cf46d4B3c4eC").then(console.log)
 
 // 1. updateSnakeLock(uint snakeId, uint lockTime) - блок змеи с указанием времени блока
 // 2. updateUserBlock(address user, bool lock) - блок пользователя по адресу
