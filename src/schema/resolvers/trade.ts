@@ -15,7 +15,7 @@ const resolvers = {
                 include: ["person", "sellAsset", "buyAsset"],
                 where: {
                     chainId: args.chainId,
-                    [Op.and] : [
+                    [Op.and]: [
                         {statusTrade: "0"}
                     ]
                 }
@@ -39,27 +39,24 @@ const resolvers = {
     Mutation: {
         createTrade: async (parent: any, args: any, ctx: any) => {
             const {idSellAsset, idBuyAsset} = args.fields
-            const status = await listenForTransaction(args.fields.transactionHash);
-            if (!status) return new ApolloError("Transaction Error");
-            const id = await GetLastId();
-            console.log("args.fields----", args.fields)
-            if (!checkForDifferent(idSellAsset, idBuyAsset)) {
-                const createTrade = await db.Trade.create({
+            const callBack = async () => {
+                const id = await GetLastId();
+                await db.Trade.create({
                     id,
                     ...args.fields,
                     id_seller: args.fields.idSeller,
                     createdAt: new Date().getTime().toString(),
                     statusTrade: 0
                 })
-                return checkError(createTrade)
-            } else {
-                return new Error("id assets id need be different")
+
             }
+            listenForTransaction(args.fields.transactionHash,()=> callBack().catch(console.error));
+            return 1;
         },
-        acceptTradeOrCancel: async(parent: any, args: any, ctx: any) => {
-            const status: boolean | undefined = await listenForTransaction(args.hash);
-            if(status) {
-               const data =  await db.Trade.update({
+        acceptTradeOrCancel: async (parent: any, args: any, ctx: any) => {
+
+            const callBack = async () => {
+                const data = await db.Trade.update({
                     idPerson: args.idPerson,
                     hashSuccess: args.hash,
                     statusTrade: args.mode === 0 ? '2' : '1' //(mode 0 -> cancel) (mode 1 -> accept)
@@ -68,10 +65,12 @@ const resolvers = {
                         id: args.id
                     }
                 })
-                console.log(data, "UPDATE DATA ");
+            }
 
-                return data
-            } else return new ApolloError("Transaction Error", "0xf2");
+            listenForTransaction(args.hash, ()=> callBack().catch(console.error));
+
+
+            return 1
         }
         /*        editTrade: async (parent: any, args: any, ctx: any) => {
                     const {id} = args
