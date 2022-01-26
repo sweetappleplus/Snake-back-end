@@ -415,6 +415,17 @@ const resolvers = {
           if (!isCheckedUser) {
             throw new Error("Not authenticated")
           } else {
+            const todayGames = await db.Game.findAll({
+              order: [["id", "DESC"]],
+              where: {
+                snake_id,
+                chainId,
+                start_time: { [Op.gte]: today },
+              },
+            })
+
+            const dailyGamesPlayed = todayGames.length
+
             const stat = await getSnakeStats(snake_id)
 
             const snakeType = stat.Type
