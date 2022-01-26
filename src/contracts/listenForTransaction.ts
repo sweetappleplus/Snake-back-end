@@ -8,15 +8,19 @@ interface Transaction {
     status: boolean
 }
 
-type ListenTransactionByHash = (hash: string) => Promise<boolean | undefined>;
+type ListenTransactionByHash = (hash: string, callBack: () => void) => Promise<any>;
 type TransactionStat = Transaction | null;
 
-const listenTransactionByHash: ListenTransactionByHash = async (hash) => {
-    let transactionStat: TransactionStat;
-    while (1) {
-        transactionStat =  await web3.eth.getTransactionReceipt(hash);
-        if(transactionStat !== null) return transactionStat.status;
+const listenTransactionByHash: ListenTransactionByHash = async (hash, callBack) => {
+    let tx;
+    while(1) {
+        tx = await web3.eth.getTransactionReceipt(hash);
+        if(tx?.status) {
+            callBack();
+            return
+        }
     }
+    return;
 };
 
 export default listenTransactionByHash;

@@ -34,6 +34,6 @@ extend type Query {
 }
 
 extend type Mutation {
-  createTrade(fields: TradeInput!): Trade @auth(requires: USER)
-  acceptTradeOrCancel(id: Int!, mode: Int!, hash: String!, idPerson: Int! ): [Int] @auth(requires: USER)
+  createTrade(fields: TradeInput!): Int @auth(requires: USER)
+  acceptTradeOrCancel(id: Int!, mode: Int!, hash: String!, idPerson: Int! ): Int @auth(requires: USER)
 }
