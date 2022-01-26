@@ -423,14 +423,14 @@ const resolvers = {
               },
             })
 
-            // const endTime: any = new Date()
+            const endTime: any = new Date()
 
-            // const duration = endTime - game[0].dataValues.start_time
+            const duration = endTime - game[0].dataValues.start_time
 
             const score = game[0].dataValues.score + 1
 
             const updateGame = await db.Game.update(
-              { score },
+              { score, duration },
               {
                 where: { id: game[0].dataValues.id },
               }
@@ -534,16 +534,16 @@ const resolvers = {
               },
             })
 
-            // const endTime: any = new Date()
+            const endTime: any = new Date()
 
-            // const duration = endTime - game[0].dataValues.start_time
+            const duration = endTime - game[0].dataValues.start_time
 
             let score = game[0].dataValues.score - 10
 
             if (score < 0) score = 0
 
             const updateGame = await db.Game.update(
-              { score },
+              { score, duration },
               {
                 where: { id: game[0].dataValues.id },
               }
