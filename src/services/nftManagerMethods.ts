@@ -148,14 +148,30 @@ export async function updateUserBlock(address) {
   return lock
 }
 
-// updateUserBlock("0x9BF04b1F35d0E91451747Ef3C984Cf46d4B3c4eC").then(console.log)
+// updateUserBlock("0xfE30e0d804b3a16Be7daBCe94026e5d4B86b45d3").then(console.log)
+
+export async function unblockUser(address) {
+  const gas = 500000
+  const gasPrice = 10000000000
+  const lock = await NFTManager.methods.updateUserBlock(address, false).send({
+    from: owner.address,
+    gas,
+    gasPrice,
+  })
+  return lock
+}
 
 export async function getIsUserBlocked(address) {
   const stats = await NFTManager.methods.isUserBlocked(address).call()
   return stats
 }
 
-// getIsUserBlocked("0x9BF04b1F35d0E91451747Ef3C984Cf46d4B3c4eC").then(console.log)
+// unblockUser("0xfE30e0d804b3a16Be7daBCe94026e5d4B86b45d3").then((res) => {
+//   console.log(res)
+//   getIsUserBlocked("0xfE30e0d804b3a16Be7daBCe94026e5d4B86b45d3").then(console.log)
+// })
+
+// getIsUserBlocked("0xfE30e0d804b3a16Be7daBCe94026e5d4B86b45d3").then(console.log)
 
 // 1. updateSnakeLock(uint snakeId, uint lockTime) - блок змеи с указанием времени блока
 // 2. updateUserBlock(address user, bool lock) - блок пользователя по адресу
