@@ -80,7 +80,7 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
             const purchaseAmount = element.purchaseAmount
             const purchaseTime = element.purchaseTime
 
-            buyEggMessage(eggId, typeId, chainId, purchaseAmount, purchaseTime)
+            if (chainId === 56) buyEggMessage(eggId, typeId, chainId, purchaseAmount, purchaseTime)
           })
           db.SnakeShop.bulkCreate(arr, { ignoreDuplicates: true })
         } else {
@@ -95,7 +95,7 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
             const snake_id = +element.returnValues.tokenId
             const destroy_time = element.timestamp
 
-            destroySnakeMessage(snake_id, destroy_time)
+            if (chainId === 56) destroySnakeMessage(snake_id, destroy_time)
 
             db.SnakeStat.update(
               {
@@ -122,7 +122,7 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
             const snake_id = +element.returnValues.snakeId
             const death_time = element.timestamp
 
-            deadSnakeMessage(snake_id, death_time)
+            if (chainId === 56) deadSnakeMessage(snake_id, death_time)
 
             db.SnakeStat.update(
               {
@@ -149,7 +149,7 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
             const snake_id = +element.returnValues.tokenId
             const hatching_time = element.timestamp
 
-            hatchSnakeMessage(snake_id, hatching_time)
+            if (chainId === 56) hatchSnakeMessage(snake_id, hatching_time)
 
             db.SnakeStat.update(
               {

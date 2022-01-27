@@ -316,7 +316,7 @@ const resolvers = {
 
             const currentContractNonce = +nonce
 
-            startGameMessage(snake_id, start_time, tvl, game_balance)
+            if (chainId === 56) startGameMessage(snake_id, start_time, tvl, game_balance)
 
             const newGame = await db.Game.create({
               ...args.fields,
@@ -1037,7 +1037,7 @@ const resolvers = {
 
                 const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
 
-                endGameMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
+                if (chainId === 56) endGameMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
 
                 const updateGame = await db.Game.update(
                   { duration, change_game_balance, received_score },
@@ -1327,11 +1327,11 @@ const resolvers = {
                     bonus_amount = bonusBoxFund / winBoxQuantity
                     change_game_balance = change_game_balance + bonus_amount
 
-                    bonusBoxWinMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
+                    if (chainId === 56) bonusBoxWinMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
                   } else {
                     change_game_balance = 0
 
-                    bonusBoxLooseMessage(snake_id, endTime, change_tvl, deaths)
+                    if (chainId === 56) bonusBoxLooseMessage(snake_id, endTime, change_tvl, deaths)
                   }
                 } else {
                   win_box = 2
