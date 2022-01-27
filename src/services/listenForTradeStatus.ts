@@ -17,7 +17,8 @@ let latest: number = 0;
 type listenForTrades = () => Promise<void>;
 
 export const ListenForTradesStatus: listenForTrades = async () => {
-    latest = await db.Trade.min('id')
+    const min = await db.Trade.min('id')
+    if(latest < min) latest = min;
     const overallTrades: number = await p2p_contract.methods.tradeCount().call();
     console.log("executed update STATUS trade | latest trade is = ", overallTrades);
     let p2pTrade;
