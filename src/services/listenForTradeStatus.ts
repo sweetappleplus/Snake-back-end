@@ -21,7 +21,7 @@ export const ListenForTradesStatus: listenForTrades = async () => {
     const overallTrades: number = await p2p_contract.methods.tradeCount().call();
     console.log("executed update STATUS trade | latest trade is = ", overallTrades);
     let p2pTrade;
-    for (let i: number = latest; i < overallTrades; i++) {
+    for (let i: number = latest; i <= overallTrades; i++) {
         p2pTrade = await p2p_contract.methods.tradesSingle(i).call();
         console.log(i, p2pTrade.status);
         await db.Trade.update({

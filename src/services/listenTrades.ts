@@ -26,7 +26,7 @@ export const ListenForTrades: listenForTrades = async () => {
     let counterParty;
     let sellAsset;
     let buyAsset;
-    for (let i: number = latest; i < overallTrades; i++) {
+    for (let i: number = latest; i <= overallTrades; i++) {
         dbTrade = await db.Trade.findOne({
             where: {
                 id: i
