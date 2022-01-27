@@ -27,11 +27,12 @@ import {
   runCodesGeneration,
   run,
   CronFoodShop,
+  CronTrades,
   CronAgregatedStat,
   CronNftManagerEvents,
   CronStatBot,
   CronWalletBalanceBot,
-  CronWalletLowBalanceBot,
+  CronWalletLowBalanceBot, CronStatusTrade,
 } from "../../services/cron"
 import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
 import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
@@ -113,6 +114,8 @@ sequelize.sync().then(() => {
   CronStatBot()
   CronWalletBalanceBot()
   CronWalletLowBalanceBot()
+  CronTrades()
+  CronStatusTrade()
 })
 
 db.sequelize = sequelize
