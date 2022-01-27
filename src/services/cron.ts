@@ -52,7 +52,7 @@ export const CronFoodShop = () => {
 }
 
 export const CronTrades = () => {
-  cron.schedule("*/1 * * * * *", ()=> {
+  cron.schedule("*/6 * * * * *", ()=> {
     ListenForTrades();
   })
 }
