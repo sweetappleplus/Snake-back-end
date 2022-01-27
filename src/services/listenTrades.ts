@@ -11,13 +11,13 @@ const web3 = new Web3(providerUrl as any)
 
 const p2p_contract = new web3.eth.Contract(P2P_ABI as any, "0x08b131392c9424d520862450c9a6a6F5D104247a");
 
-let latest: number = 0;
+let latest: number = 698;
 
 type listenForTrades = () => Promise<void>;
 
 export const ListenForTrades: listenForTrades = async () => {
-    let min = await db.Trade.min('id');
-    if(latest < min) latest = min;
+ /*   let min = await db.Trade.min('id');
+    if(latest < min) latest = min;*/
     console.log("executed update QUANTITY OF trades | latest trade is = ", latest);
     const overallTrades: number = await p2p_contract.methods.tradeCount().call();
     let dbTrade;
@@ -26,6 +26,7 @@ export const ListenForTrades: listenForTrades = async () => {
     let counterParty;
     let sellAsset;
     let buyAsset;
+    const chainId: number = await web3.eth.net.getId();
     for (let i: number = latest; i <= overallTrades; i++) {
         dbTrade = await db.Trade.findOne({
             where: {
@@ -70,7 +71,7 @@ export const ListenForTrades: listenForTrades = async () => {
                 deadline: new Date(parseInt(p2pTrade.deadline)),
                 nftId: parseInt(p2pTrade.proposedTokenId),
                 artifactAmount: parseInt(p2pTrade.proposedAmount),
-                chainId: process.env.RPC === "https://bsc-dataseed.binance.org/" ? 56 : 97,
+                chainId: chainId,
                 statusTrade: p2pTrade.status,
                 createdAt: new Date().getTime().toString()
             }).catch(console.log)

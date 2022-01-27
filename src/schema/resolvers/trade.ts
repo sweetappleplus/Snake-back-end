@@ -17,8 +17,11 @@ const resolvers = {
                     chainId: args.chainId,
                     [Op.and]: [
                         {statusTrade: "0"}
-                    ]
-                }
+                    ],
+                },
+                order: [
+                    ['id', 'DESC'],
+                ],
             });
         },
         listTradesForCounterpartyOrInitiator: async (parent: any, args: any, ctx: any) => {
@@ -29,8 +32,11 @@ const resolvers = {
                     [Op.or]: [
                         {idPerson: args.id},
                         {idSeller: args.id}
-                    ]
-                }
+                    ],
+                },
+                order: [
+                    ['id', 'DESC'],
+                ]
             })
         }
     }
