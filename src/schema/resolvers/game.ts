@@ -734,7 +734,8 @@ const resolvers = {
             switch (snakeType) {
               case "1":
                 nominalTvl = 11000
-                sessionTime = 900000 * 1.2
+                // sessionTime = 900000 * 1.2
+                sessionTime = 15000
                 gamesQuantityLimit = 5
                 break
               case "2":
