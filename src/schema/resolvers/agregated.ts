@@ -239,7 +239,7 @@ const resolvers = {
 
       const dailyRewardFund = data.dailyRewardFund
 
-      const previousRemaindRewardFund = data.previousRemaindRewardFund
+      let previousRemaindRewardFund = data.previousRemaindRewardFund
 
       const lostTvl = data.lostTvl
 
@@ -251,6 +251,7 @@ const resolvers = {
         totalDailyRewardFund = dailyRewardFund - totalChangeGB + previousRemaindRewardFund
       } else {
         totalDailyRewardFund = dailyRewardFund - totalChangeGB
+        previousRemaindRewardFund = 0
       }
 
       if (totalDailyRewardFund <= 0) totalDailyRewardFund = 0
