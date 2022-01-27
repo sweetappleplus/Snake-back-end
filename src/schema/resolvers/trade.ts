@@ -22,7 +22,7 @@ const resolvers = {
             });
         },
         listTradesForCounterpartyOrInitiator: async (parent: any, args: any, ctx: any) => {
-            const data = await db.Trade.findAll({
+            return await db.Trade.findAll({
                 include: ["person", "sellAsset", "buyAsset"],
                 attributes: {exclude: ['deadline']},
                 where: {
@@ -32,77 +32,7 @@ const resolvers = {
                     ]
                 }
             })
-            console.log(data);
-            return data;
         }
-    },
-    Mutation: {
-        createTrade: async (parent: any, args: any, ctx: any) => {
-            const {idSellAsset, idBuyAsset} = args.fields
-            const callBack = async () => {
-                const id = await GetLastId();
-                await db.Trade.create({
-                    id,
-                    ...args.fields,
-                    id_seller: args.fields.idSeller,
-                    createdAt: new Date().getTime().toString(),
-                    statusTrade: 0
-                })
-
-            }
-            listenForTransaction(args.fields.transactionHash,()=> callBack().catch(console.error));
-            return 1;
-        },
-        acceptTradeOrCancel: async (parent: any, args: any, ctx: any) => {
-
-            const callBack = async () => {
-                const data = await db.Trade.update({
-                    idPerson: args.idPerson,
-                    hashSuccess: args.hash,
-                    statusTrade: args.mode === 0 ? '2' : '1' //(mode 0 -> cancel) (mode 1 -> accept)
-                }, {
-                    where: {
-                        id: args.id
-                    }
-                })
-            }
-
-            listenForTransaction(args.hash, ()=> callBack().catch(console.error));
-
-
-            return 1
-        }
-        /*        editTrade: async (parent: any, args: any, ctx: any) => {
-                    const {id} = args
-                    const {idSellAsset, idBuyAsset} = args.fields
-
-                    const trade = await db.Trade.findByPk(id, {
-                        include: ["personSend", "sellAsset", "buyAsset"],
-                    })
-
-                    const {idSellAsset: idSellAssetTrade, idBuyAsset: idBuyAssetTrade} = trade.dataValues
-                    const idAssets = [idSellAssetTrade, idBuyAssetTrade]
-
-                    let diff =
-                        idBuyAsset === undefined || idBuyAsset === undefined ? false : checkForDifferent(idSellAsset, idBuyAsset)
-                    diff = idAssets.includes(idSellAsset) ? false : idAssets.includes(idBuyAsset)
-
-                    if (!diff) {
-                        const newTrade = await db.Trade.update(
-                            {
-                                ...args.fields,
-                            },
-                            {
-                                where: {id},
-                                returning: true,
-                                plain: true,
-                            }
-                        )
-                        return checkError(newTrade)[1].dataValues
-                    } else {
-                        return new Error("id assets id need be different")
-                    }
-                }*/
     }
 }
 

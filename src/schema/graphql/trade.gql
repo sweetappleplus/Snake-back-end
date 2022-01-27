@@ -1,7 +1,7 @@
 type Trade {
   id: Int!
-  idSeller: Int!
-  idSellAsset: Int!
+  idSeller: Int
+  idSellAsset: Int
   idBuyAsset: Int!
   sellAmount: Float!
   chainId: Int!
@@ -31,9 +31,4 @@ input TradeInput {
 extend type Query {
   listTrades(chainId: Int!): [Trade] @auth(requires: UNKNOWN)
   listTradesForCounterpartyOrInitiator(id: Int!): [Trade] @auth(requires: USER)
-}
-
-extend type Mutation {
-  createTrade(fields: TradeInput!): Int @auth(requires: USER)
-  acceptTradeOrCancel(id: Int!, mode: Int!, hash: String!, idPerson: Int! ): Int @auth(requires: USER)
 }
