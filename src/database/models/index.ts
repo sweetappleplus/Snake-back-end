@@ -114,8 +114,6 @@ sequelize.sync().then(() => {
   CronStatBot()
   CronWalletBalanceBot()
   CronWalletLowBalanceBot()
-  CronTrades()
-  CronStatusTrade()
 })
 
 db.sequelize = sequelize

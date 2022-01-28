@@ -51,17 +51,6 @@ export const CronFoodShop = () => {
   })
 }
 
-export const CronTrades = () => {
-  cron.schedule("*/5 * * * * *", ()=> {
-    ListenForTrades();
-  })
-}
-
-export const CronStatusTrade = () => {
-  cron.schedule("*/5 * * * * *", ()=> {
-    ListenForTradesStatus();
-  })
-}
 
 export const CronAgregatedStat = () => {
   // writeRewardToAgregated()
