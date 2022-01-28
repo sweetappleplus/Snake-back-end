@@ -42,23 +42,16 @@ export const writeRewardToAgregated = async () => {
       },
     })
 
-    const threeDaysData = await db.Agregated.findOne({
-      where: {
-        chainId: chain.chainId,
-        time: threeDaysAgo,
-      },
-    })
+    // const threeDaysData = await db.Agregated.findOne({
+    //   where: {
+    //     chainId: chain.chainId,
+    //     time: threeDaysAgo,
+    //   },
+    // })
 
-    let yesterdayRewardFund
+    let yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2
 
-    if (yesterdayData.previousRemaindRewardFund > 0) {
-      yesterdayRewardFund =
-        yesterdayData.totalSnakeAmount * 0.2 -
-        yesterdayData.totalScore * threeDaysData.preyPrice +
-        yesterdayData.previousRemaindRewardFund
-    } else {
-      yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 - yesterdayData.totalScore * threeDaysData.preyPrice
-    }
+    if (yesterdayData.previousRemaindRewardFund > 0) yesterdayRewardFund += yesterdayData.previousRemaindRewardFund
 
     // const yesterdayRewardFund = yesterdayData.totalSnakeAmount * 0.2 + yesterdayData.previousRemaindRewardFund
 
