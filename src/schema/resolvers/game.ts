@@ -273,7 +273,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           address,
-          rejection: 1,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
         },
       })
 
@@ -283,7 +283,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           snake_id,
-          rejection: 1,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
         },
       })
 
