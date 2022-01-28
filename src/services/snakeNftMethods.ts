@@ -3,7 +3,7 @@ require("dotenv").config()
 import Web3 from "web3"
 import snakesNFTABI from "../const/abi/snakesNFTABI.json"
 
-const providerUrl = process.env.RPC
+const providerUrl = process.env.RPC_RESERVE
 
 const web3 = new Web3(providerUrl)
 
