@@ -273,7 +273,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           address,
-          rejection: 1,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
         },
       })
 
@@ -283,7 +283,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           snake_id,
-          rejection: 1,
+          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
         },
       })
 
@@ -426,36 +426,45 @@ const resolvers = {
 
             const dailyGamesPlayed = todayGames.length
 
-            const stat = await getSnakeStats(snake_id)
+            // const stat = await getSnakeStats(snake_id)
 
-            const snakeType = stat.Type
+            // const snakeType = stat.Type
+
+            const snake = await db.SnakeShop.findOne({
+              where: {
+                eggId: snake_id,
+                chainId,
+              },
+            })
+
+            const snakeType = snake.typeId
 
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
 
             switch (snakeType) {
-              case "1":
+              case 1:
                 nominalTvl = 11000
                 sessionTime = 900000 * 1.2
                 gamesQuantityLimit = 5
                 break
-              case "2":
+              case 2:
                 nominalTvl = 50000
                 sessionTime = 1800000 * 1.2
                 gamesQuantityLimit = 5
                 break
-              case "3":
+              case 3:
                 nominalTvl = 500000
                 sessionTime = 1800000 * 1.2
                 gamesQuantityLimit = 7
                 break
-              case "4":
+              case 4:
                 nominalTvl = 2500000
                 sessionTime = 3600000 * 1.2
                 gamesQuantityLimit = 10
                 break
-              case "5":
+              case 5:
                 nominalTvl = 495
                 sessionTime = 600000 * 1.2
                 gamesQuantityLimit = 3
@@ -948,36 +957,41 @@ const resolvers = {
 
             const dailyGamesPlayed = todayGames.length
 
-            const stat = await getSnakeStats(snake_id)
+            const snake = await db.SnakeShop.findOne({
+              where: {
+                eggId: snake_id,
+                chainId,
+              },
+            })
 
-            const snakeType = stat.Type
+            const snakeType = snake.typeId
 
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
 
             switch (snakeType) {
-              case "1":
+              case 1:
                 nominalTvl = 11000
                 sessionTime = 900000 * 1.2
                 gamesQuantityLimit = 5
                 break
-              case "2":
+              case 2:
                 nominalTvl = 50000
                 sessionTime = 1800000 * 1.2
                 gamesQuantityLimit = 5
                 break
-              case "3":
+              case 3:
                 nominalTvl = 500000
                 sessionTime = 1800000 * 1.2
                 gamesQuantityLimit = 7
                 break
-              case "4":
+              case 4:
                 nominalTvl = 2500000
                 sessionTime = 3600000 * 1.2
                 gamesQuantityLimit = 10
                 break
-              case "5":
+              case 5:
                 nominalTvl = 495
                 sessionTime = 600000 * 1.2
                 gamesQuantityLimit = 3
@@ -1209,36 +1223,41 @@ const resolvers = {
 
             const spentTodayBonus = +todayBonusAmount[0].total
 
-            const stat = await getSnakeStats(snake_id)
+            const snake = await db.SnakeShop.findOne({
+              where: {
+                eggId: snake_id,
+                chainId,
+              },
+            })
 
-            const snakeType = stat.Type
+            const snakeType = snake.typeId
 
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
 
             switch (snakeType) {
-              case "1":
+              case 1:
                 nominalTvl = 11000
                 sessionTime = 900000 * 1.2
                 gamesQuantityLimit = 5
                 break
-              case "2":
+              case 2:
                 nominalTvl = 50000
                 sessionTime = 1800000 * 1.2
                 gamesQuantityLimit = 5
                 break
-              case "3":
+              case 3:
                 nominalTvl = 500000
                 sessionTime = 1800000 * 1.2
                 gamesQuantityLimit = 7
                 break
-              case "4":
+              case 4:
                 nominalTvl = 2500000
                 sessionTime = 3600000 * 1.2
                 gamesQuantityLimit = 10
                 break
-              case "5":
+              case 5:
                 nominalTvl = 495
                 sessionTime = 600000 * 1.2
                 gamesQuantityLimit = 3

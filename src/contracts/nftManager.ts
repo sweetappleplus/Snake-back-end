@@ -3,7 +3,7 @@ import Web3 from "web3"
 import { networks } from "../const/CONST"
 import NFTManagerABI from "../const/abi/nftManagerABI.json"
 
-const BSC_MAIN = new Web3(networks.bsc_main)
+const BSC_MAIN = new Web3(networks.bsc_main_reserve)
 const BSC_TEST = new Web3(networks.bsc_test)
 
 const NFTManagerAddress = "0xb57f85cab3942b673c1aca56733bd2b311bdb994"

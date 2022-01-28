@@ -10,7 +10,7 @@ const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
 
 // const lowerAdmin = process.env.LOWER_ADMIN
 
-const providerUrl = process.env.RPC
+const providerUrl = process.env.RPC_RESERVE
 
 const web3 = new Web3(providerUrl)
 
