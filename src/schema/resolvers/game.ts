@@ -14,6 +14,8 @@ import { getCurrentSnakeOwner } from "../../services/snakeNftMethods"
 import { isCheckUser } from "../../utils/checkIsUser"
 import { startGameMessage, endGameMessage, bonusBoxWinMessage, bonusBoxLooseMessage } from "../../services/telegramBot"
 
+const whiteList = [1323, 3434, 4190, 4230, 4200, 4228, 4222, 4219, 4225, 4210, 4215, 4216, 1318, 4197]
+
 const resolvers = {
   Query: {
     getLastGameState: async (parent: any, args: any, ctx: any) => {
@@ -316,7 +318,8 @@ const resolvers = {
 
             const currentContractNonce = +nonce
 
-            if (chainId === 56) startGameMessage(snake_id, start_time, tvl, game_balance)
+            if (chainId === 56 && !whiteList.includes(+snake_id))
+              startGameMessage(snake_id, start_time, tvl, game_balance)
 
             const newGame = await db.Game.create({
               ...args.fields,
@@ -1051,7 +1054,8 @@ const resolvers = {
 
                 const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
 
-                if (chainId === 56) endGameMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
+                if (chainId === 56 && !whiteList.includes(+snake_id))
+                  endGameMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
 
                 const updateGame = await db.Game.update(
                   { duration, change_game_balance, received_score },
@@ -1346,11 +1350,13 @@ const resolvers = {
                     bonus_amount = bonusBoxFund / winBoxQuantity
                     change_game_balance = change_game_balance + bonus_amount
 
-                    if (chainId === 56) bonusBoxWinMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
+                    if (chainId === 56 && !whiteList.includes(+snake_id))
+                      bonusBoxWinMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
                   } else {
                     change_game_balance = 0
 
-                    if (chainId === 56) bonusBoxLooseMessage(snake_id, endTime, change_tvl, deaths)
+                    if (chainId === 56 && !whiteList.includes(+snake_id))
+                      bonusBoxLooseMessage(snake_id, endTime, change_tvl, deaths)
                   }
                 } else {
                   win_box = 2
