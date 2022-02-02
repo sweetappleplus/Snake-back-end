@@ -1299,7 +1299,7 @@ const resolvers = {
                     )
                     return new Error("You have to feed your snake")
                   } else {
-                    
+
                   let preyPrice = yesterdayData.preyPrice
 
                   const newSnakesId = process.env.NEW_SNAKE_ID
@@ -1391,6 +1391,7 @@ const resolvers = {
 
                   const obj = [updateGame, box_result]
                   return obj
+                  }
                 } else {
                   await db.Game.update(
                     { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
