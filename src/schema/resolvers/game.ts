@@ -9,6 +9,7 @@ import {
   getApplyGameResultsNonceBySnakeId,
   updateSnakeLock,
   updateUserBlock,
+  isStakeAmountGraterThanRequired,
 } from "../../services/nftManagerMethods"
 import { getCurrentSnakeOwner } from "../../services/snakeNftMethods"
 import { isCheckUser } from "../../utils/checkIsUser"
@@ -1283,121 +1284,135 @@ const resolvers = {
             const decryptedScore = parseInt("0x" + args.fields.score) / 11451
 
             const received_score = decryptedScore
-
+            
             if (duration <= sessionTime) {
               if (dailyGamesPlayed <= gamesQuantityLimit) {
-                let preyPrice = yesterdayData.preyPrice
 
-                const newSnakesId = process.env.NEW_SNAKE_ID
+                const feededSnake = isStakeAmountGraterThanRequired(snake_id)
 
-                if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
-
-                const score = game[0].dataValues.score
-
-                if (received_score !== 0) {
-                  if ((received_score - score) / received_score > 0.1) {
-                    // await updateSnakeLock(snake_id, 2000000000)
-                    // await updateUserBlock(address)
+                  if (snakeType === 5 && !feededSnake) {
                     await db.Game.update(
-                      { rejection: 1 },
+                      { score: 0, duration, change_game_balance: 0, received_score, rejection: 6 },
                       {
                         where: { id: game[0].dataValues.id },
                       }
                     )
-                  }
-                }
-
-                let change_game_balance = score * preyPrice
-
-                const deaths = game[0].dataValues.death
-
-                const change_tvl = game[0].dataValues.change_tvl
-
-                const tvlAmount = "0x" + (change_tvl * 10 ** 18).toString(16)
-
-                const nonce = game[0].dataValues.nonce.toString()
-
-                let win_box = 0
-
-                let bonus_amount = 0
-
-                if (bonusBoxFund - spentTodayBonus > 0) {
-                  const realTvl = game[0].dataValues.tvl
-
-                  const precision = 1000000
-
-                  let k
-
-                  if (nominalTvl > realTvl) {
-                    k = (precision * realTvl) / (2 * nominalTvl)
-                  } else if (realTvl > nominalTvl && realTvl / nominalTvl < 2.1) {
-                    k = precision * 0.55
+                    return new Error("You have to feed your snake")
                   } else {
-                    k = (precision * (realTvl - nominalTvl)) / realTvl
+                    
+                  let preyPrice = yesterdayData.preyPrice
+
+                  const newSnakesId = process.env.NEW_SNAKE_ID
+
+                  if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+
+                  const score = game[0].dataValues.score
+
+                  if (received_score !== 0) {
+                    if ((received_score - score) / received_score > 0.1) {
+                      // await updateSnakeLock(snake_id, 2000000000)
+                      // await updateUserBlock(address)
+                      await db.Game.update(
+                        { rejection: 1 },
+                        {
+                          where: { id: game[0].dataValues.id },
+                        }
+                      )
+                    }
                   }
 
-                  function randomInteger(min, max) {
-                    // случайное число от min до max
-                    let rand = min + Math.random() * (max - min)
-                    return Math.floor(rand)
-                  }
+                  let change_game_balance = score * preyPrice
 
-                  const rangeVariant = randomInteger(0, precision)
+                  const deaths = game[0].dataValues.death
 
-                  if (rangeVariant < k) win_box = 1
+                  const change_tvl = game[0].dataValues.change_tvl
 
-                  if (win_box === 1) {
-                    bonus_amount = bonusBoxFund / winBoxQuantity
-                    change_game_balance = change_game_balance + bonus_amount
+                  const tvlAmount = "0x" + (change_tvl * 10 ** 18).toString(16)
 
-                    if (chainId === 56 && !whiteList.includes(+snake_id))
-                      bonusBoxWinMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
+                  const nonce = game[0].dataValues.nonce.toString()
+
+                  let win_box = 0
+
+                  let bonus_amount = 0
+
+                  if (bonusBoxFund - spentTodayBonus > 0) {
+                    const realTvl = game[0].dataValues.tvl
+
+                    const precision = 1000000
+
+                    let k
+
+                    if (nominalTvl > realTvl) {
+                      k = (precision * realTvl) / (2 * nominalTvl)
+                    } else if (realTvl > nominalTvl && realTvl / nominalTvl < 2.1) {
+                      k = precision * 0.55
+                    } else {
+                      k = (precision * (realTvl - nominalTvl)) / realTvl
+                    }
+
+                    function randomInteger(min, max) {
+                      // случайное число от min до max
+                      let rand = min + Math.random() * (max - min)
+                      return Math.floor(rand)
+                    }
+
+                    const rangeVariant = randomInteger(0, precision)
+
+                    if (rangeVariant < k) win_box = 1
+
+                    if (win_box === 1) {
+                      bonus_amount = bonusBoxFund / winBoxQuantity
+                      change_game_balance = change_game_balance + bonus_amount
+
+                      if (chainId === 56 && !whiteList.includes(+snake_id))
+                        bonusBoxWinMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
+                    } else {
+                      change_game_balance = 0
+
+                      if (chainId === 56 && !whiteList.includes(+snake_id))
+                        bonusBoxLooseMessage(snake_id, endTime, change_tvl, deaths)
+                    }
                   } else {
-                    change_game_balance = 0
-
-                    if (chainId === 56 && !whiteList.includes(+snake_id))
-                      bonusBoxLooseMessage(snake_id, endTime, change_tvl, deaths)
+                    win_box = 2
                   }
+
+                  const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
+
+                  const updateGame = await db.Game.update(
+                    { duration, change_game_balance, received_score, win_box, bonus_amount },
+                    {
+                      where: { id: game[0].dataValues.id },
+                    }
+                  )
+
+                  const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
+
+                  const box_result = { ...signData, gameBalanceAmount, tvlAmount, win_box, bonus_amount }
+
+                  const obj = [updateGame, box_result]
+                  return obj
                 } else {
-                  win_box = 2
+                  await db.Game.update(
+                    { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
+                    {
+                      where: { id: todayGames[0].dataValues.id },
+                    }
+                  )
+
+                  return new Error("It`s not good to hack games. You have already played maximum games for today!)))")
                 }
-
-                const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
-
-                const updateGame = await db.Game.update(
-                  { duration, change_game_balance, received_score, win_box, bonus_amount },
-                  {
-                    where: { id: game[0].dataValues.id },
-                  }
-                )
-
-                const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
-
-                const box_result = { ...signData, gameBalanceAmount, tvlAmount, win_box, bonus_amount }
-
-                const obj = [updateGame, box_result]
-                return obj
               } else {
+                // await updateSnakeLock(snake_id, 2000000000)
+                await updateUserBlock(address)
                 await db.Game.update(
-                  { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
+                  { score: 0, duration, change_game_balance: 0, received_score, rejection: 5 },
                   {
                     where: { id: todayGames[0].dataValues.id },
                   }
                 )
 
-                return new Error("It`s not good to hack games. You have already played maximum games for today!)))")
+                return new Error("You have exceeded session duration!")
               }
-            } else {
-              // await updateSnakeLock(snake_id, 2000000000)
-              await updateUserBlock(address)
-              await db.Game.update(
-                { score: 0, duration, change_game_balance: 0, received_score, rejection: 5 },
-                {
-                  where: { id: todayGames[0].dataValues.id },
-                }
-              )
-
-              return new Error("You have exceeded session duration!")
             }
           }
         }
