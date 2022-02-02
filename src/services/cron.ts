@@ -5,12 +5,7 @@ import { activationCodesGeneration } from "./activationCodesGeneration"
 import { writeSnakeShopContracts } from "./saveData"
 import { writeFoodToAgregated } from "./writeFoodToAgregated"
 import { writeRewardToAgregated } from "./AgregatedDB"
-import { writeSnakeStatDB } from "./SnakeStatDB"
 import { writeNftManagerEvents } from "./saveData"
-import { agregatedStatBot } from "./agregatedStat"
-import { getWalletBalance, getLowWalletBalance } from "./walletBalance"
-import {ListenForTrades} from "./listenTrades";
-import {ListenForTradesStatus} from "./listenForTradeStatus";
 
 export const runCodesGeneration = async (): Promise<void> => {
   let dataExist
@@ -51,24 +46,10 @@ export const CronFoodShop = () => {
   })
 }
 
-export const CronTrades = () => {
-  cron.schedule("*/5 * * * * *", ()=> {
-    ListenForTrades();
-  })
-}
-
-export const CronStatusTrade = () => {
-  cron.schedule("*/5 * * * * *", ()=> {
-    ListenForTradesStatus();
-  })
-}
-
-export const CronAgregatedStat = () => {
+export const CronAgregated = () => {
   // writeRewardToAgregated()
-  // writeSnakeStatDB()
-  cron.schedule("10 0 */1 * * *", () => {
+  cron.schedule("5 0 */1 * * *", () => {
     writeRewardToAgregated()
-    writeSnakeStatDB()
   })
 }
 
@@ -76,26 +57,5 @@ export const CronNftManagerEvents = () => {
   // writeNftManagerEvents()
   cron.schedule("30 */10 * * * *", () => {
     writeNftManagerEvents()
-  })
-}
-
-export const CronStatBot = () => {
-  // agregatedStatBot()
-  cron.schedule("0 1 */1 * * *", () => {
-    agregatedStatBot()
-  })
-}
-
-export const CronWalletLowBalanceBot = () => {
-  // getLowWalletBalance()
-  cron.schedule("0 5 */1 * * *", () => {
-    getLowWalletBalance()
-  })
-}
-
-export const CronWalletBalanceBot = () => {
-  getWalletBalance()
-  cron.schedule("0 0 */12 * * *", () => {
-    getWalletBalance()
   })
 }

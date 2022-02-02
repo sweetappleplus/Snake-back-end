@@ -72,14 +72,16 @@ const resolvers = {
 
       const dailyRewardFund = todayTotalSnakeAmount * 0.2
 
+      const todayDailyRewardFund = yesterdayData.dailyRewardFund
+
       const previousRemaindRewardFund = yesterdayData.previousRemaindRewardFund
 
       let remaindDailyRewardFund
 
       if (previousRemaindRewardFund > 0) {
-        remaindDailyRewardFund = dailyRewardFund - totalChangeGB + previousRemaindRewardFund
+        remaindDailyRewardFund = todayDailyRewardFund - totalChangeGB + previousRemaindRewardFund
       } else {
-        remaindDailyRewardFund = dailyRewardFund - totalChangeGB
+        remaindDailyRewardFund = todayDailyRewardFund - totalChangeGB
       }
 
       const todayPreyPrice = yesterdayData.preyPrice

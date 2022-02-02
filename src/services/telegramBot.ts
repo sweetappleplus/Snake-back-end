@@ -3,13 +3,13 @@ require("dotenv").config()
 import TelegramApi from "node-telegram-bot-api"
 
 const logToken = process.env.TG_LOG_TOKEN
-const agregatedToken = process.env.TG_AGREGATED_TOKEN
-const adminToken = process.env.TG_ADMIN_TOKEN
+// const agregatedToken = process.env.TG_AGREGATED_TOKEN
+// const adminToken = process.env.TG_ADMIN_TOKEN
 // console.log(logToken)
 
 const logBot = new TelegramApi(logToken, { polling: true })
-const statsBot = new TelegramApi(agregatedToken, { polling: true })
-const adminBot = new TelegramApi(adminToken, { polling: true })
+// const statsBot = new TelegramApi(agregatedToken, { polling: true })
+// const adminBot = new TelegramApi(adminToken, { polling: true })
 
 export const startLogBot = async () => {
   logBot.setMyCommands([{ command: "/start", description: "Начальное приветствие" }])
@@ -26,42 +26,10 @@ export const startLogBot = async () => {
   })
 }
 
-export const startStatsBot = async () => {
-  statsBot.setMyCommands([{ command: "/start", description: "Начальное приветствие" }])
-
-  statsBot.on("message", async (msg) => {
-    console.log(msg)
-
-    const text = msg.text
-    const chatId = msg.chat.id
-
-    if (text === "/start") {
-      await statsBot.sendMessage(chatId, "Добро пожаловать в телеграм бот статистики игры Cryptosnake")
-    }
-  })
-}
-
-export const startAdminBot = async () => {
-  adminBot.setMyCommands([{ command: "/start", description: "Начальное приветствие" }])
-
-  adminBot.on("message", async (msg) => {
-    console.log(msg)
-
-    const text = msg.text
-    const chatId = msg.chat.id
-
-    if (text === "/start") {
-      await statsBot.sendMessage(chatId, "Добро пожаловать в админ бот игры Cryptosnake")
-    }
-  })
-}
-
 startLogBot()
-startStatsBot()
-// startAdminBot()
 
-const statIds = [+process.env.MY_TG_ID]
-const adminIds = [+process.env.SYSTEM_MONITORING_ID]
+// const statIds = [+process.env.MY_TG_ID]
+// const adminIds = [+process.env.SYSTEM_MONITORING_ID]
 // const chatIds = [-1001639338185, /* chat */ -1001625695980 /* channel */]
 const channelIds = [+process.env.CHANNEL_ID]
 
@@ -171,73 +139,6 @@ export const bonusBoxLooseMessage = (snake_id, end_time, change_tvl, deaths) => 
       `Змея #${snake_id} вскрыла Bonus Box ${new Date(
         end_time
       ).toLocaleString()} и проиграла, потратив ${change_tvl.toFixed(2)} SNK после ${deaths} столкновений`
-    )
-  })
-}
-
-export const agregatedStatsMessage = (
-  time,
-  hatch_qty,
-  eggs_qty,
-  purchase_amount,
-  dasypeltis_games,
-  dasypeltis_earn,
-  dasypeltis_lost,
-  viper_games,
-  viper_earn,
-  viper_lost,
-  python_games,
-  python_earn,
-  python_lost,
-  anaconda_games,
-  anaconda_earn,
-  anaconda_lost,
-  mamba_games,
-  mamba_earn,
-  mamba_lost
-) => {
-  statIds.forEach((id) => {
-    statsBot.sendMessage(
-      id,
-      `По состоянию на ${new Date(
-        time
-      ).toLocaleString()} за прошедший час вылуплено змей ${hatch_qty}, куплено яиц ${eggs_qty} на сумму ${purchase_amount} SNK. 
-      Змеями типа Dasypeltis сыграно игр ${dasypeltis_games}, выиграно ${dasypeltis_earn.toFixed(
-        2
-      )} SNK и потрачено ${dasypeltis_lost.toFixed(
-        2
-      )} SNK. Змеями типа Viper сыграно игр ${viper_games}, выиграно ${viper_earn.toFixed(
-        2
-      )} SNK и потрачено ${viper_lost.toFixed(
-        2
-      )} SNK. Змеями типа Python сыграно игр ${python_games}, выиграно ${python_earn.toFixed(
-        2
-      )} SNK и потрачено ${python_lost.toFixed(
-        2
-      )} SNK. Змеями типа Anaconda сыграно игр ${anaconda_games}, выиграно ${anaconda_earn.toFixed(
-        2
-      )} SNK и потрачено ${anaconda_lost.toFixed(
-        2
-      )} SNK. Змеями типа Black Mamba сыграно игр ${mamba_games}, выиграно ${mamba_earn.toFixed(
-        2
-      )} SNK и потрачено ${mamba_lost.toFixed(2)} SNK.`
-    )
-  })
-}
-
-export const lowBalanceMessage = (wallet, balance) => {
-  adminIds.forEach((id) => {
-    adminBot.sendMessage(id, `На кошельке ${wallet} низкий баланс! Осталось ${balance.toFixed(3)} BNB на балансе!`)
-  })
-}
-
-export const balanceMessage = (lowerAdminBalance, unvestingAdminBalance) => {
-  adminIds.forEach((id) => {
-    adminBot.sendMessage(
-      id,
-      `На кошельке Lower Admin осталось ${lowerAdminBalance.toFixed(
-        3
-      )} BNB, на кошельке Unvesting Admin осталось ${unvestingAdminBalance.toFixed(3)} BNB.`
     )
   })
 }
