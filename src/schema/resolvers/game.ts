@@ -1287,7 +1287,7 @@ const resolvers = {
 
             if (duration <= sessionTime) {
               if (dailyGamesPlayed <= gamesQuantityLimit) {
-                const feededSnake = isStakeAmountGraterThanRequired(snake_id)
+                const feededSnake = await isStakeAmountGraterThanRequired(snake_id)
 
                 if (snakeType === 5 && !feededSnake) {
                   await db.Game.update(
