@@ -1284,22 +1284,20 @@ const resolvers = {
             const decryptedScore = parseInt("0x" + args.fields.score) / 11451
 
             const received_score = decryptedScore
-            
+
             if (duration <= sessionTime) {
               if (dailyGamesPlayed <= gamesQuantityLimit) {
-
                 const feededSnake = isStakeAmountGraterThanRequired(snake_id)
 
-                  if (snakeType === 5 && !feededSnake) {
-                    await db.Game.update(
-                      { score: 0, duration, change_game_balance: 0, received_score, rejection: 6 },
-                      {
-                        where: { id: game[0].dataValues.id },
-                      }
-                    )
-                    return new Error("You have to feed your snake")
-                  } else {
-
+                if (snakeType === 5 && !feededSnake) {
+                  await db.Game.update(
+                    { score: 0, duration, change_game_balance: 0, received_score, rejection: 6 },
+                    {
+                      where: { id: game[0].dataValues.id },
+                    }
+                  )
+                  return new Error("You have to feed your snake")
+                } else {
                   let preyPrice = yesterdayData.preyPrice
 
                   const newSnakesId = process.env.NEW_SNAKE_ID
@@ -1391,29 +1389,28 @@ const resolvers = {
 
                   const obj = [updateGame, box_result]
                   return obj
-                  }
-                } else {
-                  await db.Game.update(
-                    { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
-                    {
-                      where: { id: todayGames[0].dataValues.id },
-                    }
-                  )
-
-                  return new Error("It`s not good to hack games. You have already played maximum games for today!)))")
                 }
               } else {
-                // await updateSnakeLock(snake_id, 2000000000)
-                await updateUserBlock(address)
                 await db.Game.update(
-                  { score: 0, duration, change_game_balance: 0, received_score, rejection: 5 },
+                  { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
                   {
                     where: { id: todayGames[0].dataValues.id },
                   }
                 )
 
-                return new Error("You have exceeded session duration!")
+                return new Error("It`s not good to hack games. You have already played maximum games for today!)))")
               }
+            } else {
+              // await updateSnakeLock(snake_id, 2000000000)
+              await updateUserBlock(address)
+              await db.Game.update(
+                { score: 0, duration, change_game_balance: 0, received_score, rejection: 5 },
+                {
+                  where: { id: todayGames[0].dataValues.id },
+                }
+              )
+
+              return new Error("You have exceeded session duration!")
             }
           }
         }
