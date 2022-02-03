@@ -9,6 +9,7 @@ import {
   getApplyGameResultsNonceBySnakeId,
   updateSnakeLock,
   updateUserBlock,
+  destroyUserSnake,
 } from "../../services/nftManagerMethods"
 import { getCurrentSnakeOwner } from "../../services/snakeNftMethods"
 import { isCheckUser } from "../../utils/checkIsUser"
@@ -1127,19 +1128,7 @@ const resolvers = {
 
           const change_game_balance = 0
 
-          const change_tvl = game[0].dataValues.change_tvl
-
-          const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
-
-          const tvlAmount = "0x" + (change_tvl * 10 ** 18).toString(16)
-
-          // const nonce = game[0].dataValues.nonce.toString()
-
-          const nonce = getApplyGameResultsNonce(address)
-
-          // getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce).then((res) =>
-          //   callBySign(address, snake_id, tvlAmount, gameBalanceAmount, res.v, res.r, res.s).then(console.log)
-          // )
+          await destroyUserSnake(snake_id)
 
           if (chainId === 56) deadSnakeMessage(snake_id, endTime)
 

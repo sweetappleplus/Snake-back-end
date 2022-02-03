@@ -8,7 +8,7 @@ import { getCurrentSnakeOwner } from "./snakeNftMethods"
 
 const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
 
-// const lowerAdmin = process.env.LOWER_ADMIN
+// const lowerAdminAddress= process.env.LOWER_ADMIN
 
 const providerUrl = process.env.RPC_RESERVE
 
@@ -164,6 +164,15 @@ export async function unblockUser(address) {
 export async function getIsUserBlocked(address) {
   const stats = await NFTManager.methods.isUserBlocked(address).call()
   return stats
+}
+
+export async function destroyUserSnake(snake_id) {
+  const snake = await NFTManager.methods.destroyUserSnake(snake_id, true).send({
+    from: owner.address,
+    gas,
+    gasPrice,
+  })
+  return snake
 }
 
 // unblockUser("0xfE30e0d804b3a16Be7daBCe94026e5d4B86b45d3").then((res) => {
