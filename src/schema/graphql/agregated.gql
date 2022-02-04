@@ -20,6 +20,7 @@ type Agregated {
   remaindBonusBoxFund: Float
   bonusBoxAmount: Float
   previousRemaindBonusBoxFund: Float
+  bonusBoxFund: Flot
 
   chain: Chain
 }
