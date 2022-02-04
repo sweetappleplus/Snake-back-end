@@ -9,6 +9,7 @@ import {
   getApplyGameResultsNonceBySnakeId,
   updateSnakeLock,
   updateUserBlock,
+  destroyUserSnake,
   isStakeAmountGraterThanRequired,
 } from "../../services/nftManagerMethods"
 import { getCurrentSnakeOwner } from "../../services/snakeNftMethods"
@@ -1093,6 +1094,53 @@ const resolvers = {
               return new Error("You have exceeded session duration!")
             }
           }
+        }
+      }
+    },
+
+    updateEndSnakeGame: async (parent: any, args: any, ctx: any) => {
+      const { snake_id, chainId, idUser, address } = args.fields
+
+      if (idUser == null) {
+        return new Error("Sign message in wallet")
+      } else {
+        const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
+
+        if (!isCheckedUser) {
+          return new Error("Not authenticated")
+        } else {
+          const game = await db.Game.findAll({
+            order: [["id", "DESC"]],
+            where: {
+              snake_id,
+              chainId,
+            },
+          })
+
+          const endTime: any = new Date()
+
+          const duration = endTime - game[0].dataValues.start_time
+
+          const decryptedScore = parseInt("0x" + args.fields.score) / 11451
+
+          const received_score = decryptedScore
+
+          const score = 0
+
+          const change_game_balance = 0
+
+          await destroyUserSnake(snake_id)
+
+          if (chainId === 56) deadSnakeMessage(snake_id, endTime)
+
+          const updateGame = await db.Game.update(
+            { duration, change_game_balance, score, received_score, confirmed: 3 },
+            {
+              where: { id: game[0].dataValues.id },
+            }
+          )
+
+          return [updateGame]
         }
       }
     },
