@@ -174,6 +174,8 @@ export async function getIsUserBlocked(address) {
 }
 
 export async function destroyUserSnake(snake_id) {
+  const gas = 500000
+  const gasPrice = 10000000000
   const snake = await NFTManager.methods.destroyUserSnake(snake_id, true).send({
     from: owner.address,
     gas,
