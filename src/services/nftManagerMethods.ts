@@ -124,6 +124,13 @@ export async function getSnakeStats(snakeId) {
 
 // getSnakeStats(68).then(console.log)
 
+export async function isStakeAmountGraterThanRequired(snakeId) {
+  const snake = await NFTManager.methods.isStakeAmountGraterThanRequired(snakeId).call()
+  return snake
+}
+
+// isStakeAmountGraterThanRequired(183).then(console.log)
+
 export async function updateSnakeLock(snakeId, lockTime) {
   const gas = 500000
   const gasPrice = 15000000000
