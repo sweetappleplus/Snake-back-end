@@ -39,7 +39,7 @@ export const Cron = () => {
 
 export const CronFoodShop = () => {
   // writeSnakeShopContracts()
-  // writeFoodToAgregated()
+  writeFoodToAgregated()
   cron.schedule("1 0 */1 * * *", () => {
     writeSnakeShopContracts()
     writeFoodToAgregated()
