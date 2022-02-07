@@ -391,11 +391,28 @@ const resolvers = {
           } else {
             const start_time = new Date()
 
-            const stats = await getSnakeStats(snake_id)
+            const previousGame = await db.Game.findAll({
+              order: [["id", "DESC"]],
+              raw: true,
+              where: {
+                snake_id,
+                chainId,
+              },
+            })
 
-            const tvl = stats.StakeAmount / 10 ** 18
+            let tvl
+            let game_balance
 
-            const game_balance = stats.GameBalance / 10 ** 18
+            console.log(previousGame[0])
+
+            if (!previousGame[0]) {
+              const stats = await getSnakeStats(snake_id)
+              tvl = stats.StakeAmount / 10 ** 18
+              game_balance = stats.GameBalance / 10 ** 18
+            } else {
+              tvl = previousGame[0].tvl
+              game_balance = previousGame[0].game_balance
+            }
 
             const nonce = await getApplyGameResultsNonceBySnakeId(snake_id)
 
