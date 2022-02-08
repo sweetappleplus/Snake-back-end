@@ -444,35 +444,42 @@ const resolvers = {
 
             const snakeType = snake.typeId
 
+            let gp5 = false
+            let gp10 = false
+
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
+            let extraGames = 0
+
+            if (gp5) extraGames = 5
+            if (gp10) extraGames = 10
 
             switch (snakeType) {
               case 1:
                 nominalTvl = 11000
                 sessionTime = 900000 * 1.2
-                gamesQuantityLimit = 5
+                gamesQuantityLimit = 5 + extraGames
                 break
               case 2:
                 nominalTvl = 50000
                 sessionTime = 1800000 * 1.2
-                gamesQuantityLimit = 5
+                gamesQuantityLimit = 5 + extraGames
                 break
               case 3:
                 nominalTvl = 500000
                 sessionTime = 1800000 * 1.2
-                gamesQuantityLimit = 7
+                gamesQuantityLimit = 7 + extraGames
                 break
               case 4:
                 nominalTvl = 2500000
                 sessionTime = 3600000 * 1.2
-                gamesQuantityLimit = 10
+                gamesQuantityLimit = 10 + extraGames
                 break
               case 5:
                 nominalTvl = 495
                 sessionTime = 600000 * 1.2
-                gamesQuantityLimit = 3
+                gamesQuantityLimit = 3 + extraGames
                 break
             }
 
@@ -743,35 +750,42 @@ const resolvers = {
 
             const snakeType = stats.Type
 
+            let gp5 = false
+            let gp10 = false
+
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
+            let extraGames = 0
+
+            if (gp5) extraGames = 5
+            if (gp10) extraGames = 10
 
             switch (snakeType) {
-              case "1":
+              case 1:
                 nominalTvl = 11000
                 sessionTime = 900000 * 1.2
-                gamesQuantityLimit = 5
+                gamesQuantityLimit = 5 + extraGames
                 break
-              case "2":
+              case 2:
                 nominalTvl = 50000
                 sessionTime = 1800000 * 1.2
-                gamesQuantityLimit = 5
+                gamesQuantityLimit = 5 + extraGames
                 break
-              case "3":
+              case 3:
                 nominalTvl = 500000
                 sessionTime = 1800000 * 1.2
-                gamesQuantityLimit = 7
+                gamesQuantityLimit = 7 + extraGames
                 break
-              case "4":
+              case 4:
                 nominalTvl = 2500000
                 sessionTime = 3600000 * 1.2
-                gamesQuantityLimit = 10
+                gamesQuantityLimit = 10 + extraGames
                 break
-              case "5":
+              case 5:
                 nominalTvl = 495
                 sessionTime = 600000 * 1.2
-                gamesQuantityLimit = 3
+                gamesQuantityLimit = 3 + extraGames
                 break
             }
 
@@ -974,35 +988,42 @@ const resolvers = {
 
             const snakeType = snake.typeId
 
+            let gp5 = false
+            let gp10 = false
+
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
+            let extraGames = 0
+
+            if (gp5) extraGames = 5
+            if (gp10) extraGames = 10
 
             switch (snakeType) {
               case 1:
                 nominalTvl = 11000
                 sessionTime = 900000 * 1.2
-                gamesQuantityLimit = 5
+                gamesQuantityLimit = 5 + extraGames
                 break
               case 2:
                 nominalTvl = 50000
                 sessionTime = 1800000 * 1.2
-                gamesQuantityLimit = 5
+                gamesQuantityLimit = 5 + extraGames
                 break
               case 3:
                 nominalTvl = 500000
                 sessionTime = 1800000 * 1.2
-                gamesQuantityLimit = 7
+                gamesQuantityLimit = 7 + extraGames
                 break
               case 4:
                 nominalTvl = 2500000
                 sessionTime = 3600000 * 1.2
-                gamesQuantityLimit = 10
+                gamesQuantityLimit = 10 + extraGames
                 break
               case 5:
                 nominalTvl = 495
                 sessionTime = 600000 * 1.2
-                gamesQuantityLimit = 3
+                gamesQuantityLimit = 3 + extraGames
                 break
             }
 
@@ -1288,35 +1309,42 @@ const resolvers = {
 
             const snakeType = snake.typeId
 
+            let gp5 = false
+            let gp10 = false
+
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
+            let extraGames = 0
+
+            if (gp5) extraGames = 5
+            if (gp10) extraGames = 10
 
             switch (snakeType) {
               case 1:
                 nominalTvl = 11000
                 sessionTime = 900000 * 1.2
-                gamesQuantityLimit = 5
+                gamesQuantityLimit = 5 + extraGames
                 break
               case 2:
                 nominalTvl = 50000
                 sessionTime = 1800000 * 1.2
-                gamesQuantityLimit = 5
+                gamesQuantityLimit = 5 + extraGames
                 break
               case 3:
                 nominalTvl = 500000
                 sessionTime = 1800000 * 1.2
-                gamesQuantityLimit = 7
+                gamesQuantityLimit = 7 + extraGames
                 break
               case 4:
                 nominalTvl = 2500000
                 sessionTime = 3600000 * 1.2
-                gamesQuantityLimit = 10
+                gamesQuantityLimit = 10 + extraGames
                 break
               case 5:
                 nominalTvl = 495
                 sessionTime = 600000 * 1.2
-                gamesQuantityLimit = 3
+                gamesQuantityLimit = 3 + extraGames
                 break
             }
 
