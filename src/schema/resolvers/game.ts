@@ -444,16 +444,13 @@ const resolvers = {
 
             const snakeType = snake.typeId
 
-            let gp5 = false
-            let gp10 = false
+            let gp5ArtifactsQty = 0
+            let gp10ArtifactsQty = 0
+            const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
 
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
-            let extraGames = 0
-
-            if (gp5) extraGames = 5
-            if (gp10) extraGames = 10
 
             switch (snakeType) {
               case 1:
@@ -750,16 +747,13 @@ const resolvers = {
 
             const snakeType = stats.Type
 
-            let gp5 = false
-            let gp10 = false
+            let gp5ArtifactsQty = 0
+            let gp10ArtifactsQty = 0
+            const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
 
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
-            let extraGames = 0
-
-            if (gp5) extraGames = 5
-            if (gp10) extraGames = 10
 
             switch (snakeType) {
               case 1:
@@ -988,16 +982,13 @@ const resolvers = {
 
             const snakeType = snake.typeId
 
-            let gp5 = false
-            let gp10 = false
+            let gp5ArtifactsQty = 0
+            let gp10ArtifactsQty = 0
+            const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
 
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
-            let extraGames = 0
-
-            if (gp5) extraGames = 5
-            if (gp10) extraGames = 10
 
             switch (snakeType) {
               case 1:
@@ -1309,16 +1300,13 @@ const resolvers = {
 
             const snakeType = snake.typeId
 
-            let gp5 = false
-            let gp10 = false
+            let gp5ArtifactsQty = 0
+            let gp10ArtifactsQty = 0
+            const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
 
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
-            let extraGames = 0
-
-            if (gp5) extraGames = 5
-            if (gp10) extraGames = 10
 
             switch (snakeType) {
               case 1:
