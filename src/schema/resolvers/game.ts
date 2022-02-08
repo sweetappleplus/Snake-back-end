@@ -643,6 +643,8 @@ const resolvers = {
     updateGameOver: async (parent: any, args: any, ctx: any) => {
       const { snake_id, chainId, idUser, address } = args.fields
 
+      let scaleArmor = false
+
       const now = new Date().getTime()
 
       const newDay = new Date().setUTCHours(12, 0, 0, 0)
@@ -808,7 +810,8 @@ const resolvers = {
                   }
                 }
 
-                const tvlPercent = tvl * percent
+                let tvlPercent = tvl * percent
+                if (scaleArmor) tvlPercent = tvlPercent * 0.5
 
                 const score = game[0].dataValues.score
 
