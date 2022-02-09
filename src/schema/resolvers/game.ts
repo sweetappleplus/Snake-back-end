@@ -811,6 +811,11 @@ const resolvers = {
 
                 if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
+                //TODO: connect artifacts contract count
+                let burger = false
+
+                if (burger) preyPrice = preyPrice * 2
+
                 const deaths = game[0].dataValues.death
 
                 let percent = 0.01
@@ -1046,6 +1051,11 @@ const resolvers = {
                 const newSnakesId = process.env.NEW_SNAKE_ID
 
                 if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+
+                //TODO: connect artifacts contract count
+                let burger = false
+
+                if (burger) preyPrice = preyPrice * 2
 
                 const deaths = game[0].dataValues.death
 
@@ -1375,6 +1385,11 @@ const resolvers = {
                   const newSnakesId = process.env.NEW_SNAKE_ID
 
                   if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+
+                  //TODO: connect artifacts contract count
+                  let burger = false
+
+                  if (burger) preyPrice = preyPrice * 2
 
                   const score = game[0].dataValues.score
 

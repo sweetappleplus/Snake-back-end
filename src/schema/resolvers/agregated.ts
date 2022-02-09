@@ -128,6 +128,7 @@ const resolvers = {
         },
       ]
     },
+
     getSnakeAmountByRange: async (parent: any, args: any, ctx: any) => {
       const snakeAmountByRange = await db.Agregated.findAll({
         include: ["chain"],
@@ -141,6 +142,7 @@ const resolvers = {
       })
       return snakeAmountByRange
     },
+
     getRewardPrice: async (parent: any, args: any, ctx: any) => {
       const { chainId } = args
 
@@ -196,6 +198,7 @@ const resolvers = {
 
       return { preyPrice, totalDailyRewardFund }
     },
+
     getDailyRewardFund: async (parent: any, args: any, ctx: any) => {
       const { chainId } = args
 
@@ -269,6 +272,7 @@ const resolvers = {
         },
       ]
     },
+
     getBonusBoxFund: async (parent: any, args: any, ctx: any) => {
       const { chainId } = args
 
