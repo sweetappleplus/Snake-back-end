@@ -162,7 +162,12 @@ const resolvers = {
 
       const totalGamesPlayed = totalGames.length
 
-      return { snake_id, dailyGamesPlayed, totalGamesPlayed }
+      //TODO: get extra games from artifacts DB
+      let gp5ArtifactsQty = 0
+      let gp10ArtifactsQty = 0
+      const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
+
+      return { snake_id, dailyGamesPlayed, totalGamesPlayed, extraGames }
     },
 
     getTop5Snakes: async (parent: any, args: any, ctx: any) => {
