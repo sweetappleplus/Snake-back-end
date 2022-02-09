@@ -750,7 +750,14 @@ const resolvers = {
 
             const tvl = stats.StakeAmount / 10 ** 18
 
-            const snakeType = stats.Type
+            const snake = await db.SnakeShop.findOne({
+              where: {
+                eggId: snake_id,
+                chainId,
+              },
+            })
+
+            const snakeType = snake.typeId
 
             let gp5ArtifactsQty = 0
             let gp10ArtifactsQty = 0
@@ -809,7 +816,7 @@ const resolvers = {
 
                 const newSnakesId = process.env.NEW_SNAKE_ID
 
-                if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+                if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
                 //TODO: connect artifacts contract count
                 let burger = false
@@ -820,7 +827,7 @@ const resolvers = {
 
                 let percent = 0.01
 
-                if (snakeType === "5") {
+                if (snakeType === 5) {
                   if (deaths <= 10) {
                     percent = 0.05 + deaths * 0.005
                   } else {
@@ -1050,7 +1057,7 @@ const resolvers = {
 
                 const newSnakesId = process.env.NEW_SNAKE_ID
 
-                if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+                if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
                 //TODO: connect artifacts contract count
                 let burger = false
@@ -1384,7 +1391,7 @@ const resolvers = {
 
                   const newSnakesId = process.env.NEW_SNAKE_ID
 
-                  if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+                  if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
                   //TODO: connect artifacts contract count
                   let burger = false
