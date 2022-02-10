@@ -3,7 +3,7 @@ require("dotenv").config()
 import Web3 from "web3"
 import * as ethUtil from "ethereumjs-util"
 import * as ethSignUtil from "eth-sig-util"
-import NFTManagerABI from "../const/abi/nftManagerABI.json"
+import NFTManagerABI from "../../const/abi/nftManagerABI.json"
 
 const pk = process.env.PRIVATE_KEY_NFT_MANAGER_OWNER
 
