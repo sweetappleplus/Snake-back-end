@@ -11,6 +11,10 @@ import {
   updateUserBlock,
   destroyUserSnake,
 } from "../../services/nftManagerMethods"
+import {
+  getApplyMultipleGameResultsNonces,
+  getSignDataMultipleGameResults,
+} from "../../services/applyMultipleGameResults"
 import { getCurrentSnakeOwner } from "../../services/snakeNftMethods"
 import { isCheckUser } from "../../utils/checkIsUser"
 import { startGameMessage, endGameMessage, bonusBoxWinMessage, bonusBoxLooseMessage } from "../../services/telegramBot"
@@ -87,85 +91,25 @@ const resolvers = {
     getUnsavedGames: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id, chainId } = args
 
-      const now = new Date().getTime()
-
-      const newDay = new Date().setUTCHours(12, 0, 0, 0)
-
-      const dif = newDay - now
-
-      let today
-
-      if (dif < 0) {
-        today = newDay
-      } else {
-        today = newDay - 86400000
-      }
-
       const games = await db.Game.findAll({
-        order: [["id", "DESC"]],
+        attributes: [
+          "snake_id",
+          [Sequelize.fn("COUNT", Sequelize.col("snake_id")), "games"],
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "sum_change_gb"],
+          [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost_tvl"],
+          [Sequelize.fn("SUM", Sequelize.col("win_box")), "win_box"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+        ],
+        group: ["snake_id"],
         raw: true,
         where: {
           address,
           chainId,
           confirmed: 0,
-          start_time: {
-            [Op.lt]: today,
-          },
         },
       })
 
-      if (games) {
-        // if (game[0].dataValues.confirmed === 0) {
-        // const currentSnakeOwner = await getCurrentSnakeOwner(snake_id)
-
-        // if (currentSnakeOwner.toLowerCase() === address.toLowerCase()) {
-        const gameBalanceAmount = "0x" + (game[0].change_game_balance * 10 ** 18).toString(16)
-
-        const snake_id = game[0].snake_id
-
-        const tvlAmount = "0x" + (game[0].change_tvl * 10 ** 18).toString(16)
-
-        const nonce = await getApplyGameResultsNonce(address)
-
-        const currentContractNonce = +nonce
-
-        const dbNonce = game[0]?.nonce
-
-        console.log("lastGameNonce from DB ", dbNonce, " from contract ", currentContractNonce)
-
-        if (dbNonce === currentContractNonce) {
-          const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
-
-          let newObj = { ...signData, gameBalanceAmount, tvlAmount, snake_id }
-
-          const obj = [game[0].dataValues, newObj]
-
-          return obj
-        } else {
-          await db.Game.update(
-            { confirmed: 1 },
-            {
-              where: { id: game[0].dataValues.id },
-            }
-          )
-
-          return []
-        }
-        // } else {
-        //   await db.Game.update(
-        //     { confirmed: 2 },
-        //     {
-        //       where: { id: game[0].dataValues.id },
-        //     }
-        //   )
-
-        //   return []
-        // }
-        // } else {
-        //   return [game[0].dataValues]
-        // }
-      }
-      return []
+      return games
     },
 
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {

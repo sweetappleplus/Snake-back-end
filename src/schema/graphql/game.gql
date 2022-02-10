@@ -20,6 +20,7 @@ type Game {
   lost_tvl: Float
   win_box: Int
   bonus_amount: Float
+  games: Int
 
   r: String
   s: String
@@ -64,6 +65,7 @@ input GameInput {
 
 extend type Query {
   getLastGameState(address: String!, snake_id: String!, chainId: Int!): [Game]
+  getUnsavedGames(address: String!, chainId: Int!): [Game]
   gamesQuantityByUserSnake(address: String!, snake_id: String!, chainId: Int!): Game
   gamesQuantityBySnake(snake_id: String!, chainId: Int!): Game
   getTop5Snakes(chainId: Int!, day: String!): [Game]
@@ -71,6 +73,7 @@ extend type Query {
 
 extend type Mutation {
   createGame(fields: GameInput): Game
+  saveGames(fields: GameInput): [Game]
   updateEndGame(fields: GameInput): [Game]
   updateEndSnakeGame(fields: GameInput): [Game]
   updateBonusBox(fields: GameInput): [Game]

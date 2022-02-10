@@ -85,7 +85,7 @@ export async function getSignDataMultipleGameResults(sender, snakeIds, stakeAmou
   //   const data = JSON.stringify(rawData)
   const key = Buffer.from(pk, "hex")
   // console.log(key)
-  console.log("rawData", rawData)
+  // console.log("rawData", rawData)
   let res = ethSignUtil.signTypedData_v4(key, { data: rawData })
   let signature = await parseSignature(res)
 
@@ -134,20 +134,22 @@ async function callBySignMultipleGames(address, snakeIds, TVLs, gameBalances, v,
   return await web3.eth.sendSignedTransaction(signedTx.rawTransaction)
 }
 
-// getSignDataMultipleGameResults(
-//   "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
-//   ["45", "184"],
-//   ["10000000000000000000", "10000000000000000000"],
-//   ["10000000000000000000", "10000000000000000000"],
-//   0
-// ).then((res) =>
-//   callBySignMultipleGames(
+// getApplyMultipleGameResultsNonces("0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66").then((nonce) =>
+//   getSignDataMultipleGameResults(
 //     "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
 //     ["45", "184"],
 //     ["10000000000000000000", "10000000000000000000"],
 //     ["10000000000000000000", "10000000000000000000"],
-//     res.v,
-//     res.r,
-//     res.s
-//   ).then(console.log)
+//     nonce
+//   ).then((res) =>
+//     callBySignMultipleGames(
+//       "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
+//       ["45", "184"],
+//       ["10000000000000000000", "10000000000000000000"],
+//       ["10000000000000000000", "10000000000000000000"],
+//       res.v,
+//       res.r,
+//       res.s
+//     ).then(console.log)
+//   )
 // )
