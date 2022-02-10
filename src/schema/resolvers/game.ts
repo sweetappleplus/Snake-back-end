@@ -934,7 +934,7 @@ const resolvers = {
             where: {
               address,
               chainId,
-              confirmed: 1,
+              confirmed: 0,
             },
           })
 
@@ -1548,23 +1548,29 @@ const resolvers = {
     },
 
     updateConfirmed: async (parent: any, args: any, ctx: any) => {
-      const { address, chainId } = args.fields
+      const { chainId, idUser, address } = args.fields
 
-      const game = await db.Game.findAll({
-        order: [["id", "DESC"]],
-        where: {
-          address,
-          chainId,
-        },
-      })
+      if (idUser == null) {
+        return new Error("Sign message in wallet")
+      } else {
+        const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
 
-      const updateGame = await db.Game.update(
-        { confirmed: 1 },
-        {
-          where: { id: game[0].dataValues.id },
+        if (!isCheckedUser) {
+          return new Error("Not authenticated")
+        } else {
+          const updateGames = await db.Game.update(
+            { confirmed: 1 },
+            {
+              where: {
+                address,
+                chainId,
+                confirmed: 0,
+              },
+            }
+          )
+          return updateGames
         }
-      )
-      return updateGame
+      }
     },
 
     updateOwnerConfirmed: async (parent: any, args: any, ctx: any) => {
@@ -1589,21 +1595,16 @@ const resolvers = {
     },
 
     updateGameHash: async (parent: any, args: any, ctx: any) => {
-      const { address, snake_id, chainId, hash } = args.fields
-
-      const game = await db.Game.findAll({
-        order: [["id", "DESC"]],
-        where: {
-          address,
-          snake_id,
-          chainId,
-        },
-      })
+      const { address, chainId, hash } = args.fields
 
       const updateHash = await db.Game.update(
         { hash },
         {
-          where: { id: game[0].dataValues.id },
+          where: {
+            address,
+            chainId,
+            confirmed: 0,
+          },
         }
       )
       return updateHash
