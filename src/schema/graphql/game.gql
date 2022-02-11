@@ -77,9 +77,8 @@ extend type Query {
 
 extend type Mutation {
   createGame(fields: GameInput): Game
-  saveGames(fields: GameInput): Game
-  updateEndGame(fields: GameInput): [Game]
-  updateEndSnakeGame(fields: GameInput): [Game]
+  updateEndGame(fields: GameInput): Game
+  updateEndSnakeGame(fields: GameInput): Game
   updateBonusBox(fields: GameInput): [Game]
   updateConfirmed(fields: GameInput): Game
   updateOwnerConfirmed(fields: GameInput): Game
@@ -87,4 +86,5 @@ extend type Mutation {
   updateGameHash(fields: GameInput): Game
   updateScore(fields: GameInput): Game
   updateBomb(fields: GameInput): Game
+  saveGames(fields: GameInput): Game
 }
