@@ -1682,7 +1682,7 @@ const resolvers = {
     },
 
     saveGames: async (parent: any, args: any, ctx: any) => {
-      const { chainId, idUser, address, snake_id } = args.fields
+      const { chainId, idUser, address } = args.fields
 
       if (idUser == null) {
         return new Error("Sign message in wallet")
