@@ -112,6 +112,45 @@ const resolvers = {
       return games
     },
 
+    checkPreviousUnsavedGames: async (parent: any, args: any, ctx: any) => {
+      const { address, chainId } = args
+
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
+      } else {
+        today = newDay - 86400000
+      }
+
+      const games = await db.Game.findAll({
+        attributes: [
+          "snake_id",
+          [Sequelize.fn("COUNT", Sequelize.col("snake_id")), "games"],
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "sum_change_gb"],
+          [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost_tvl"],
+          [Sequelize.fn("SUM", Sequelize.col("win_box")), "win_box"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+        ],
+        group: ["snake_id"],
+        raw: true,
+        where: {
+          address,
+          chainId,
+          confirmed: 0,
+          start_time: { [Op.lt]: today },
+        },
+      })
+
+      return games
+    },
+
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
       const { address, snake_id, chainId } = args
 
