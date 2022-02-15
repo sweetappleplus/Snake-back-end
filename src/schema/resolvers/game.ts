@@ -1684,19 +1684,29 @@ const resolvers = {
     },
 
     updateGameHash: async (parent: any, args: any, ctx: any) => {
-      const { address, chainId, hash } = args.fields
+      const { address, chainId, idUser, hash } = args.fields
 
-      const updateHash = await db.Game.update(
-        { hash },
-        {
-          where: {
-            address,
-            chainId,
-            confirmed: 0,
-          },
+      if (idUser == null) {
+        return new Error("Sign message in wallet")
+      } else {
+        const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
+
+        if (!isCheckedUser) {
+          return new Error("Not authenticated")
+        } else {
+          const updateHash = await db.Game.update(
+            { hash },
+            {
+              where: {
+                address,
+                chainId,
+                confirmed: 0,
+              },
+            }
+          )
+          return updateHash
         }
-      )
-      return updateHash
+      }
     },
 
     saveGames: async (parent: any, args: any, ctx: any) => {
