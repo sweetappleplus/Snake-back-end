@@ -249,7 +249,10 @@ const resolvers = {
       })
 
       const todayChangeGB = await db.Game.findAll({
-        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        attributes: [
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+        ],
         raw: true,
         where: {
           chainId: chainId,
@@ -261,7 +264,7 @@ const resolvers = {
 
       // console.log("todayGames", todayChangeGB[0].total)
 
-      const totalChangeGB = todayChangeGB[0].total
+      const totalChangeGB = todayChangeGB[0].total - todayChangeGB[0].bonus_amount
 
       let totalDailyRewardFund
 
@@ -363,7 +366,10 @@ const resolvers = {
       })
 
       const todayChangeGB = await db.Game.findAll({
-        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        attributes: [
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+        ],
         raw: true,
         where: {
           chainId: chainId,
@@ -375,7 +381,7 @@ const resolvers = {
 
       // console.log("todayGames", todayChangeGB[0].total)
 
-      const totalChangeGB = todayChangeGB[0].total
+      const totalChangeGB = todayChangeGB[0].total - todayChangeGB[0].bonus_amount
 
       let totalDailyRewardFund
 
@@ -554,7 +560,10 @@ const resolvers = {
       })
 
       const todayChangeGB = await db.Game.findAll({
-        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        attributes: [
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+        ],
         raw: true,
         where: {
           chainId: chainId,
@@ -566,7 +575,7 @@ const resolvers = {
 
       // console.log("todayGames", todayChangeGB[0].total)
 
-      const totalChangeGB = todayChangeGB[0].total
+      const totalChangeGB = todayChangeGB[0].total - todayChangeGB[0].bonus_amount
 
       let totalDailyRewardFund
 
@@ -667,7 +676,10 @@ const resolvers = {
       })
 
       const todayChangeGB = await db.Game.findAll({
-        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        attributes: [
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+        ],
         raw: true,
         where: {
           chainId: chainId,
@@ -679,7 +691,7 @@ const resolvers = {
 
       // console.log("todayGames", todayChangeGB[0].total)
 
-      const totalChangeGB = todayChangeGB[0].total
+      const totalChangeGB = todayChangeGB[0].total - todayChangeGB[0].bonus_amount
 
       let totalDailyRewardFund
 
@@ -739,34 +751,41 @@ const resolvers = {
 
             const tvl = stats.StakeAmount / 10 ** 18
 
-            const snakeType = stats.Type
+            const snake = await db.SnakeShop.findOne({
+              where: {
+                eggId: snake_id,
+                chainId,
+              },
+            })
+
+            const snakeType = snake.typeId
 
             let nominalTvl
             let sessionTime
             let gamesQuantityLimit
 
             switch (snakeType) {
-              case "1":
+              case 1:
                 nominalTvl = 11000
                 sessionTime = 900000 * 1.2
                 gamesQuantityLimit = 5
                 break
-              case "2":
+              case 2:
                 nominalTvl = 50000
                 sessionTime = 1800000 * 1.2
                 gamesQuantityLimit = 5
                 break
-              case "3":
+              case 3:
                 nominalTvl = 500000
                 sessionTime = 1800000 * 1.2
                 gamesQuantityLimit = 7
                 break
-              case "4":
+              case 4:
                 nominalTvl = 2500000
                 sessionTime = 3600000 * 1.2
                 gamesQuantityLimit = 10
                 break
-              case "5":
+              case 5:
                 nominalTvl = 495
                 sessionTime = 600000 * 1.2
                 gamesQuantityLimit = 3
@@ -794,13 +813,13 @@ const resolvers = {
 
                 const newSnakesId = process.env.NEW_SNAKE_ID
 
-                if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+                if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
                 const deaths = game[0].dataValues.death
 
                 let percent = 0.01
 
-                if (snakeType === "5") {
+                if (snakeType === 5) {
                   if (deaths <= 10) {
                     percent = 0.05 + deaths * 0.005
                   } else {
@@ -894,7 +913,10 @@ const resolvers = {
       })
 
       const todayChangeGB = await db.Game.findAll({
-        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        attributes: [
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+        ],
         raw: true,
         where: {
           chainId: chainId,
@@ -906,7 +928,7 @@ const resolvers = {
 
       // console.log("todayGames", todayChangeGB[0].total)
 
-      const totalChangeGB = todayChangeGB[0].total
+      const totalChangeGB = todayChangeGB[0].total - todayChangeGB[0].bonus_amount
 
       let totalDailyRewardFund
 
@@ -1025,7 +1047,7 @@ const resolvers = {
 
                 const newSnakesId = process.env.NEW_SNAKE_ID
 
-                if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+                if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
                 const deaths = game[0].dataValues.death
 
@@ -1350,7 +1372,7 @@ const resolvers = {
 
                   const newSnakesId = process.env.NEW_SNAKE_ID
 
-                  if (snakeType === "5" && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+                  if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
                   const score = game[0].dataValues.score
 
