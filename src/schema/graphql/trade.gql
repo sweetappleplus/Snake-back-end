@@ -3,7 +3,7 @@ type Trade {
   idSeller: Int
   idSellAsset: Int
   idBuyAsset: Int!
-  sellAmount: Float!
+  sellAmount: String!
   chainId: Int!
   statusTrade: String!
   nftId: Int!

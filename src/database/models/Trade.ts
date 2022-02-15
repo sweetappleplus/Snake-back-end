@@ -21,14 +21,8 @@ export default (sequelize: Model) => {
             idSellAsset: {type: DataType.INTEGER, field: "id_sell_asset"},
             idBuyAsset: {type: DataType.INTEGER, field: "id_buy_asset"},
             sellAmount: {
-                type: DataType.FLOAT,
+                type: DataType.STRING,
                 field: "sell_amount",
-                validate: {
-                    isLessZero(value: number) {
-                        if (value <= 0)
-                            throw new Error("The price cannot be less than or equal to zero!")
-                    },
-                },
             },
             transactionHash: {type: DataType.STRING, field: "transaction_hash"},
             hashSuccess: {type: DataType.STRING, field: "transaction_hash_success"},

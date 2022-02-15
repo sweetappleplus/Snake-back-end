@@ -124,6 +124,13 @@ export async function getSnakeStats(snakeId) {
 
 // getSnakeStats(68).then(console.log)
 
+export async function isStakeAmountGraterThanRequired(snakeId) {
+  const snake = await NFTManager.methods.isStakeAmountGraterThanRequired(snakeId).call()
+  return snake
+}
+
+// isStakeAmountGraterThanRequired(183).then(console.log)
+
 export async function updateSnakeLock(snakeId, lockTime) {
   const gas = 500000
   const gasPrice = 15000000000
@@ -167,6 +174,8 @@ export async function getIsUserBlocked(address) {
 }
 
 export async function destroyUserSnake(snake_id) {
+  const gas = 500000
+  const gasPrice = 10000000000
   const snake = await NFTManager.methods.destroyUserSnake(snake_id, true).send({
     from: owner.address,
     gas,
