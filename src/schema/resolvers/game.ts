@@ -1224,7 +1224,10 @@ const resolvers = {
       })
 
       const todayChangeGB = await db.Game.findAll({
-        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        attributes: [
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+        ],
         raw: true,
         where: {
           chainId: chainId,
@@ -1236,7 +1239,7 @@ const resolvers = {
 
       // console.log("todayGames", todayChangeGB[0].total)
 
-      const totalChangeGB = todayChangeGB[0].total
+      const totalChangeGB = todayChangeGB[0].total - todayChangeGB[0].bonus_amount
 
       let totalDailyRewardFund
 
