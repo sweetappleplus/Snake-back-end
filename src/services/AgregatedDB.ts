@@ -86,7 +86,7 @@ export const writeRewardToAgregated = async () => {
         }
       }
       if (preyPrice <= 0.2) preyPrice = 0.2
-      if (preyPrice >= 0.72) preyPrice = 0.72
+      if (preyPrice >= 0.61) preyPrice = 0.61
     }
 
     await db.Agregated.update(
