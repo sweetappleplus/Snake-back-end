@@ -46,6 +46,7 @@ const resolvers = {
       const todayGames = await db.Game.findAll({
         attributes: [
           [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "change_gb"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
           [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost_tvl"],
           [Sequelize.fn("SUM", Sequelize.col("score")), "total_score"],
         ],
@@ -62,9 +63,9 @@ const resolvers = {
 
       if (!todayTotalScore) todayTotalScore = 0
 
-      let totalChangeGB = todayGames[0].change_gb
+      let totalChangeGB = todayGames[0].change_gb - todayGames[0].bonus_amount
 
-      if (!totalChangeGB) totalChangeGB = 0
+      if (!totalChangeGB || totalChangeGB < 0) totalChangeGB = 0
 
       let todayLostTvl = todayGames[0].lost_tvl
 
@@ -172,7 +173,10 @@ const resolvers = {
       const preyPrice = data.preyPrice
 
       const todayChangeGB = await db.Game.findAll({
-        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        attributes: [
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+        ],
         raw: true,
         where: {
           chainId: chainId,
@@ -184,7 +188,7 @@ const resolvers = {
 
       // console.log("todayGames", todayChangeGB[0].total)
 
-      const totalChangeGB = todayChangeGB[0].total
+      const totalChangeGB = todayChangeGB[0].total - todayChangeGB[0].bonus_amount
 
       let totalDailyRewardFund
 
@@ -226,7 +230,10 @@ const resolvers = {
       })
 
       const todayChangeGB = await db.Game.findAll({
-        attributes: [[Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"]],
+        attributes: [
+          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"],
+          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+        ],
         raw: true,
         where: {
           chainId: chainId,
@@ -238,9 +245,9 @@ const resolvers = {
 
       // console.log("todayGames", todayChangeGB[0].total)
 
-      let totalChangeGB = todayChangeGB[0].total
+      let totalChangeGB = todayChangeGB[0].total - todayChangeGB[0].bonus_amount
 
-      if (!totalChangeGB) totalChangeGB = 0
+      if (!totalChangeGB || totalChangeGB < 0) totalChangeGB = 0
 
       const dailyRewardFund = data.dailyRewardFund
 
