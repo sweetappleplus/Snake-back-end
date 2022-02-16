@@ -73,6 +73,7 @@ extend type Query {
   checkPreviousUnsavedGames(address: String!, chainId: Int!): [Game]
   gamesQuantityByUserSnake(address: String!, snake_id: String!, chainId: Int!): Game
   gamesQuantityBySnake(snake_id: String!, chainId: Int!): Game
+  getSnakeTVL(snake_id: String!, chainId: Int!): Game
   getTop5Snakes(chainId: Int!, day: String!): [Game]
 }
 
