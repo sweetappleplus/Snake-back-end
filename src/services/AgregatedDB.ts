@@ -90,8 +90,8 @@ export const writeRewardToAgregated = async () => {
     }
 
     await db.Agregated.update(
-      // { dailyRewardFund, preyPrice, previousRemaindRewardFund },
-      { dailyRewardFund, previousRemaindRewardFund },
+      { dailyRewardFund, preyPrice, previousRemaindRewardFund },
+      // { dailyRewardFund, previousRemaindRewardFund },
       {
         where: {
           chainId: chain.chainId,
