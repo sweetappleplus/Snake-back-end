@@ -195,7 +195,7 @@ const resolvers = {
     },
 
     gamesQuantityBySnake: async (parent: any, args: any, ctx: any) => {
-      const { snake_id } = args
+      const { snake_id, chainId } = args
 
       const now = new Date().getTime()
 
@@ -214,6 +214,7 @@ const resolvers = {
       const dailyGames = await db.Game.findAll({
         where: {
           snake_id,
+          chainId,
           start_time: { [Op.gte]: startDay },
         },
       })
@@ -223,12 +224,37 @@ const resolvers = {
       const totalGames = await db.Game.findAll({
         where: {
           snake_id,
+          chainId,
         },
       })
 
       const totalGamesPlayed = totalGames.length
 
       return { snake_id, dailyGamesPlayed, totalGamesPlayed }
+    },
+
+    getSnakeTVL: async (parent: any, args: any, ctx: any) => {
+      const { snake_id, chainId } = args
+
+      const previousGame = await db.Game.findAll({
+        order: [["id", "DESC"]],
+        raw: true,
+        where: {
+          snake_id,
+          chainId,
+        },
+      })
+
+      let tvl
+
+      if (!previousGame[0]) {
+        const stats = await getSnakeStats(snake_id)
+        tvl = stats.StakeAmount / 10 ** 18
+      } else {
+        tvl = previousGame[0].tvl
+      }
+
+      return { tvl }
     },
 
     getTop5Snakes: async (parent: any, args: any, ctx: any) => {
