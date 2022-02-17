@@ -1,7 +1,7 @@
 //@ts-nocheck
 require("dotenv").config()
 import Web3 from "web3"
-import snakesNFTABI from "../const/abi/snakesNFTABI.json"
+import snakesNFTABI from "../../const/abi/snakesNFTABI.json"
 
 const providerUrl = process.env.RPC_RESERVE
 

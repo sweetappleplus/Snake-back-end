@@ -61,7 +61,7 @@ const config: Config = {
     },
   },
   introspection: false,
-  playground: false,
+  playground: !!process.env.PLAYGROUND || false,
 }
 
 const server: ApolloServer = new ApolloServer(config)
