@@ -57,7 +57,7 @@
     "webpack-node-externals": "^3.0.0"
   },
   "scripts": {
-    "start:multy": "nodemon ./src/services/applyMultipleGameResults.ts",
+    "start:multy": "nodemon ./src/services/nftManagerMethods/applyMultipleGameResults.ts",
     "start:balance": "nodemon ./src/services/walletBalance.ts",
     "start:stat": "nodemon ./src/services/agregatedStat.ts",
     "start:snake": "nodemon ./src/services/SnakeStatDB.ts",
