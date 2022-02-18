@@ -1630,7 +1630,7 @@ const resolvers = {
                     win_box = 2
                   }
 
-                  const game_balance = game[0].dataValues.game + change_game_balance
+                  const game_balance = game[0].dataValues.game_balance + change_game_balance
 
                   const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
 
