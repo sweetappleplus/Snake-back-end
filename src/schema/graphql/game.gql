@@ -34,6 +34,7 @@ type Game {
   gameBalanceAmount: String
   dailyGamesPlayed: Int
   totalGamesPlayed: Int
+  extraGames: Int
 
   dailyRewardFund: Float
   preyPrice: Float
