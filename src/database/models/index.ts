@@ -41,10 +41,10 @@ const sequelize = new Sequelize(
     host: process.env.POSTGRES_HOST || "localhost",
     port: 5432,
     dialect: "postgres",
-    // ssl: true,
-    // dialectOptions: {
-    //   ssl: { require: true, rejectUnauthorized: false },
-    // },
+    ssl: true,
+    dialectOptions: {
+      ssl: { require: true, rejectUnauthorized: false },
+    },
     define: {
       freezeTableName: true,
     },
@@ -98,9 +98,9 @@ Object.keys(db).forEach((key) => {
 // sequelize.sync()
 
 sequelize.sync().then(() => {
-  // CronFoodShop()
-  // CronAgregated()
-  // CronNftManagerEvents()
+  CronFoodShop()
+  CronAgregated()
+  CronNftManagerEvents()
 })
 
 db.sequelize = sequelize

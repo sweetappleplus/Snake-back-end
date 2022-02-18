@@ -230,12 +230,7 @@ const resolvers = {
 
       const totalGamesPlayed = totalGames.length
 
-      //TODO: get extra games from artifacts DB
-      let gp5ArtifactsQty = 0
-      let gp10ArtifactsQty = 0
-      const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
-
-      return { snake_id, dailyGamesPlayed, totalGamesPlayed, extraGames }
+      return { snake_id, dailyGamesPlayed, totalGamesPlayed }
     },
 
     getSnakeTVL: async (parent: any, args: any, ctx: any) => {
@@ -593,10 +588,6 @@ const resolvers = {
 
               // const snakeType = stat.Type
 
-              let gp5ArtifactsQty = 0
-              let gp10ArtifactsQty = 0
-              const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
-
               const snake = await db.SnakeShop.findOne({
                 where: {
                   eggId: snake_id,
@@ -651,7 +642,7 @@ const resolvers = {
               const duration = endTime - game[0].dataValues.start_time
 
               if (duration <= sessionTime) {
-                if (dailyGamesPlayed <= gamesQuantityLimit + extraGames) {
+                if (dailyGamesPlayed <= gamesQuantityLimit) {
                   const score = game[0].dataValues.score + 1
 
                   const updateGame = await db.Game.update(
@@ -823,8 +814,6 @@ const resolvers = {
     updateGameOver: async (parent: any, args: any, ctx: any) => {
       const { snake_id, chainId, idUser, address } = args.fields
 
-      let scaleArmor = false
-
       const now = new Date().getTime()
 
       const newDay = new Date().setUTCHours(12, 0, 0, 0)
@@ -936,9 +925,6 @@ const resolvers = {
               // const stats = await getSnakeStats(snake_id)
 
               // const tvl = stats.StakeAmount / 10 ** 18
-              let gp5ArtifactsQty = 0
-              let gp10ArtifactsQty = 0
-              const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
 
               const snake = await db.SnakeShop.findOne({
                 where: {
@@ -997,17 +983,12 @@ const resolvers = {
               const received_score = decryptedScore
 
               if (duration <= sessionTime) {
-                if (dailyGamesPlayed <= gamesQuantityLimit + extraGames) {
+                if (dailyGamesPlayed <= gamesQuantityLimit) {
                   let preyPrice = yesterdayData.preyPrice
 
                   const newSnakesId = process.env.NEW_SNAKE_ID
 
                   if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
-
-                  //TODO: connect artifacts contract count
-                  let burger = false
-
-                  if (burger) preyPrice = preyPrice * 2
 
                   const deaths = game[0].dataValues.death
 
@@ -1023,9 +1004,7 @@ const resolvers = {
 
                   const startTvl = game[0].dataValues.tvl + game[0].dataValues.change_tvl
 
-                  let tvlPercent = startTvl * percent
-
-                  if (scaleArmor) tvlPercent = tvlPercent * 0.5
+                  const tvlPercent = startTvl * percent
 
                   const score = game[0].dataValues.score
 
@@ -1197,10 +1176,6 @@ const resolvers = {
 
               const dailyGamesPlayed = todayGames.length
 
-              let gp5ArtifactsQty = 0
-              let gp10ArtifactsQty = 0
-              const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
-
               const snake = await db.SnakeShop.findOne({
                 where: {
                   eggId: snake_id,
@@ -1259,17 +1234,12 @@ const resolvers = {
               const received_score = decryptedScore
 
               if (duration <= sessionTime) {
-                if (dailyGamesPlayed <= gamesQuantityLimit + extraGames) {
+                if (dailyGamesPlayed <= gamesQuantityLimit) {
                   let preyPrice = yesterdayData.preyPrice
 
                   const newSnakesId = process.env.NEW_SNAKE_ID
 
                   if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
-
-                  //TODO: connect artifacts contract count
-                  let burger = false
-
-                  if (burger) preyPrice = preyPrice * 2
 
                   const deaths = game[0].dataValues.death
 
@@ -1525,10 +1495,6 @@ const resolvers = {
                 },
               })
 
-              let gp5ArtifactsQty = 0
-              let gp10ArtifactsQty = 0
-              const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
-
               const spentTodayBonus = +todayBonusAmount[0].total
 
               const snake = await db.SnakeShop.findOne({
@@ -1589,17 +1555,12 @@ const resolvers = {
               const received_score = decryptedScore
 
               if (duration <= sessionTime) {
-                if (dailyGamesPlayed <= gamesQuantityLimit + extraGames) {
+                if (dailyGamesPlayed <= gamesQuantityLimit) {
                   let preyPrice = yesterdayData.preyPrice
 
                   const newSnakesId = process.env.NEW_SNAKE_ID
 
                   if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
-
-                  //TODO: connect artifacts contract count
-                  let burger = false
-
-                  if (burger) preyPrice = preyPrice * 2
 
                   const score = game[0].dataValues.score
 
