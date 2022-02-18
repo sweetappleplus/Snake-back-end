@@ -1,6 +1,9 @@
 // @ts-nocheck
 import db from "../../database/models"
-import { getUpdateStakeAmountSignData, getUpdateStakeAmountNonceByUser } from "../../services/nftManagerMethods"
+import {
+  getUpdateStakeAmountSignData,
+  getUpdateStakeAmountNonceByUser,
+} from "../../services/nftManagerMethods/nftManagerMethods"
 
 const resolvers = {
   Query: {
