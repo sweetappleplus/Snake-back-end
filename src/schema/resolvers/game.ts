@@ -1260,7 +1260,7 @@ const resolvers = {
 
                   const change_game_balance = score * preyPrice
 
-                  const game_balance = game[0].dataValues.game + change_game_balance
+                  const game_balance = game[0].dataValues.game_balance + change_game_balance
 
                   const change_tvl = game[0].dataValues.change_tvl
 
