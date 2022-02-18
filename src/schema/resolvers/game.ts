@@ -425,12 +425,23 @@ const resolvers = {
                 },
               })
 
+              const todayGames = await db.Game.findAll({
+                order: [["id", "DESC"]],
+                where: {
+                  snake_id,
+                  chainId,
+                  start_time: { [Op.gte]: today },
+                },
+              })
+
+              const dailyGamesPlayed = todayGames.length
+
               let tvl
               let game_balance
 
               // console.log(previousGame[0])
 
-              if (!previousGame[0]) {
+              if (!previousGame[0] || dailyGamesPlayed === 0) {
                 const stats = await getSnakeStats(snake_id)
                 tvl = stats.StakeAmount / 10 ** 18
                 game_balance = stats.GameBalance / 10 ** 18
