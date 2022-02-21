@@ -4,7 +4,6 @@ type Game {
   snake_id: String
   chainId: Int
   score: Float
-  bonus_score: Float
   game_balance: Float
   change_game_balance: Float
   start_time: Date
@@ -34,6 +33,7 @@ type Game {
   gameBalanceAmount: String
   dailyGamesPlayed: Int
   totalGamesPlayed: Int
+  extraGames: Int
 
   dailyRewardFund: Float
   preyPrice: Float
@@ -44,7 +44,6 @@ input GameInput {
   snake_id: String
   chainId: Int
   score: String
-  bonus_score: Float
   game_balance: Float
   change_game_balance: Float
   start_time: Date
