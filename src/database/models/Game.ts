@@ -18,11 +18,11 @@ export default (sequelize: Model) => {
       snake_id: { type: DataType.STRING, field: "snake_id" },
       chainId: { type: DataType.INTEGER, field: "chainId" },
       score: { type: DataType.FLOAT, defaultValue: 0, field: "score" },
-      bonus_score: {
-        type: DataType.FLOAT,
-        defaultValue: 0,
-        field: "bonus_score",
-      },
+      // bonus_score: {
+      //   type: DataType.FLOAT,
+      //   defaultValue: 0,
+      //   field: "bonus_score",
+      // },
       game_balance: { type: DataType.FLOAT, field: "game_balance" },
       change_game_balance: {
         type: DataType.FLOAT,
