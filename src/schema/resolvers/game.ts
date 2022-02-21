@@ -99,8 +99,9 @@ const resolvers = {
           [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost_tvl"],
           [Sequelize.fn("SUM", Sequelize.col("win_box")), "win_box"],
           [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+          "nonce",
         ],
-        group: ["snake_id"],
+        group: ["snake_id", "nonce"],
         raw: true,
         where: {
           address,
@@ -108,6 +109,31 @@ const resolvers = {
           confirmed: 0,
         },
       })
+
+      if (games.length > 0) {
+        const nonce = await getApplyMultipleGameResultsNonces(address)
+
+        const currentContractNonce = +nonce
+
+        const dbNonce = games[0].nonce
+
+        console.log("lastGameNonce from DB ", dbNonce, " from contract ", currentContractNonce)
+
+        if (dbNonce !== currentContractNonce) {
+          await db.Game.update(
+            { confirmed: 1 },
+            {
+              where: {
+                address,
+                chainId,
+                confirmed: 0,
+              },
+            }
+          )
+
+          return []
+        }
+      }
 
       return games
     },
@@ -1813,48 +1839,48 @@ const resolvers = {
           })
 
           if (games.length > 0) {
-            const nonce = await getApplyMultipleGameResultsNonces(address)
+            // const nonce = await getApplyMultipleGameResultsNonces(address)
 
-            const currentContractNonce = +nonce
+            // const currentContractNonce = +nonce
 
             const dbNonce = games[0].nonce
 
-            console.log("lastGameNonce from DB ", dbNonce, " from contract ", currentContractNonce)
+            // console.log("lastGameNonce from DB ", dbNonce, " from contract ", currentContractNonce)
 
-            if (dbNonce === currentContractNonce) {
-              const snakeIds = games.map((el) => el.snake_id)
+            // if (dbNonce === currentContractNonce) {
+            const snakeIds = games.map((el) => el.snake_id)
 
-              const stakeAmounts = games.map((el) => "0x" + (el.lost_tvl * 10 ** 18).toString(16))
+            const stakeAmounts = games.map((el) => "0x" + (el.lost_tvl * 10 ** 18).toString(16))
 
-              const gameBalances = games.map((el) => "0x" + (el.sum_change_gb * 10 ** 18).toString(16))
+            const gameBalances = games.map((el) => "0x" + (el.sum_change_gb * 10 ** 18).toString(16))
 
-              const signData = await getSignDataMultipleGameResults(
-                address,
-                snakeIds,
-                stakeAmounts,
-                gameBalances,
-                dbNonce
-              )
+            const signData = await getSignDataMultipleGameResults(
+              address,
+              snakeIds,
+              stakeAmounts,
+              gameBalances,
+              dbNonce
+            )
 
-              const r = signData.r
-              const s = signData.s
-              const v = signData.v
+            const r = signData.r
+            const s = signData.s
+            const v = signData.v
 
-              return { snakeIds, stakeAmounts, gameBalances, r, s, v }
-            } else {
-              await db.Game.update(
-                { confirmed: 1 },
-                {
-                  where: {
-                    address,
-                    chainId,
-                    confirmed: 0,
-                  },
-                }
-              )
-            }
+            return { snakeIds, stakeAmounts, gameBalances, r, s, v }
+            // } else {
+            //   await db.Game.update(
+            //     { confirmed: 1 },
+            //     {
+            //       where: {
+            //         address,
+            //         chainId,
+            //         confirmed: 0,
+            //       },
+            //     }
+            //   )
+            // }
 
-            return new Error("There are no unsaved games")
+            // return new Error("There are no unsaved games")
           }
 
           return new Error("There are no unsaved games")
