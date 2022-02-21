@@ -99,8 +99,9 @@ const resolvers = {
           [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost_tvl"],
           [Sequelize.fn("SUM", Sequelize.col("win_box")), "win_box"],
           [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+          "nonce",
         ],
-        group: ["snake_id"],
+        group: ["snake_id", "nonce"],
         raw: true,
         where: {
           address,
@@ -108,6 +109,29 @@ const resolvers = {
           confirmed: 0,
         },
       })
+
+      if (games.length > 0) {
+        const nonce = await getApplyMultipleGameResultsNonces(address)
+
+        const currentContractNonce = +nonce
+
+        const dbNonce = games[0].nonce
+
+        if (dbNonce !== currentContractNonce) {
+          await db.Game.update(
+            { confirmed: 1 },
+            {
+              where: {
+                address,
+                chainId,
+                confirmed: 0,
+              },
+            }
+          )
+
+          return []
+        }
+      }
 
       return games
     },
@@ -1813,7 +1837,7 @@ const resolvers = {
           })
 
           if (games.length > 0) {
-            const nonce = games[0].nonce
+            const dbNonce = games[0].nonce
 
             const snakeIds = games.map((el) => el.snake_id)
 
@@ -1821,7 +1845,13 @@ const resolvers = {
 
             const gameBalances = games.map((el) => "0x" + (el.sum_change_gb * 10 ** 18).toString(16))
 
-            const signData = await getSignDataMultipleGameResults(address, snakeIds, stakeAmounts, gameBalances, nonce)
+            const signData = await getSignDataMultipleGameResults(
+              address,
+              snakeIds,
+              stakeAmounts,
+              gameBalances,
+              dbNonce
+            )
 
             const r = signData.r
             const s = signData.s
