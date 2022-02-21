@@ -117,8 +117,6 @@ const resolvers = {
 
         const dbNonce = games[0].nonce
 
-        console.log("lastGameNonce from DB ", dbNonce, " from contract ", currentContractNonce)
-
         if (dbNonce !== currentContractNonce) {
           await db.Game.update(
             { confirmed: 1 },
@@ -1839,15 +1837,8 @@ const resolvers = {
           })
 
           if (games.length > 0) {
-            // const nonce = await getApplyMultipleGameResultsNonces(address)
-
-            // const currentContractNonce = +nonce
-
             const dbNonce = games[0].nonce
 
-            // console.log("lastGameNonce from DB ", dbNonce, " from contract ", currentContractNonce)
-
-            // if (dbNonce === currentContractNonce) {
             const snakeIds = games.map((el) => el.snake_id)
 
             const stakeAmounts = games.map((el) => "0x" + (el.lost_tvl * 10 ** 18).toString(16))
@@ -1867,20 +1858,6 @@ const resolvers = {
             const v = signData.v
 
             return { snakeIds, stakeAmounts, gameBalances, r, s, v }
-            // } else {
-            //   await db.Game.update(
-            //     { confirmed: 1 },
-            //     {
-            //       where: {
-            //         address,
-            //         chainId,
-            //         confirmed: 0,
-            //       },
-            //     }
-            //   )
-            // }
-
-            // return new Error("There are no unsaved games")
           }
 
           return new Error("There are no unsaved games")
