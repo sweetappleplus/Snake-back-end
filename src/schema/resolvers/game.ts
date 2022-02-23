@@ -656,7 +656,7 @@ const resolvers = {
                   gamesQuantityLimit = 10
                   break
                 case 5:
-                  nominalTvl = 495
+                  nominalTvl = 2200
                   sessionTime = 600000 * 1.2
                   gamesQuantityLimit = 3
                   break
@@ -999,7 +999,7 @@ const resolvers = {
                   gamesQuantityLimit = 10
                   break
                 case 5:
-                  nominalTvl = 495
+                  nominalTvl = 2200
                   sessionTime = 600000 * 1.2
                   gamesQuantityLimit = 3
                   break
@@ -1260,7 +1260,7 @@ const resolvers = {
                   gamesQuantityLimit = 10
                   break
                 case 5:
-                  nominalTvl = 495
+                  nominalTvl = 2200
                   sessionTime = 600000 * 1.2
                   gamesQuantityLimit = 3
                   break
@@ -1590,7 +1590,7 @@ const resolvers = {
                   gamesQuantityLimit = 10
                   break
                 case 5:
-                  nominalTvl = 495
+                  nominalTvl = 2200
                   sessionTime = 600000 * 1.2
                   gamesQuantityLimit = 3
                   break
