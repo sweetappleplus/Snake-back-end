@@ -1,6 +1,6 @@
 //@ts-nocheck
 import db from "../database/models"
-import { formatedSnakeShopData } from "../utils/FormatedData"
+import { formatedSnakeShopData, formatedSnakeShopAirdrop } from "../utils/FormatedData"
 import { destroySnakeMessage, deadSnakeMessage, hatchSnakeMessage, buyEggMessage } from "./telegramBot"
 let startFromBlock
 let count = 0
@@ -82,6 +82,16 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
 
             if (chainId === 56) buyEggMessage(eggId, typeId, chainId, purchaseAmount, purchaseTime)
           })
+          db.SnakeShop.bulkCreate(arr, { ignoreDuplicates: true })
+        } else {
+          console.log("Object is empty")
+        }
+        break
+
+      case "snakeShopAirdropTest":
+      case "snakeShopAirdropMain":
+        if (temp.length !== 0) {
+          let arr = formatedSnakeShopAirdrop(temp)
           db.SnakeShop.bulkCreate(arr, { ignoreDuplicates: true })
         } else {
           console.log("Object is empty")

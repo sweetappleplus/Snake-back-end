@@ -31,4 +31,20 @@ export const snakeShopContracts = [
     event: "BuyEgg",
     startBlock: 13082238,
   },
+  {
+    BSC_TEST,
+    chainId: 97,
+    snakeShopContractTest,
+    contractTitle: "snakeShopAirdropTest",
+    event: "AirdropEgg",
+    startBlock: 15360913,
+  },
+  {
+    BSC_MAIN,
+    chainId: 56,
+    snakeShopContractMain,
+    contractTitle: "snakeShopAirdropMain",
+    event: "AirdropEgg",
+    startBlock: 15360913,
+  },
 ]
