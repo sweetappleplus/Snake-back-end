@@ -16,3 +16,19 @@ export const formatedSnakeShopData = (res) => {
   })
   return formattedObject
 }
+
+export const formatedSnakeShopAirdrop = (res) => {
+  let formattedObject = res.map((e) => {
+    return {
+      id: `${e.transactionHash}-${e.blockNumber}`,
+      blockNumber: e.blockNumber,
+      transactionHash: e.transactionHash,
+      buyer: e.returnValues.receiver,
+      eggId: e.returnValues.eggId,
+      typeId: e.returnValues.typeId,
+      purchaseTime: e.returnValues.airdropTime * 1000,
+      chainId: e.chainId,
+    }
+  })
+  return formattedObject
+}
