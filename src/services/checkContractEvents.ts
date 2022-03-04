@@ -92,7 +92,10 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
       case "snakeShopAirdropMain":
         if (temp.length !== 0) {
           let arr = formatedSnakeShopAirdrop(temp)
-          db.SnakeShop.bulkCreate(arr, { ignoreDuplicates: true })
+          for (let i = 0; i <= arr.length; i += 999) {
+            let array = arr.slice(i, i + 999)
+            db.SnakeShop.bulkCreate(array, { ignoreDuplicates: true })
+          }
         } else {
           console.log("Object is empty")
         }

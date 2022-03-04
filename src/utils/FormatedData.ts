@@ -2,7 +2,7 @@
 export const formatedSnakeShopData = (res) => {
   let formattedObject = res.map((e) => {
     return {
-      id: `${e.transactionHash}-${e.blockNumber}`,
+      id: `${e.transactionHash}-${e.blockNumber}-${e.returnValues.eggId}`,
       blockNumber: e.blockNumber,
       transactionHash: e.transactionHash,
       buyer: e.returnValues.buyer,
@@ -20,7 +20,7 @@ export const formatedSnakeShopData = (res) => {
 export const formatedSnakeShopAirdrop = (res) => {
   let formattedObject = res.map((e) => {
     return {
-      id: `${e.transactionHash}-${e.blockNumber}`,
+      id: `${e.transactionHash}-${e.blockNumber}-${e.returnValues.eggId}`,
       blockNumber: e.blockNumber,
       transactionHash: e.transactionHash,
       buyer: e.returnValues.receiver,
