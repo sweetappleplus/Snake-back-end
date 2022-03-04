@@ -96,6 +96,7 @@ export const checkContractEvents = async (network, chainId, contract, contractTi
             let array = arr.slice(i, i + 999)
             db.SnakeShop.bulkCreate(array, { ignoreDuplicates: true })
           }
+
         } else {
           console.log("Object is empty")
         }
