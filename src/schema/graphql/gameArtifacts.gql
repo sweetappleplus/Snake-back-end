@@ -1,0 +1,25 @@
+type GameArtifact {
+  id: String
+  block_number: Int
+  transaction_hash: String
+  snake_id: String
+  artifact_id: String
+  name: String
+  amount: Float
+  applying_time: Date
+  event: String
+  chainId: Int
+
+  pixelFreeze: Boolean
+  bombardo: Boolean
+  scaleArmor: Boolean
+  speedBuff: Boolean
+  speedNoober: Boolean
+  burger: Boolean
+  spasm: Boolean
+  sniper: Boolean
+}
+
+extend type Query {
+  getArtifacts(snake_id: String!, idUser: Int!, chainId: Int!): GameArtifact
+}

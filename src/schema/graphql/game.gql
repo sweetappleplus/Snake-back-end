@@ -25,6 +25,9 @@ type Game {
   stakeAmounts: [String]
   gameBalances: [String]
 
+  increase: [Boolean]
+  toWallet: [Boolean]
+
   r: String
   s: String
   v: Int

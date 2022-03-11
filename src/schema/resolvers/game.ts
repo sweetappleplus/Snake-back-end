@@ -254,9 +254,34 @@ const resolvers = {
 
       const totalGamesPlayed = totalGames.length
 
-      //TODO: get extra games from artifacts DB
-      let gp5ArtifactsQty = 0
-      let gp10ArtifactsQty = 0
+      const gp5 = await db.GameArtifact.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+        raw: true,
+        where: {
+          chainId,
+          snake_id,
+          artifact_id: 17,
+          applying_time: {
+            [Op.gte]: startDay,
+          },
+        },
+      })
+
+      const gp10 = await db.GameArtifact.findAll({
+        attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+        raw: true,
+        where: {
+          chainId,
+          snake_id,
+          artifact_id: 18,
+          applying_time: {
+            [Op.gte]: startDay,
+          },
+        },
+      })
+
+      let gp5ArtifactsQty = +gp5[0].quantity
+      let gp10ArtifactsQty = +gp10[0].quantity
       const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
 
       return { snake_id, dailyGamesPlayed, totalGamesPlayed, extraGames }
@@ -613,12 +638,34 @@ const resolvers = {
 
               const dailyGamesPlayed = todayGames.length
 
-              // const stat = await getSnakeStats(snake_id)
+              const gp5 = await db.GameArtifact.findAll({
+                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+                raw: true,
+                where: {
+                  chainId,
+                  snake_id,
+                  artifact_id: 17,
+                  applying_time: {
+                    [Op.gte]: today,
+                  },
+                },
+              })
 
-              // const snakeType = stat.Type
+              const gp10 = await db.GameArtifact.findAll({
+                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+                raw: true,
+                where: {
+                  chainId,
+                  snake_id,
+                  artifact_id: 18,
+                  applying_time: {
+                    [Op.gte]: today,
+                  },
+                },
+              })
 
-              let gp5ArtifactsQty = 0
-              let gp10ArtifactsQty = 0
+              let gp5ArtifactsQty = +gp5[0].quantity
+              let gp10ArtifactsQty = +gp10[0].quantity
               const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
 
               const snake = await db.SnakeShop.findOne({
@@ -847,8 +894,6 @@ const resolvers = {
     updateGameOver: async (parent: any, args: any, ctx: any) => {
       const { snake_id, chainId, idUser, address } = args.fields
 
-      let scaleArmor = false
-
       const now = new Date().getTime()
 
       const newDay = new Date().setUTCHours(12, 0, 0, 0)
@@ -957,11 +1002,34 @@ const resolvers = {
 
               const dailyGamesPlayed = todayGames.length
 
-              // const stats = await getSnakeStats(snake_id)
+              const gp5 = await db.GameArtifact.findAll({
+                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+                raw: true,
+                where: {
+                  chainId,
+                  snake_id,
+                  artifact_id: 17,
+                  applying_time: {
+                    [Op.gte]: today,
+                  },
+                },
+              })
 
-              // const tvl = stats.StakeAmount / 10 ** 18
-              let gp5ArtifactsQty = 0
-              let gp10ArtifactsQty = 0
+              const gp10 = await db.GameArtifact.findAll({
+                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+                raw: true,
+                where: {
+                  chainId,
+                  snake_id,
+                  artifact_id: 18,
+                  applying_time: {
+                    [Op.gte]: today,
+                  },
+                },
+              })
+
+              let gp5ArtifactsQty = +gp5[0].quantity
+              let gp10ArtifactsQty = +gp10[0].quantity
               const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
 
               const snake = await db.SnakeShop.findOne({
@@ -1028,10 +1096,19 @@ const resolvers = {
 
                   if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
-                  //TODO: connect artifacts contract count
-                  let burger = false
+                  const burger = await db.GameArtifact.findAll({
+                    raw: true,
+                    where: {
+                      chainId,
+                      snake_id,
+                      artifact_id: 16,
+                      applying_time: {
+                        [Op.gte]: today,
+                      },
+                    },
+                  })
 
-                  if (burger) preyPrice = preyPrice * 2
+                  if (burger !== null) preyPrice = preyPrice * 2
 
                   const deaths = game[0].dataValues.death
 
@@ -1049,7 +1126,19 @@ const resolvers = {
 
                   let tvlPercent = startTvl * percent
 
-                  if (scaleArmor) tvlPercent = tvlPercent * 0.5
+                  const scaleArmor = await db.GameArtifact.findAll({
+                    raw: true,
+                    where: {
+                      chainId,
+                      snake_id,
+                      artifact_id: 13,
+                      applying_time: {
+                        [Op.gte]: today,
+                      },
+                    },
+                  })
+
+                  if (scaleArmor !== null) tvlPercent = tvlPercent * 0.5
 
                   const score = game[0].dataValues.score
 
@@ -1150,8 +1239,6 @@ const resolvers = {
         },
       })
 
-      // console.log("todayGames", todayChangeGB[0].total)
-
       const totalChangeGB = todayChangeGB[0].total - todayChangeGB[0].bonus_amount
 
       let totalDailyRewardFund
@@ -1221,8 +1308,34 @@ const resolvers = {
 
               const dailyGamesPlayed = todayGames.length
 
-              let gp5ArtifactsQty = 0
-              let gp10ArtifactsQty = 0
+              const gp5 = await db.GameArtifact.findAll({
+                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+                raw: true,
+                where: {
+                  chainId,
+                  snake_id,
+                  artifact_id: 17,
+                  applying_time: {
+                    [Op.gte]: today,
+                  },
+                },
+              })
+
+              const gp10 = await db.GameArtifact.findAll({
+                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+                raw: true,
+                where: {
+                  chainId,
+                  snake_id,
+                  artifact_id: 18,
+                  applying_time: {
+                    [Op.gte]: today,
+                  },
+                },
+              })
+
+              let gp5ArtifactsQty = +gp5[0].quantity
+              let gp10ArtifactsQty = +gp10[0].quantity
               const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
 
               const snake = await db.SnakeShop.findOne({
@@ -1290,10 +1403,19 @@ const resolvers = {
 
                   if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
-                  //TODO: connect artifacts contract count
-                  let burger = false
+                  const burger = await db.GameArtifact.findAll({
+                    raw: true,
+                    where: {
+                      chainId,
+                      snake_id,
+                      artifact_id: 16,
+                      applying_time: {
+                        [Op.gte]: today,
+                      },
+                    },
+                  })
 
-                  if (burger) preyPrice = preyPrice * 2
+                  if (burger !== null) preyPrice = preyPrice * 2
 
                   const deaths = game[0].dataValues.death
 
@@ -1549,8 +1671,34 @@ const resolvers = {
                 },
               })
 
-              let gp5ArtifactsQty = 0
-              let gp10ArtifactsQty = 0
+              const gp5 = await db.GameArtifact.findAll({
+                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+                raw: true,
+                where: {
+                  chainId,
+                  snake_id,
+                  artifact_id: 17,
+                  applying_time: {
+                    [Op.gte]: today,
+                  },
+                },
+              })
+
+              const gp10 = await db.GameArtifact.findAll({
+                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+                raw: true,
+                where: {
+                  chainId,
+                  snake_id,
+                  artifact_id: 18,
+                  applying_time: {
+                    [Op.gte]: today,
+                  },
+                },
+              })
+
+              let gp5ArtifactsQty = +gp5[0].quantity
+              let gp10ArtifactsQty = +gp10[0].quantity
               const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
 
               const spentTodayBonus = +todayBonusAmount[0].total
@@ -1620,10 +1768,19 @@ const resolvers = {
 
                   if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
-                  //TODO: connect artifacts contract count
-                  let burger = false
+                  const burger = await db.GameArtifact.findAll({
+                    raw: true,
+                    where: {
+                      chainId,
+                      snake_id,
+                      artifact_id: 16,
+                      applying_time: {
+                        [Op.gte]: today,
+                      },
+                    },
+                  })
 
-                  if (burger) preyPrice = preyPrice * 2
+                  if (burger !== null) preyPrice = preyPrice * 2
 
                   const score = game[0].dataValues.score
 
@@ -1825,6 +1982,7 @@ const resolvers = {
               "snake_id",
               [Sequelize.fn("SUM", Sequelize.col("change_tvl")), "lost_tvl"],
               [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "sum_change_gb"],
+              [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
               "nonce",
             ],
             group: ["snake_id", "nonce"],
@@ -1836,20 +1994,86 @@ const resolvers = {
             },
           })
 
+          const now = new Date().getTime()
+
+          const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+          const dif = newDay - now
+
+          let today
+
+          if (dif < 0) {
+            today = newDay
+          } else {
+            today = newDay - 86400000
+          }
+
           if (games.length > 0) {
             const dbNonce = games[0].nonce
 
             const snakeIds = games.map((el) => el.snake_id)
 
-            const stakeAmounts = games.map((el) => "0x" + (el.lost_tvl * 10 ** 18).toString(16))
+            let stakeAmounts = []
 
-            const gameBalances = games.map((el) => "0x" + (el.sum_change_gb * 10 ** 18).toString(16))
+            let gameBalances = []
+
+            let increase = []
+
+            let toWallet = []
+
+            for (let el of games) {
+              const mana = await db.GameArtifact.findOne({
+                attributes: ["name"],
+                raw: true,
+                where: {
+                  chainId,
+                  snake_id: el.snake_id,
+                  artifact_id: 20,
+                  applying_time: {
+                    [Op.gte]: today,
+                  },
+                },
+              })
+
+              const joker = await db.GameArtifact.findOne({
+                attributes: ["name"],
+                raw: true,
+                where: {
+                  chainId,
+                  snake_id: el.snake_id,
+                  artifact_id: 22,
+                  applying_time: {
+                    [Op.gte]: today,
+                  },
+                },
+              })
+
+              if (joker !== null) {
+                stakeAmounts.push("0x" + (el.lost_tvl * 10 ** 18).toString(16))
+                gameBalances.push("0x" + (el.sum_change_gb * 10 ** 18).toString(16))
+                increase.push(false)
+                toWallet.push(true)
+              } else if (mana !== null) {
+                let tvl = el.sum_change_gb - el.bonus_amount - el.lost_tvl
+                increase.push(tvl > 0)
+                stakeAmounts.push("0x" + (Math.abs(tvl) * 10 ** 18).toString(16))
+                gameBalances.push("0x" + (el.bonus_amount * 10 ** 18).toString(16))
+                toWallet.push(false)
+              } else {
+                stakeAmounts.push("0x" + (el.lost_tvl * 10 ** 18).toString(16))
+                gameBalances.push("0x" + (el.sum_change_gb * 10 ** 18).toString(16))
+                increase.push(false)
+                toWallet.push(false)
+              }
+            }
 
             const signData = await getSignDataMultipleGameResults(
               address,
               snakeIds,
               stakeAmounts,
               gameBalances,
+              increase,
+              toWallet,
               dbNonce
             )
 
@@ -1857,7 +2081,7 @@ const resolvers = {
             const s = signData.s
             const v = signData.v
 
-            return { snakeIds, stakeAmounts, gameBalances, r, s, v }
+            return { snakeIds, stakeAmounts, gameBalances, increase, toWallet, r, s, v }
           }
 
           return new Error("There are no unsaved games")
