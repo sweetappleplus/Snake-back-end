@@ -1,0 +1,169 @@
+//@ts-nocheck
+require("dotenv").config()
+import { Sequelize, Op } from "sequelize"
+import db from "../../database/models"
+
+const resolvers = {
+  Query: {
+    getArtifacts: async (parent: any, args: any, ctx: any) => {
+      const { snake_id, chainId, idUser } = args
+
+      if (idUser == null) {
+        return new Error("Sign message in wallet")
+      } else {
+        const isCheckedUser = await isCheckUser(ctx.req.headers.authorization, idUser)
+
+        if (!isCheckedUser) {
+          return new Error("Not authenticated")
+        } else {
+          const now = new Date().getTime()
+
+          const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+          const dif = newDay - now
+
+          let today
+
+          if (dif < 0) {
+            today = newDay
+          } else {
+            today = newDay - 86400000
+          }
+
+          let pixelFreeze = false
+          let bombardo = false
+          let scaleArmor = false
+          let speedBuff = false
+          let speedNoober = false
+          let burger = false
+          let spasm = false
+          let sniper = false
+
+          const pixelFreezeArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 11,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (pixelFreezeArt !== null) pixelFreeze = true
+
+          const bombardoArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 12,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (bombardoArt !== null) bombardo = true
+
+          const scaleArmorArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 13,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (scaleArmorArt !== null) scaleArmor = true
+
+          const speedBuffArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 14,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (speedBuffArt !== null) speedBuff = true
+
+          const speedNooberArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 15,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (speedNooberArt !== null) speedNoober = true
+
+          const burgerArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 16,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (burgerArt !== null) burger = true
+
+          const spasmArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 19,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (spasmArt !== null) spasm = true
+
+          const sniperArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 23,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (sniperArt !== null) sniper = true
+
+          return { pixelFreeze, bombardo, scaleArmor, speedBuff, speedNoober, burger, spasm, sniper }
+        }
+      }
+    },
+  },
+}
+
+export default resolvers

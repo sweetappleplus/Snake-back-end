@@ -19,6 +19,7 @@ import getArtifactStats from "./getArtifactStats.gql"
 import getGlobalArtifactStats from "./getGlobalArtifactStats.gql"
 import newActivationCodes from "./newActivationCodes.gql"
 // import shadowSnakeCodes from "./shadowSnakeCodes.gql"
+import gameArtifacts from "./gameArtifacts.gql"
 
 export const typeDefs = [
   schema,
@@ -42,4 +43,5 @@ export const typeDefs = [
   // artifactEvent,
   getArtifactStats,
   getGlobalArtifactStats,
+  gameArtifacts,
 ]
