@@ -37,7 +37,15 @@ export async function getApplyMultipleGameResultsNonces(sender) {
   return await NFTManager.methods.applyMultipleGameResultsNonces(sender).call()
 }
 
-export async function getSignDataMultipleGameResults(sender, snakeIds, stakeAmounts, gameBalances, nonce) {
+export async function getSignDataMultipleGameResults(
+  sender,
+  snakeIds,
+  stakeAmounts,
+  gameBalances,
+  increase,
+  toWallet,
+  nonce
+) {
   const chainId = await web3.eth.net.getId()
   // const nonce = await NFTManager.methods.applyGameResultsNonces(sender).call()
   const EIP712Domain = [
@@ -58,6 +66,8 @@ export async function getSignDataMultipleGameResults(sender, snakeIds, stakeAmou
     { name: "snakeIds", type: "uint[]" },
     { name: "stakeAmounts", type: "uint[]" },
     { name: "gameBalances", type: "uint[]" },
+    { name: "increase", type: "bool[]" },
+    { name: "toWallet", type: "bool[]" },
     { name: "sender", type: "address" },
     { name: "nonce", type: "uint256" },
     { name: "deadline", type: "uint256" },
@@ -67,6 +77,8 @@ export async function getSignDataMultipleGameResults(sender, snakeIds, stakeAmou
     snakeIds,
     stakeAmounts,
     gameBalances,
+    increase,
+    toWallet,
     sender,
     nonce,
     deadline: "2000000000",
@@ -103,12 +115,14 @@ export async function getSignDataMultipleGameResults(sender, snakeIds, stakeAmou
   }
 }
 
-async function callBySignMultipleGames(address, snakeIds, TVLs, gameBalances, v, r, s) {
+async function callBySignMultipleGames(address, snakeIds, TVLs, gameBalances, increase, toWallet, v, r, s) {
   const chainId = await web3.eth.net.getId()
   const tx = await NFTManager.methods.applyMultipleGameResultsBySign(
     snakeIds,
     TVLs,
     gameBalances,
+    increase,
+    toWallet,
     "2000000000" /*deadline*/,
     v,
     r,
@@ -139,14 +153,18 @@ async function callBySignMultipleGames(address, snakeIds, TVLs, gameBalances, v,
 //     "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
 //     ["45", "184"],
 //     ["10000000000000000000", "10000000000000000000"],
-//     ["10000000000000000000", "10000000000000000000"],
+//     ["30000000000000000000", "10000000000000000000"],
+//     [false, false],
+//     [true, false],
 //     nonce
 //   ).then((res) =>
 //     callBySignMultipleGames(
 //       "0x85b4Ce35C2e36aC6405455A3D3Ae947972864f66",
 //       ["45", "184"],
 //       ["10000000000000000000", "10000000000000000000"],
-//       ["10000000000000000000", "10000000000000000000"],
+//       ["30000000000000000000", "10000000000000000000"],
+//       [false, false],
+//       [true, false],
 //       res.v,
 //       res.r,
 //       res.s
