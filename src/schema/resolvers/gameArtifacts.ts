@@ -2,6 +2,7 @@
 require("dotenv").config()
 import { Sequelize, Op } from "sequelize"
 import db from "../../database/models"
+import { isCheckUser } from "../../utils/checkIsUser"
 
 const resolvers = {
   Query: {
