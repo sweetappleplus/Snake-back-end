@@ -1,5 +1,5 @@
 // @ts-nocheck
-import {Op} from "sequelize"
+import { Op } from "sequelize"
 import db from "../../database/models"
 import { GetUserArtifacts } from "../../contracts/checkUserArtifacts"
 
@@ -216,74 +216,69 @@ const resolvers = {
       return stats
     },
 
-        getArtifactAppliedToSnake: async (parents: any, args: any, ctx: any) => {
+    getArtifactAppliedToSnake: async (parents: any, args: any, ctx: any) => {
+      console.log(args.id, "ID")
+      const res = []
 
+      const appliedArtifacts = await db.ArtifactEvent.findAll({
+        where: {
+          snakeId: args.id.toString(),
+        },
+      })
 
-            console.log(args.id, "ID");
-            const res = [];
+      const actions = {
+        ApplyMysteryBoxArtifact: {
+          action: "Apply",
+          name: "MysteryBox",
+        },
+        ApplyDiamondArtifact: {
+          action: "Apply",
+          name: "Diamond",
+        },
+        ApplyBombArtifact: {
+          action: "Apply",
+          name: "Bomb",
+        },
+        ApplyMouseArtifact: {
+          action: "Apply",
+          name: "Mouse",
+        },
+        ApplyShadowSnakeArtifact: {
+          action: "Apply",
+          name: "ShadowSnake",
+        },
+        ApplyTrophyArtifact: {
+          action: "Apply",
+          name: "Trophy",
+        },
+        ApplyRainbowUnicornArtifact: {
+          action: "Apply",
+          name: "RainbowUnicorn",
+        },
+        ApplySnakeHunterArtifact: {
+          action: "Apply",
+          name: "SnakeHunter",
+        },
+        ApplySnakeCharmerArtifact: {
+          action: "Apply",
+          name: "SnakeCharmer",
+        },
+        ApplySnakeTimeArtifact: {
+          action: "Apply",
+          name: "SnakeTime",
+        },
+      }
 
-            const appliedArtifacts = await db.ArtifactEvent.findAll({
-                where: {
-                    snakeId: args.id.toString()
-                }
-            })
+      for (let i: number = 0; i < appliedArtifacts.length; i++) {
+        res.push({
+          name: actions[appliedArtifacts[i].dataValues.event].name,
+          applyingTime: appliedArtifacts[i].dataValues.applyingTime,
+        })
+      }
 
-            const actions = {
-                'ApplyMysteryBoxArtifact': {
-                    action: 'Apply',
-                    name: 'MysteryBox'
-                },
-                'ApplyDiamondArtifact': {
-                    action: 'Apply',
-                    name: 'Diamond'
-                },
-                'ApplyBombArtifact': {
-                    action: 'Apply',
-                    name: 'Bomb'
-                },
-                'ApplyMouseArtifact': {
-                    action: 'Apply',
-                    name: 'Mouse'
-                },
-                'ApplyShadowSnakeArtifact': {
-                    action: 'Apply',
-                    name: 'ShadowSnake'
-                },
-                'ApplyTrophyArtifact': {
-                    action: 'Apply',
-                    name: 'Trophy'
-                },
-                'ApplyRainbowUnicornArtifact': {
-                    action: 'Apply',
-                    name: 'RainbowUnicorn'
-                },
-                'ApplySnakeHunterArtifact': {
-                    action: 'Apply',
-                    name: 'SnakeHunter'
-                },
-                'ApplySnakeCharmerArtifact': {
-                    action: 'Apply',
-                    name: 'SnakeCharmer'
-                },
-                'ApplySnakeTimeArtifact': {
-                    action: 'Apply',
-                    name: 'SnakeTime'
-                },
-            }
-
-            for (let i: number = 0; i < appliedArtifacts.length; i++) {
-                res.push({
-                    name: actions[appliedArtifacts[i].dataValues.event].name,
-                    applyingTime: appliedArtifacts[i].dataValues.applyingTime
-                })
-            }
-
-
-
-
-            return res;
-        }
-    }
+      return res
+    },
+  },
 }
 
 export default resolvers
