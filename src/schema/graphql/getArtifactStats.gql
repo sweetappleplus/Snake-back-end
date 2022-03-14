@@ -7,6 +7,12 @@ type ArtifactStats {
   transactionHash: String
 }
 
+type ArtifactsApplied {
+  name: String
+  applyingTime: String
+}
+
 extend type Query {
   getArtifactStats(user: String): [ArtifactStats] @auth(requires: UNKNOWN)
+  getArtifactAppliedToSnake(id: Int!): [ArtifactsApplied] @auth(requires: UNKNOWN)
 }
