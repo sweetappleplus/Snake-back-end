@@ -8,5 +8,5 @@ type ArtifactStats {
 }
 
 extend type Query {
-  getArtifactStats(user: String): [ArtifactStats] @auth(requires: UNKNOWN)
+  getArtifactStats(user: String!, chainId: Int!): [ArtifactStats] @auth(requires: UNKNOWN)
 }
