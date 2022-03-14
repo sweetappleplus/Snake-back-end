@@ -46,7 +46,7 @@ const resolvers = {
                 name: elem.name,
                 action: "Apply",
                 snakeId: elem.snake_id,
-                amount: elem.amount,
+                amount: elem.amount !== 0 ? elem.amount.toFixed(2) : 1,
               }
             })
           )
