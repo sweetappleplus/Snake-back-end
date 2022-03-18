@@ -98,10 +98,9 @@ Object.keys(db).forEach((key) => {
 // sequelize.sync()
 
 sequelize.sync().then(() => {
-  fillSnakeShopAirdrop()
-  // CronFoodShop()
-  // CronAgregated()
-  // CronNftManagerEvents()
+  CronFoodShop()
+  CronAgregated()
+  CronNftManagerEvents()
 })
 
 db.sequelize = sequelize
