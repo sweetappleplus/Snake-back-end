@@ -24,7 +24,7 @@ import NewActivationCodes from "./NewActivationCodes"
 import ShadowSnakeCodes from "./ShadowSnakeCodes"
 
 import { CronFoodShop, CronAgregated, CronNftManagerEvents } from "../../services/cron"
-import { fillBloggersTable, fillSystemTables } from "../../services/fillSystemTables"
+import { fillBloggersTable, fillSystemTables, fillSnakeShopAirdrop } from "../../services/fillSystemTables"
 import { activationNewCodesGeneration } from "../../services/activationNewCodesGeneration"
 import { shadowSnakeCodesGeneration } from "../../services/shadowSnakeCodesGeneration"
 import { writeSnakeDB } from "../../services/SnakeStatDB"
@@ -98,9 +98,10 @@ Object.keys(db).forEach((key) => {
 // sequelize.sync()
 
 sequelize.sync().then(() => {
-  CronFoodShop()
-  CronAgregated()
-  CronNftManagerEvents()
+  fillSnakeShopAirdrop()
+  // CronFoodShop()
+  // CronAgregated()
+  // CronNftManagerEvents()
 })
 
 db.sequelize = sequelize

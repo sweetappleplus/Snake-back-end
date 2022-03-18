@@ -56,3 +56,31 @@ export const fillSystemTables = async () => {
 
   await db.Chain.bulkCreate(chains, { ignoreDuplicates: true })
 }
+
+export const fillSnakeShopAirdrop = async () => {
+  //14619-14667, 14669-14706, 14708-14807, 15008-15106, 20712-20760, 22401-22599, 22601-22619
+
+  const snakeIds = [
+    { start: 14619, end: 14667 },
+    { start: 14669, end: 14706 },
+    { start: 14708, end: 14807 },
+    { start: 15008, end: 15106 },
+    { start: 20712, end: 20760 },
+    { start: 22401, end: 22599 },
+    { start: 22601, end: 22619 },
+  ]
+
+  snakeIds.map(async (el) => {
+    for (let snakeId = el.start; snakeId <= el.end; snakeId++) {
+      await db.SnakeShop.create({
+        id: `manual-airdrop-${snakeId}`,
+        eggId: snakeId,
+        typeId: 5,
+        purchaseAmount: 495,
+        chainId: 56,
+      })
+    }
+  })
+}
+
+// fillSnakeShopAirdrop()

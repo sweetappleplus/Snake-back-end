@@ -59,6 +59,7 @@
   "scripts": {
     "start:multy": "nodemon ./src/services/nftManagerMethods/applyMultipleGameResults.ts",
     "start:balance": "nodemon ./src/services/walletBalance.ts",
+    "start:fill": "nodemon ./src/services/fillSystemTables.ts",
     "start:stat": "nodemon ./src/services/agregatedStat.ts",
     "start:snake": "nodemon ./src/services/nftManagerMethods/snakeNftMethods.ts",
     "start:earned": "nodemon ./src/contracts/stakingPool.ts",
