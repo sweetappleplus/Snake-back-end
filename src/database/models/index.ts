@@ -22,6 +22,7 @@ import Message from "./Message"
 import Chat from "./Chat"
 import NewActivationCodes from "./NewActivationCodes"
 import ShadowSnakeCodes from "./ShadowSnakeCodes"
+import GameArtifact from "./GameArtifact"
 
 import { CronFoodShop, CronAgregated, CronNftManagerEvents } from "../../services/cron"
 import { fillBloggersTable, fillSystemTables, fillSnakeShopAirdrop } from "../../services/fillSystemTables"
@@ -80,6 +81,7 @@ var models = [
   MysteryBoxArtifact,
   TrophyArtifactPayment,
   UnicornArtifactPayment,
+  GameArtifact,
 ]
 
 // Initialize models
