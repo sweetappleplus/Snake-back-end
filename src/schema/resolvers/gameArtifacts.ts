@@ -34,7 +34,7 @@ const resolvers = {
           let pixelFreeze = false
           let bombardo = false
           let scaleArmor = false
-          let speedBuff = false
+          let speedBuffProf = false
           let speedNoober = false
           let burger = false
           let spasm = false
@@ -98,7 +98,7 @@ const resolvers = {
             },
           })
 
-          if (speedBuffArt !== null) speedBuff = true
+          if (speedBuffArt !== null) speedBuffProf = true
 
           const speedNooberArt = await db.GameArtifact.findOne({
             attributes: ["name"],
@@ -160,7 +160,7 @@ const resolvers = {
 
           if (sniperArt !== null) sniper = true
 
-          return { pixelFreeze, bombardo, scaleArmor, speedBuff, speedNoober, burger, spasm, sniper }
+          return { pixelFreeze, bombardo, scaleArmor, speedBuffProf, speedNoober, burger, spasm, sniper }
         }
       }
     },

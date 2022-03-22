@@ -13,7 +13,7 @@ type GameArtifact {
   pixelFreeze: Boolean
   bombardo: Boolean
   scaleArmor: Boolean
-  speedBuff: Boolean
+  speedBuffProf: Boolean
   speedNoober: Boolean
   burger: Boolean
   spasm: Boolean
