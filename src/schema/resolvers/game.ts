@@ -1096,7 +1096,7 @@ const resolvers = {
 
                   if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
-                  const burger = await db.GameArtifact.findAll({
+                  const burger = await db.GameArtifact.findOne({
                     raw: true,
                     where: {
                       chainId,
@@ -1126,7 +1126,7 @@ const resolvers = {
 
                   let tvlPercent = startTvl * percent
 
-                  const scaleArmor = await db.GameArtifact.findAll({
+                  const scaleArmor = await db.GameArtifact.findOne({
                     raw: true,
                     where: {
                       chainId,
@@ -1403,7 +1403,7 @@ const resolvers = {
 
                   if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
-                  const burger = await db.GameArtifact.findAll({
+                  const burger = await db.GameArtifact.findOne({
                     raw: true,
                     where: {
                       chainId,
@@ -1768,7 +1768,7 @@ const resolvers = {
 
                   if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
 
-                  const burger = await db.GameArtifact.findAll({
+                  const burger = await db.GameArtifact.findOne({
                     raw: true,
                     where: {
                       chainId,
