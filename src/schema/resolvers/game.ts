@@ -1652,7 +1652,7 @@ const resolvers = {
 
               let winBoxQuantity = +yesterdayBoxes[0].count
 
-              if (!winBoxQuantity || winBoxQuantity < 200) winBoxQuantity = 200
+              if (!winBoxQuantity || winBoxQuantity < 400) winBoxQuantity = 400
 
               const previousRemaindBonusBoxFund = yesterdayData.previousRemaindBonusBoxFund
 
