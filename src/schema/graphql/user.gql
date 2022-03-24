@@ -27,7 +27,7 @@ extend type Query {
 extend type Mutation {
   createUser(fields: UserInput!): User @auth(requires: UNKNOWN)
   blockOrUnblockUser(executor: String!, publicAddress: String!, blocked: Boolean!): User @auth(requires: USER)
-  authUser(publicAddress: String!, signature: String!, authProvider: String!): User @auth(requires: UNKNOWN)
+  authUser(publicAddress: String!, signature: String!): User @auth(requires: UNKNOWN)
   checkUser(publicAddress: String!): User
   updateName(id: Int!, name: String!): User @auth(requires: USER)
 }
