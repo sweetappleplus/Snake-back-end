@@ -131,7 +131,7 @@ const resolvers = {
         //     sig: signature,
         // })
 
-        let address = web3.eth.accounts.recover(user.nonce, signature)
+        let address = web3.eth.accounts.recover(user.nonce + "", signature)
 
         if (user.publicAddress.toLowerCase() === address.toLowerCase()) return getToken()
       }
