@@ -21,7 +21,7 @@ extend type Query {
   user(id: Int!): User @auth(requires: USER)
   users: [User] @auth(requires: USER)
   getIdUser(publicAddress: String!): User
-  findUser(publicAddress: String!): User  @auth(requires: USER)
+  findUser(publicAddress: String!): User @auth(requires: USER)
 }
 
 extend type Mutation {

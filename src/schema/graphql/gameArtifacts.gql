@@ -16,10 +16,22 @@ type GameArtifact {
   speedBuffProf: Boolean
   speedNoober: Boolean
   burger: Boolean
+  fiveGames: Boolean
+  tenGames: Boolean
   spasm: Boolean
+  mana: Boolean
+  digger: Boolean
+  joker: Boolean
   sniper: Boolean
+
+  mysteryBox: Boolean
+  bomb: Boolean
+  mouse: Boolean
+  trophy: Boolean
+  rainbowUnicorn: Boolean
+  shadowSnake: Boolean
 }
 
 extend type Query {
-  getArtifacts(snake_id: String!, idUser: Int!, chainId: Int!): GameArtifact
+  getArtifacts(snake_id: String!, chainId: Int!): GameArtifact
 }

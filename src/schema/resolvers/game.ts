@@ -254,8 +254,8 @@ const resolvers = {
 
       const totalGamesPlayed = totalGames.length
 
-      const gp5 = await db.GameArtifact.findAll({
-        attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+      const gp5 = await db.GameArtifact.findOne({
+        attributes: ["name"],
         raw: true,
         where: {
           chainId,
@@ -267,8 +267,8 @@ const resolvers = {
         },
       })
 
-      const gp10 = await db.GameArtifact.findAll({
-        attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+      const gp10 = await db.GameArtifact.findOne({
+        attributes: ["name"],
         raw: true,
         where: {
           chainId,
@@ -280,9 +280,10 @@ const resolvers = {
         },
       })
 
-      let gp5ArtifactsQty = +gp5[0].quantity
-      let gp10ArtifactsQty = +gp10[0].quantity
-      const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
+      let extraGames = 0
+
+      if (gp5 !== null) extraGames = 5
+      if (gp10 !== null) extraGames = 10
 
       return { snake_id, dailyGamesPlayed, totalGamesPlayed, extraGames }
     },
@@ -638,35 +639,36 @@ const resolvers = {
 
               const dailyGamesPlayed = todayGames.length
 
-              const gp5 = await db.GameArtifact.findAll({
-                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+              const gp5 = await db.GameArtifact.findOne({
+                attributes: ["name"],
                 raw: true,
                 where: {
                   chainId,
                   snake_id,
                   artifact_id: 17,
                   applying_time: {
-                    [Op.gte]: today,
+                    [Op.gte]: startDay,
                   },
                 },
               })
 
-              const gp10 = await db.GameArtifact.findAll({
-                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+              const gp10 = await db.GameArtifact.findOne({
+                attributes: ["name"],
                 raw: true,
                 where: {
                   chainId,
                   snake_id,
                   artifact_id: 18,
                   applying_time: {
-                    [Op.gte]: today,
+                    [Op.gte]: startDay,
                   },
                 },
               })
 
-              let gp5ArtifactsQty = +gp5[0].quantity
-              let gp10ArtifactsQty = +gp10[0].quantity
-              const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
+              let extraGames = 0
+
+              if (gp5 !== null) extraGames = 5
+              if (gp10 !== null) extraGames = 10
 
               const snake = await db.SnakeShop.findOne({
                 where: {
@@ -1002,35 +1004,36 @@ const resolvers = {
 
               const dailyGamesPlayed = todayGames.length
 
-              const gp5 = await db.GameArtifact.findAll({
-                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+              const gp5 = await db.GameArtifact.findOne({
+                attributes: ["name"],
                 raw: true,
                 where: {
                   chainId,
                   snake_id,
                   artifact_id: 17,
                   applying_time: {
-                    [Op.gte]: today,
+                    [Op.gte]: startDay,
                   },
                 },
               })
 
-              const gp10 = await db.GameArtifact.findAll({
-                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+              const gp10 = await db.GameArtifact.findOne({
+                attributes: ["name"],
                 raw: true,
                 where: {
                   chainId,
                   snake_id,
                   artifact_id: 18,
                   applying_time: {
-                    [Op.gte]: today,
+                    [Op.gte]: startDay,
                   },
                 },
               })
 
-              let gp5ArtifactsQty = +gp5[0].quantity
-              let gp10ArtifactsQty = +gp10[0].quantity
-              const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
+              let extraGames = 0
+
+              if (gp5 !== null) extraGames = 5
+              if (gp10 !== null) extraGames = 10
 
               const snake = await db.SnakeShop.findOne({
                 where: {
@@ -1308,35 +1311,36 @@ const resolvers = {
 
               const dailyGamesPlayed = todayGames.length
 
-              const gp5 = await db.GameArtifact.findAll({
-                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+              const gp5 = await db.GameArtifact.findOne({
+                attributes: ["name"],
                 raw: true,
                 where: {
                   chainId,
                   snake_id,
                   artifact_id: 17,
                   applying_time: {
-                    [Op.gte]: today,
+                    [Op.gte]: startDay,
                   },
                 },
               })
 
-              const gp10 = await db.GameArtifact.findAll({
-                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+              const gp10 = await db.GameArtifact.findOne({
+                attributes: ["name"],
                 raw: true,
                 where: {
                   chainId,
                   snake_id,
                   artifact_id: 18,
                   applying_time: {
-                    [Op.gte]: today,
+                    [Op.gte]: startDay,
                   },
                 },
               })
 
-              let gp5ArtifactsQty = +gp5[0].quantity
-              let gp10ArtifactsQty = +gp10[0].quantity
-              const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
+              let extraGames = 0
+
+              if (gp5 !== null) extraGames = 5
+              if (gp10 !== null) extraGames = 10
 
               const snake = await db.SnakeShop.findOne({
                 where: {
@@ -1671,35 +1675,36 @@ const resolvers = {
                 },
               })
 
-              const gp5 = await db.GameArtifact.findAll({
-                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+              const gp5 = await db.GameArtifact.findOne({
+                attributes: ["name"],
                 raw: true,
                 where: {
                   chainId,
                   snake_id,
                   artifact_id: 17,
                   applying_time: {
-                    [Op.gte]: today,
+                    [Op.gte]: startDay,
                   },
                 },
               })
 
-              const gp10 = await db.GameArtifact.findAll({
-                attributes: [[Sequelize.fn("COUNT", Sequelize.col("id")), "quantity"]],
+              const gp10 = await db.GameArtifact.findOne({
+                attributes: ["name"],
                 raw: true,
                 where: {
                   chainId,
                   snake_id,
                   artifact_id: 18,
                   applying_time: {
-                    [Op.gte]: today,
+                    [Op.gte]: startDay,
                   },
                 },
               })
 
-              let gp5ArtifactsQty = +gp5[0].quantity
-              let gp10ArtifactsQty = +gp10[0].quantity
-              const extraGames = 5 * gp5ArtifactsQty + 10 * gp10ArtifactsQty
+              let extraGames = 0
+
+              if (gp5 !== null) extraGames = 5
+              if (gp10 !== null) extraGames = 10
 
               const spentTodayBonus = +todayBonusAmount[0].total
 
