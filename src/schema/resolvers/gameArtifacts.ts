@@ -37,7 +37,12 @@ const resolvers = {
           let speedBuffProf = false
           let speedNoober = false
           let burger = false
+          let fiveGames = false
+          let tenGames = false
           let spasm = false
+          let mana = false
+          let digger = false
+          let joker = false
           let sniper = false
 
           const pixelFreezeArt = await db.GameArtifact.findOne({
@@ -130,6 +135,36 @@ const resolvers = {
 
           if (burgerArt !== null) burger = true
 
+          const fiveGamesArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 17,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (fiveGamesArt !== null) fiveGames = true
+
+          const tenGamesArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 18,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (tenGamesArt !== null) tenGames = true
+
           const spasmArt = await db.GameArtifact.findOne({
             attributes: ["name"],
             raw: true,
@@ -144,6 +179,51 @@ const resolvers = {
           })
 
           if (spasmArt !== null) spasm = true
+
+          const manaArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 20,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (manaArt !== null) mana = true
+
+          const diggerArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 21,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (diggerArt !== null) digger = true
+
+          const jokerArt = await db.GameArtifact.findOne({
+            attributes: ["name"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 22,
+              applying_time: {
+                [Op.gte]: today,
+              },
+            },
+          })
+
+          if (jokerArt !== null) joker = true
 
           const sniperArt = await db.GameArtifact.findOne({
             attributes: ["name"],
@@ -160,7 +240,21 @@ const resolvers = {
 
           if (sniperArt !== null) sniper = true
 
-          return { pixelFreeze, bombardo, scaleArmor, speedBuffProf, speedNoober, burger, spasm, sniper }
+          return {
+            pixelFreeze,
+            bombardo,
+            scaleArmor,
+            speedBuffProf,
+            speedNoober,
+            burger,
+            fiveGames,
+            tenGames,
+            spasm,
+            mana,
+            digger,
+            joker,
+            sniper,
+          }
         }
       }
     },

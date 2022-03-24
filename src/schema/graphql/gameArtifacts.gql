@@ -16,7 +16,12 @@ type GameArtifact {
   speedBuffProf: Boolean
   speedNoober: Boolean
   burger: Boolean
+  fiveGames: Boolean
+  tenGames: Boolean
   spasm: Boolean
+  mana: Boolean
+  digger: Boolean
+  joker: Boolean
   sniper: Boolean
 }
 
