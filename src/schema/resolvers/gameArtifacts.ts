@@ -45,6 +45,13 @@ const resolvers = {
           let joker = false
           let sniper = false
 
+          let mysteryBox = false
+          let bomb = false
+          let mouse = false
+          let trophy = false
+          let rainbowUnicorn = false
+          let shadowSnake = false
+
           const pixelFreezeArt = await db.GameArtifact.findOne({
             attributes: ["name"],
             raw: true,
@@ -246,11 +253,33 @@ const resolvers = {
             where: {
               chainId,
               snakeId: snake_id,
-              artifact_id: 23,
             },
           })
 
-          console.log(oldArtifacts)
+          if (oldArtifacts.length > 0) {
+            oldArtifacts.map((el) => {
+              switch (el.event) {
+                case "ApplyMysteryBoxArtifact":
+                  mysteryBox = true
+                  break
+                case "ApplyBombArtifact":
+                  bomb = true
+                  break
+                case "ApplyMouseArtifact":
+                  mouse = true
+                  break
+                case "ApplyTrophyArtifact":
+                  trophy = true
+                  break
+                case "ApplyRainbowUnicornArtifact":
+                  rainbowUnicorn = true
+                  break
+                case "ApplyShadowSnakeArtifact":
+                  shadowSnake = true
+                  break
+              }
+            })
+          }
 
           return {
             pixelFreeze,
@@ -266,6 +295,12 @@ const resolvers = {
             digger,
             joker,
             sniper,
+            mysteryBox,
+            bomb,
+            mouse,
+            trophy,
+            rainbowUnicorn,
+            shadowSnake,
           }
         }
       }

@@ -23,6 +23,13 @@ type GameArtifact {
   digger: Boolean
   joker: Boolean
   sniper: Boolean
+
+  mysteryBox: Boolean
+  bomb: Boolean
+  mouse: Boolean
+  trophy: Boolean
+  rainbowUnicorn: Boolean
+  shadowSnake: Boolean
 }
 
 extend type Query {
