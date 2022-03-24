@@ -240,6 +240,18 @@ const resolvers = {
 
           if (sniperArt !== null) sniper = true
 
+          const oldArtifacts = await db.ArtifactEvent.findAll({
+            attributes: ["event"],
+            raw: true,
+            where: {
+              chainId,
+              snake_id,
+              artifact_id: 23,
+            },
+          })
+
+          console.log(oldArtifacts)
+
           return {
             pixelFreeze,
             bombardo,

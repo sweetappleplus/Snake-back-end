@@ -67,7 +67,7 @@ const resolvers = {
             return updatedUser[0].dataValues
         },
         authUser: async (parent: any, args: any, ctx: any) => {
-            const {publicAddress, signature} = args
+            const {publicAddress, signature, authProvider } = args
             if (!publicAddress) return {error: "Request should have publicAddress"}
             const getToken = async () => {
                 const nonce = Math.floor(Math.random() * 10000)
