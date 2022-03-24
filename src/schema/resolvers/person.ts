@@ -113,25 +113,25 @@ const resolvers = {
         })
         return getToken()
       } else {
-        // const msgParams = [
-        //   {
-        //     type: "string", // Any valid solidity type
-        //     name: "Message", // Any string label you want
-        //     value: "To play the game please sign this message!", // The value to sign
-        //   },
-        //   {
-        //     type: "uint32",
-        //     name: "A number",
-        //     value: user.nonce,
-        //   },
-        // ]
+        const msgParams = [
+          {
+            type: "string", // Any valid solidity type
+            name: "Message", // Any string label you want
+            value: "To play the game please sign this message!", // The value to sign
+          },
+          {
+            type: "uint32",
+            name: "A number",
+            value: user.nonce,
+          },
+        ]
 
-        // const address = sigUtil.recoverTypedSignatureLegacy({
-        //     data: msgParams,
-        //     sig: signature,
-        // })
+        const address = sigUtil.recoverTypedSignatureLegacy({
+          data: msgParams,
+          sig: signature,
+        })
 
-        let address = web3.eth.accounts.recover(user.nonce + "", signature)
+        // let address = web3.eth.accounts.recover(user.nonce + "", signature)
 
         if (user.publicAddress.toLowerCase() === address.toLowerCase()) return getToken()
       }
