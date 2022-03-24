@@ -245,7 +245,7 @@ const resolvers = {
             raw: true,
             where: {
               chainId,
-              snake_id,
+              snakeId: snake_id,
               artifact_id: 23,
             },
           })
