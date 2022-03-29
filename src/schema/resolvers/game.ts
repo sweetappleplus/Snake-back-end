@@ -1086,6 +1086,7 @@ const resolvers = {
               const snakeType = snake.typeId
 
               let nominalTvl
+              let oldTvl
               let sessionTime
               let gamesQuantityLimit
 
