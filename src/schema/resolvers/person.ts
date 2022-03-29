@@ -1,5 +1,9 @@
 // @ts-nocheck
+import * as ethUtil from "ethereumjs-util"
+import * as sigUtil from "eth-sig-util"
 import { PubSub } from "apollo-server-express"
+import { bufferToHex } from "ethereumjs-util"
+import { recoverPersonalSignature } from "eth-sig-util"
 import jwt from "jsonwebtoken"
 import { ApolloError } from "apollo-server-express"
 
@@ -8,6 +12,7 @@ import { isCheckUser } from "../../utils/checkIsUser"
 import db from "../../database/models"
 import { config } from "../../config"
 import { checkError } from "../../utils/checkError"
+import { and } from "sequelize"
 
 const pubsub = new PubSub()
 import Web3 from "web3"
