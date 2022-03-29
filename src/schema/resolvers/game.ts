@@ -309,6 +309,47 @@ const resolvers = {
         tvl = previousGame[0].tvl
       }
 
+      // const snake = await db.SnakeShop.findOne({
+      //   where: {
+      //     eggId: snake_id,
+      //     chainId,
+      //   },
+      // })
+
+      // const snakeType = snake.typeId
+
+      // let nominalTvl
+      // let oldTvl
+
+      // switch (snakeType) {
+      //   case 1:
+      //     nominalTvl = 11000
+      //     oldTvl = 2200
+      //     break
+      //   case 2:
+      //     nominalTvl = 50000
+      //     oldTvl = 10000
+      //     break
+      //   case 3:
+      //     nominalTvl = 500000
+      //     oldTvl = 100000
+      //     break
+      //   case 4:
+      //     nominalTvl = 2500000
+      //     oldTvl = 500000
+      //     break
+      //   case 5:
+      //     nominalTvl = 490
+      //     oldTvl = 99
+      //     break
+      // }
+
+      // let tvl = nominalTvl
+
+      // const newSnakesId = process.env.NEW_SNAKE_ID
+
+      // if (+snake_id < +newSnakesId) tvl = oldTvl
+
       return { tvl }
     },
 
@@ -1051,26 +1092,31 @@ const resolvers = {
               switch (snakeType) {
                 case 1:
                   nominalTvl = 11000
+                  oldTvl = 2200
                   sessionTime = 900000 * 1.2
                   gamesQuantityLimit = 5
                   break
                 case 2:
                   nominalTvl = 50000
+                  oldTvl = 10000
                   sessionTime = 1800000 * 1.2
                   gamesQuantityLimit = 5
                   break
                 case 3:
                   nominalTvl = 500000
+                  oldTvl = 100000
                   sessionTime = 1800000 * 1.2
                   gamesQuantityLimit = 7
                   break
                 case 4:
                   nominalTvl = 2500000
+                  oldTvl = 500000
                   sessionTime = 3600000 * 1.2
                   gamesQuantityLimit = 10
                   break
                 case 5:
-                  nominalTvl = 2200
+                  nominalTvl = 495
+                  oldTvl = 99
                   sessionTime = 600000 * 1.2
                   gamesQuantityLimit = 3
                   break
@@ -1125,7 +1171,11 @@ const resolvers = {
                     }
                   }
 
-                  const startTvl = game[0].dataValues.tvl + game[0].dataValues.change_tvl
+                  // const startTvl = game[0].dataValues.tvl + game[0].dataValues.change_tvl
+
+                  let startTvl = nominalTvl
+
+                  if (+snake_id < +newSnakesId) startTvl = oldTvl
 
                   let tvlPercent = startTvl * percent
 
