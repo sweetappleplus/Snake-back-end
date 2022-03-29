@@ -30,8 +30,11 @@ type GameArtifact {
   trophy: Boolean
   rainbowUnicorn: Boolean
   shadowSnake: Boolean
+
+  appliedArtifacts: [Int]
 }
 
 extend type Query {
   getArtifacts(snake_id: String!, chainId: Int!): GameArtifact
+  getAppliedArtifacts(snake_id: String!, chainId: Int!): GameArtifact
 }
