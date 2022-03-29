@@ -33,5 +33,5 @@ type GameArtifact {
 }
 
 extend type Query {
-  getArtifacts(snake_id: String!, idUser: Int!, chainId: Int!): GameArtifact
+  getArtifacts(snake_id: String!, chainId: Int!): GameArtifact
 }

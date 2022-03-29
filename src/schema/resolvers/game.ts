@@ -647,7 +647,7 @@ const resolvers = {
                   snake_id,
                   artifact_id: 17,
                   applying_time: {
-                    [Op.gte]: startDay,
+                    [Op.gte]: today,
                   },
                 },
               })
@@ -660,7 +660,7 @@ const resolvers = {
                   snake_id,
                   artifact_id: 18,
                   applying_time: {
-                    [Op.gte]: startDay,
+                    [Op.gte]: today,
                   },
                 },
               })
@@ -1012,7 +1012,7 @@ const resolvers = {
                   snake_id,
                   artifact_id: 17,
                   applying_time: {
-                    [Op.gte]: startDay,
+                    [Op.gte]: today,
                   },
                 },
               })
@@ -1025,7 +1025,7 @@ const resolvers = {
                   snake_id,
                   artifact_id: 18,
                   applying_time: {
-                    [Op.gte]: startDay,
+                    [Op.gte]: today,
                   },
                 },
               })
@@ -1319,7 +1319,7 @@ const resolvers = {
                   snake_id,
                   artifact_id: 17,
                   applying_time: {
-                    [Op.gte]: startDay,
+                    [Op.gte]: today,
                   },
                 },
               })
@@ -1332,7 +1332,7 @@ const resolvers = {
                   snake_id,
                   artifact_id: 18,
                   applying_time: {
-                    [Op.gte]: startDay,
+                    [Op.gte]: today,
                   },
                 },
               })
@@ -1683,7 +1683,7 @@ const resolvers = {
                   snake_id,
                   artifact_id: 17,
                   applying_time: {
-                    [Op.gte]: startDay,
+                    [Op.gte]: today,
                   },
                 },
               })
@@ -1696,7 +1696,7 @@ const resolvers = {
                   snake_id,
                   artifact_id: 18,
                   applying_time: {
-                    [Op.gte]: startDay,
+                    [Op.gte]: today,
                   },
                 },
               })
