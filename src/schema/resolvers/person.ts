@@ -78,7 +78,7 @@ const resolvers = {
       const { publicAddress, signature } = args
       if (!publicAddress) return { error: "Request should have publicAddress" }
       const getToken = async () => {
-        const nonce = Math.floor(Math.random() * 10000)
+        const nonce = 1 + Math.floor(Math.random() * 10000)
         await db.Person.update(
           {
             nonce,
@@ -109,9 +109,9 @@ const resolvers = {
 
       if (user === null) {
         await db.Person.create({
-          name: args.fields.name,
-          address: args.fields.address,
-          publicAddress: args.fields.publicAddress,
+          name: null,
+          address: null,
+          publicAddress,
         })
         return getToken()
       } else {
