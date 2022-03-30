@@ -14,10 +14,12 @@ import { config } from "../../config"
 import { checkError } from "../../utils/checkError"
 import { and } from "sequelize"
 
-const pubsub = new PubSub()
 import Web3 from "web3"
+
 const providerUrl = process.env.RPC
 const web3 = new Web3(providerUrl)
+
+const pubsub = new PubSub()
 
 const resolvers = {
   Query: {
