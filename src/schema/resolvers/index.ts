@@ -11,7 +11,6 @@ import asset from "./asset"
 import trade from "./trade"
 import message from "./message"
 import chat from "./chat"
-import stats from "./stats"
 import newActivationCodes from "./newActivationCodes"
 // import shadowSnakeCodes from "./shadowSnakeCodes"
 import artifactStats from "./artifactStats"
@@ -30,7 +29,6 @@ export const resolvers = [
   agregated,
   snakeShop,
   advert,
-  stats,
   asset,
   trade,
   message,
