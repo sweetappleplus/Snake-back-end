@@ -33,18 +33,15 @@ import clearInactiveTrades from "../../services/clearInactiveTrades"
 import { writeSnakeShopContracts } from "../../services/saveData"
 
 let db: any = {}
-
 const sequelize = new Sequelize(
-  process.env.POSTGRES_DB || "snake",
-  process.env.POSTGRES_USER || "postgres",
-  process.env.POSTGRES_PASSWORD || "PostgreSQL",
+  'postgres://postgres:mypassword@localhost:5432/snake',
   {
     host: process.env.POSTGRES_HOST || "localhost",
     port: 5432,
     dialect: "postgres",
-    ssl: true,
+    ssl: false,
     dialectOptions: {
-      ssl: { require: true, rejectUnauthorized: false },
+      // ssl: { require: false, rejectUnauthorized: false },
     },
     define: {
       freezeTableName: true,

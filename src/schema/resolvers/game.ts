@@ -1178,7 +1178,12 @@ const resolvers = {
 
                   if (+snake_id < +newSnakesId) startTvl = oldTvl
 
-                  let tvlPercent = startTvl * percent
+                  let startPercent = startTvl * percent
+                  let tvlPercent = game[0].dataValues.tvl * percent;
+
+                  if(tvlPercent < startPercent) {
+                    tvlPercent = startPercent;
+                  }
 
                   const scaleArmor = await db.GameArtifact.findOne({
                     raw: true,
