@@ -1214,7 +1214,7 @@ const resolvers = {
                     }
                   }
 
-                  const change_game_balance = score * preyPrice
+                  // const change_game_balance = score * preyPrice
 
                   const change_tvl = game[0].dataValues.change_tvl + tvlPercent
 
@@ -1223,7 +1223,7 @@ const resolvers = {
                   const death = game[0].dataValues.death + 1
 
                   const updateGame = await db.Game.update(
-                    { change_tvl, tvl, change_game_balance, duration, received_score, death },
+                    { change_tvl, tvl, change_game_balance: 0, duration, received_score: 0, death },
                     {
                       where: { id: game[0].dataValues.id },
                     }
