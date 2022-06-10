@@ -72,7 +72,7 @@ input GameInput {
 extend type Query {
   getLastGameState(address: String!, snake_id: String!, chainId: Int!): [Game]
   getUnsavedGames(address: String!, chainId: Int!): [Game]
-  checkPreviousUnsavedGames(address: String!, chainId: Int!): [Game]
+  checkPreviousUnsavedGames(address: String!, chainId: Int!, snake_id: String): [Game]
   gamesQuantityByUserSnake(address: String!, snake_id: String!, chainId: Int!): Game
   gamesQuantityBySnake(snake_id: String!, chainId: Int!): Game
   getSnakeTVL(snake_id: String!, chainId: Int!): Game

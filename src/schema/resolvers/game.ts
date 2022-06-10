@@ -1,6 +1,6 @@
 //@ts-nocheck
 require("dotenv").config()
-import { Sequelize, Op } from "sequelize"
+import {Sequelize, Op} from "sequelize"
 import db from "../../database/models"
 import {
   getSnakeStats,
@@ -15,16 +15,16 @@ import {
   getApplyMultipleGameResultsNonces,
   getSignDataMultipleGameResults,
 } from "../../services/nftManagerMethods/applyMultipleGameResults"
-import { getCurrentSnakeOwner } from "../../services/nftManagerMethods/snakeNftMethods"
-import { isCheckUser } from "../../utils/checkIsUser"
-import { startGameMessage, endGameMessage, bonusBoxWinMessage, bonusBoxLooseMessage } from "../../services/telegramBot"
+import {getCurrentSnakeOwner} from "../../services/nftManagerMethods/snakeNftMethods"
+import {isCheckUser} from "../../utils/checkIsUser"
+import {startGameMessage, endGameMessage, bonusBoxWinMessage, bonusBoxLooseMessage} from "../../services/telegramBot"
 
 const whiteList = [1323, 3434, 4190, 4230, 4200, 4228, 4222, 4219, 4225, 4210, 4215, 4216, 1318, 4197]
 
 const resolvers = {
   Query: {
     getLastGameState: async (parent: any, args: any, ctx: any) => {
-      const { address, snake_id, chainId } = args
+      const {address, snake_id, chainId} = args
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
@@ -56,16 +56,16 @@ const resolvers = {
             if (dbNonce === currentContractNonce) {
               const signData = await getSignData(address, snake_id, tvlAmount, gameBalanceAmount, nonce)
 
-              let newObj = { ...signData, gameBalanceAmount, tvlAmount, snake_id }
+              let newObj = {...signData, gameBalanceAmount, tvlAmount, snake_id}
 
               const obj = [game[0].dataValues, newObj]
 
               return obj
             } else {
               await db.Game.update(
-                { confirmed: 1 },
+                {confirmed: 1},
                 {
-                  where: { id: game[0].dataValues.id },
+                  where: {id: game[0].dataValues.id},
                 }
               )
 
@@ -73,9 +73,9 @@ const resolvers = {
             }
           } else {
             await db.Game.update(
-              { confirmed: 2 },
+              {confirmed: 2},
               {
-                where: { id: game[0].dataValues.id },
+                where: {id: game[0].dataValues.id},
               }
             )
 
@@ -89,7 +89,7 @@ const resolvers = {
     },
 
     getUnsavedGames: async (parent: any, args: any, ctx: any) => {
-      const { address, chainId } = args
+      const {address, chainId} = args
 
       const games = await db.Game.findAll({
         attributes: [
@@ -119,7 +119,7 @@ const resolvers = {
 
         if (dbNonce !== currentContractNonce) {
           await db.Game.update(
-            { confirmed: 1 },
+            {confirmed: 1},
             {
               where: {
                 address,
@@ -137,7 +137,10 @@ const resolvers = {
     },
 
     checkPreviousUnsavedGames: async (parent: any, args: any, ctx: any) => {
-      const { address, chainId } = args
+      const {address, chainId, snake_id} = args
+
+      console.log('snake_id', snake_id);
+      console.log('args', args);
 
       const now = new Date().getTime()
 
@@ -153,6 +156,18 @@ const resolvers = {
         today = newDay - 86400000
       }
 
+      const condition = {
+        address,
+        chainId,
+        confirmed: 0,
+        snake_id,
+        start_time: {[Op.lt]: today},
+      };
+
+      if (!snake_id) {
+        delete condition['snake_id'];
+      }
+
       const games = await db.Game.findAll({
         attributes: [
           "snake_id",
@@ -164,19 +179,14 @@ const resolvers = {
         ],
         group: ["snake_id"],
         raw: true,
-        where: {
-          address,
-          chainId,
-          confirmed: 0,
-          start_time: { [Op.lt]: today },
-        },
+        where: condition,
       })
-
+      console.log('games', games);
       return games
     },
 
     gamesQuantityByUserSnake: async (parent: any, args: any, ctx: any) => {
-      const { address, snake_id, chainId } = args
+      const {address, snake_id, chainId} = args
 
       const now = new Date().getTime()
 
@@ -198,7 +208,7 @@ const resolvers = {
           address,
           snake_id,
           chainId,
-          start_time: { [Op.gte]: startDay },
+          start_time: {[Op.gte]: startDay},
         },
       })
 
@@ -215,11 +225,11 @@ const resolvers = {
 
       const totalGamesPlayed = totalGames.length
 
-      return { address, snake_id, dailyGamesPlayed, totalGamesPlayed }
+      return {address, snake_id, dailyGamesPlayed, totalGamesPlayed}
     },
 
     gamesQuantityBySnake: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, chainId } = args
+      const {snake_id, chainId} = args
 
       const now = new Date().getTime()
 
@@ -239,7 +249,7 @@ const resolvers = {
         where: {
           snake_id,
           chainId,
-          start_time: { [Op.gte]: startDay },
+          start_time: {[Op.gte]: startDay},
         },
       })
 
@@ -285,11 +295,11 @@ const resolvers = {
       if (gp5 !== null) extraGames = 5
       if (gp10 !== null) extraGames = 10
 
-      return { snake_id, dailyGamesPlayed, totalGamesPlayed, extraGames }
+      return {snake_id, dailyGamesPlayed, totalGamesPlayed, extraGames}
     },
 
     getSnakeTVL: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, chainId } = args
+      const {snake_id, chainId} = args
 
       const previousGame = await db.Game.findAll({
         order: [["id", "DESC"]],
@@ -350,11 +360,11 @@ const resolvers = {
 
       // if (+snake_id < +newSnakesId) tvl = oldTvl
 
-      return { tvl }
+      return {tvl}
     },
 
     getTop5Snakes: async (parent: any, args: any, ctx: any) => {
-      const { chainId, day } = args
+      const {chainId, day} = args
 
       const now = new Date().getTime()
 
@@ -396,7 +406,7 @@ const resolvers = {
         raw: true,
         where: {
           chainId,
-          start_time: { [Op.between]: [startTime, endTime] },
+          start_time: {[Op.between]: [startTime, endTime]},
           rejection: 0,
         },
         group: ["snake_id"],
@@ -411,7 +421,7 @@ const resolvers = {
 
   Mutation: {
     createGame: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, idUser, chainId, address } = args.fields
+      const {snake_id, idUser, chainId, address} = args.fields
 
       const now = new Date().getTime()
 
@@ -468,7 +478,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           address,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -478,7 +488,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           snake_id,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -503,7 +513,7 @@ const resolvers = {
                 address,
                 chainId,
                 confirmed: 0,
-                start_time: { [Op.lt]: today },
+                start_time: {[Op.lt]: today},
               },
             })
 
@@ -526,7 +536,7 @@ const resolvers = {
                 where: {
                   snake_id,
                   chainId,
-                  start_time: { [Op.gte]: today },
+                  start_time: {[Op.gte]: today},
                 },
               })
 
@@ -570,7 +580,7 @@ const resolvers = {
     },
 
     updateScore: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, idUser, chainId, address } = args.fields
+      const {snake_id, idUser, chainId, address} = args.fields
 
       const now = new Date().getTime()
 
@@ -627,7 +637,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           address,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -637,7 +647,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           snake_id,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -662,7 +672,7 @@ const resolvers = {
                 address,
                 chainId,
                 confirmed: 0,
-                start_time: { [Op.lt]: today },
+                start_time: {[Op.lt]: today},
               },
             })
 
@@ -674,7 +684,7 @@ const resolvers = {
                 where: {
                   snake_id,
                   chainId,
-                  start_time: { [Op.gte]: today },
+                  start_time: {[Op.gte]: today},
                 },
               })
 
@@ -769,18 +779,18 @@ const resolvers = {
                   const score = game[0].dataValues.score + 1
 
                   const updateGame = await db.Game.update(
-                    { score, duration },
+                    {score, duration},
                     {
-                      where: { id: game[0].dataValues.id },
+                      where: {id: game[0].dataValues.id},
                     }
                   )
 
                   return updateGame
                 } else {
                   await db.Game.update(
-                    { score: 0, duration, change_game_balance: 0, rejection: 2 },
+                    {score: 0, duration, change_game_balance: 0, rejection: 2},
                     {
-                      where: { id: todayGames[0].dataValues.id },
+                      where: {id: todayGames[0].dataValues.id},
                     }
                   )
 
@@ -790,9 +800,9 @@ const resolvers = {
                 // await updateSnakeLock(snake_id, 2000000000)
                 await updateUserBlock(address)
                 await db.Game.update(
-                  { score: 0, duration, change_game_balance: 0, rejection: 5 },
+                  {score: 0, duration, change_game_balance: 0, rejection: 5},
                   {
-                    where: { id: todayGames[0].dataValues.id },
+                    where: {id: todayGames[0].dataValues.id},
                   }
                 )
 
@@ -805,7 +815,7 @@ const resolvers = {
     },
 
     updateBomb: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, idUser, chainId, address } = args.fields
+      const {snake_id, idUser, chainId, address} = args.fields
 
       const now = new Date().getTime()
 
@@ -862,7 +872,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           address,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -872,7 +882,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           snake_id,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -897,7 +907,7 @@ const resolvers = {
                 address,
                 chainId,
                 confirmed: 0,
-                start_time: { [Op.lt]: today },
+                start_time: {[Op.lt]: today},
               },
             })
 
@@ -921,9 +931,9 @@ const resolvers = {
               if (score < 0) score = 0
 
               const updateGame = await db.Game.update(
-                { score, duration },
+                {score, duration},
                 {
-                  where: { id: game[0].dataValues.id },
+                  where: {id: game[0].dataValues.id},
                 }
               )
 
@@ -935,7 +945,7 @@ const resolvers = {
     },
 
     updateGameOver: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, chainId, idUser, address } = args.fields
+      const {snake_id, chainId, idUser, address} = args.fields
 
       const now = new Date().getTime()
 
@@ -992,7 +1002,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           address,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -1002,7 +1012,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           snake_id,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -1027,7 +1037,7 @@ const resolvers = {
                 address,
                 chainId,
                 confirmed: 0,
-                start_time: { [Op.lt]: today },
+                start_time: {[Op.lt]: today},
               },
             })
 
@@ -1039,7 +1049,7 @@ const resolvers = {
                 where: {
                   snake_id,
                   chainId,
-                  start_time: { [Op.gte]: today },
+                  start_time: {[Op.gte]: today},
                 },
               })
 
@@ -1181,7 +1191,7 @@ const resolvers = {
                   let startPercent = startTvl * percent
                   let tvlPercent = game[0].dataValues.tvl * percent;
 
-                  if(tvlPercent < startPercent) {
+                  if (tvlPercent < startPercent) {
                     tvlPercent = startPercent;
                   }
 
@@ -1206,9 +1216,9 @@ const resolvers = {
                       // await updateSnakeLock(snake_id, 2000000000)
                       // await updateUserBlock(address)
                       await db.Game.update(
-                        { rejection: 1 },
+                        {rejection: 1},
                         {
-                          where: { id: game[0].dataValues.id },
+                          where: {id: game[0].dataValues.id},
                         }
                       )
                     }
@@ -1223,18 +1233,18 @@ const resolvers = {
                   const death = game[0].dataValues.death + 1
 
                   const updateGame = await db.Game.update(
-                    { change_tvl, tvl, change_game_balance: 0, duration, received_score: 0, death },
+                    {change_tvl, tvl, change_game_balance: 0, duration, received_score: 0, death},
                     {
-                      where: { id: game[0].dataValues.id },
+                      where: {id: game[0].dataValues.id},
                     }
                   )
 
                   return updateGame
                 } else {
                   await db.Game.update(
-                    { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
+                    {score: 0, duration, change_game_balance: 0, received_score, rejection: 2},
                     {
-                      where: { id: todayGames[0].dataValues.id },
+                      where: {id: todayGames[0].dataValues.id},
                     }
                   )
 
@@ -1244,9 +1254,9 @@ const resolvers = {
                 // await updateSnakeLock(snake_id, 2000000000)
                 await updateUserBlock(address)
                 await db.Game.update(
-                  { score: 0, duration, change_game_balance: 0, received_score, rejection: 5 },
+                  {score: 0, duration, change_game_balance: 0, received_score, rejection: 5},
                   {
-                    where: { id: todayGames[0].dataValues.id },
+                    where: {id: todayGames[0].dataValues.id},
                   }
                 )
 
@@ -1259,7 +1269,7 @@ const resolvers = {
     },
 
     updateEndGame: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, chainId, idUser, address } = args.fields
+      const {snake_id, chainId, idUser, address} = args.fields
 
       const now = new Date().getTime()
 
@@ -1314,7 +1324,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           address,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -1324,7 +1334,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           snake_id,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -1349,7 +1359,7 @@ const resolvers = {
                 address,
                 chainId,
                 confirmed: 0,
-                start_time: { [Op.lt]: today },
+                start_time: {[Op.lt]: today},
               },
             })
 
@@ -1361,7 +1371,7 @@ const resolvers = {
                 where: {
                   snake_id,
                   chainId,
-                  start_time: { [Op.gte]: today },
+                  start_time: {[Op.gte]: today},
                 },
               })
 
@@ -1486,9 +1496,9 @@ const resolvers = {
                       // await updateSnakeLock(snake_id, 2000000000)
                       // await updateUserBlock(address)
                       await db.Game.update(
-                        { rejection: 1 },
+                        {rejection: 1},
                         {
-                          where: { id: game[0].dataValues.id },
+                          where: {id: game[0].dataValues.id},
                         }
                       )
                     }
@@ -1504,18 +1514,18 @@ const resolvers = {
                     endGameMessage(snake_id, endTime, change_game_balance, change_tvl, deaths)
 
                   const updateGame = await db.Game.update(
-                    { duration, change_game_balance, game_balance, received_score },
+                    {duration, change_game_balance, game_balance, received_score},
                     {
-                      where: { id: game[0].dataValues.id },
+                      where: {id: game[0].dataValues.id},
                     }
                   )
 
                   return updateGame
                 } else {
                   await db.Game.update(
-                    { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
+                    {score: 0, duration, change_game_balance: 0, received_score, rejection: 2},
                     {
-                      where: { id: todayGames[0].dataValues.id },
+                      where: {id: todayGames[0].dataValues.id},
                     }
                   )
 
@@ -1525,9 +1535,9 @@ const resolvers = {
                 // await updateSnakeLock(snake_id, 2000000000)
                 await updateUserBlock(address)
                 await db.Game.update(
-                  { score: 0, duration, change_game_balance: 0, received_score, rejection: 5 },
+                  {score: 0, duration, change_game_balance: 0, received_score, rejection: 5},
                   {
-                    where: { id: todayGames[0].dataValues.id },
+                    where: {id: todayGames[0].dataValues.id},
                   }
                 )
 
@@ -1540,7 +1550,7 @@ const resolvers = {
     },
 
     updateEndSnakeGame: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, chainId, idUser, address } = args.fields
+      const {snake_id, chainId, idUser, address} = args.fields
 
       if (idUser == null) {
         return new Error("Sign message in wallet")
@@ -1575,9 +1585,9 @@ const resolvers = {
           if (chainId === 56) deadSnakeMessage(snake_id, endTime)
 
           const updateGame = await db.Game.update(
-            { duration, change_game_balance, score, received_score, confirmed: 3 },
+            {duration, change_game_balance, score, received_score, confirmed: 3},
             {
-              where: { id: game[0].dataValues.id },
+              where: {id: game[0].dataValues.id},
             }
           )
 
@@ -1587,7 +1597,7 @@ const resolvers = {
     },
 
     updateBonusBox: async (parent: any, args: any, ctx: any) => {
-      const { snake_id, chainId, idUser, address } = args.fields
+      const {snake_id, chainId, idUser, address} = args.fields
 
       const now = new Date().getTime()
 
@@ -1644,7 +1654,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           address,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -1654,7 +1664,7 @@ const resolvers = {
         where: {
           chainId: chainId,
           snake_id,
-          [Op.or]: [{ rejection: 1 }, { rejection: 5 }],
+          [Op.or]: [{rejection: 1}, {rejection: 5}],
         },
       })
 
@@ -1679,7 +1689,7 @@ const resolvers = {
                 address,
                 chainId,
                 confirmed: 0,
-                start_time: { [Op.lt]: today },
+                start_time: {[Op.lt]: today},
               },
             })
 
@@ -1691,7 +1701,7 @@ const resolvers = {
                 where: {
                   snake_id,
                   chainId,
-                  start_time: { [Op.gte]: today },
+                  start_time: {[Op.gte]: today},
                 },
               })
 
@@ -1706,7 +1716,7 @@ const resolvers = {
                 where: {
                   win_box: 1,
                   chainId,
-                  start_time: { [Op.between]: [yesterday, today] },
+                  start_time: {[Op.between]: [yesterday, today]},
                 },
               })
 
@@ -1850,9 +1860,9 @@ const resolvers = {
                       // await updateSnakeLock(snake_id, 2000000000)
                       // await updateUserBlock(address)
                       await db.Game.update(
-                        { rejection: 1 },
+                        {rejection: 1},
                         {
-                          where: { id: game[0].dataValues.id },
+                          where: {id: game[0].dataValues.id},
                         }
                       )
                     }
@@ -1916,21 +1926,21 @@ const resolvers = {
                   const gameBalanceAmount = "0x" + (change_game_balance * 10 ** 18).toString(16)
 
                   const updateGame = await db.Game.update(
-                    { duration, change_game_balance, game_balance, received_score, win_box, bonus_amount },
+                    {duration, change_game_balance, game_balance, received_score, win_box, bonus_amount},
                     {
-                      where: { id: game[0].dataValues.id },
+                      where: {id: game[0].dataValues.id},
                     }
                   )
 
-                  const box_result = { gameBalanceAmount, tvlAmount, win_box, bonus_amount }
+                  const box_result = {gameBalanceAmount, tvlAmount, win_box, bonus_amount}
 
                   const obj = [updateGame, box_result]
                   return obj
                 } else {
                   await db.Game.update(
-                    { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
+                    {score: 0, duration, change_game_balance: 0, received_score, rejection: 2},
                     {
-                      where: { id: todayGames[0].dataValues.id },
+                      where: {id: todayGames[0].dataValues.id},
                     }
                   )
 
@@ -1940,9 +1950,9 @@ const resolvers = {
                 // await updateSnakeLock(snake_id, 2000000000)
                 await updateUserBlock(address)
                 await db.Game.update(
-                  { score: 0, duration, change_game_balance: 0, received_score, rejection: 5 },
+                  {score: 0, duration, change_game_balance: 0, received_score, rejection: 5},
                   {
-                    where: { id: todayGames[0].dataValues.id },
+                    where: {id: todayGames[0].dataValues.id},
                   }
                 )
 
@@ -1955,7 +1965,7 @@ const resolvers = {
     },
 
     updateConfirmed: async (parent: any, args: any, ctx: any) => {
-      const { chainId, idUser, address } = args.fields
+      const {chainId, idUser, address} = args.fields
 
       if (idUser == null) {
         return new Error("Sign message in wallet")
@@ -1966,7 +1976,7 @@ const resolvers = {
           return new Error("Not authenticated")
         } else {
           const updateGames = await db.Game.update(
-            { confirmed: 1 },
+            {confirmed: 1},
             {
               where: {
                 address,
@@ -1981,7 +1991,7 @@ const resolvers = {
     },
 
     updateOwnerConfirmed: async (parent: any, args: any, ctx: any) => {
-      const { address, snake_id, chainId } = args.fields
+      const {address, snake_id, chainId} = args.fields
 
       const game = await db.Game.findAll({
         order: [["id", "DESC"]],
@@ -1993,16 +2003,16 @@ const resolvers = {
       })
 
       const updateGame = await db.Game.update(
-        { confirmed: 2 },
+        {confirmed: 2},
         {
-          where: { id: game[0].dataValues.id },
+          where: {id: game[0].dataValues.id},
         }
       )
       return updateGame
     },
 
     updateGameHash: async (parent: any, args: any, ctx: any) => {
-      const { address, chainId, idUser, hash } = args.fields
+      const {address, chainId, idUser, hash} = args.fields
 
       if (idUser == null) {
         return new Error("Sign message in wallet")
@@ -2013,7 +2023,7 @@ const resolvers = {
           return new Error("Not authenticated")
         } else {
           const updateHash = await db.Game.update(
-            { hash },
+            {hash},
             {
               where: {
                 address,
@@ -2028,7 +2038,7 @@ const resolvers = {
     },
 
     saveGames: async (parent: any, args: any, ctx: any) => {
-      const { chainId, idUser, address } = args.fields
+      const {chainId, idUser, address} = args.fields
 
       if (idUser == null) {
         return new Error("Sign message in wallet")
@@ -2142,7 +2152,7 @@ const resolvers = {
             const s = signData.s
             const v = signData.v
 
-            return { snakeIds, stakeAmounts, gameBalances, increase, toWallet, r, s, v }
+            return {snakeIds, stakeAmounts, gameBalances, increase, toWallet, r, s, v}
           }
 
           return new Error("There are no unsaved games")
