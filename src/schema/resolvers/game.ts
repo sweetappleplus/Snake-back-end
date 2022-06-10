@@ -1211,21 +1211,12 @@ const resolvers = {
 
                   if (+snake_id < +newSnakesId) startTvl = oldTvl
 
-                  console.log('startTvl', startTvl);
-                  console.log('percent', percent);
                   let startPercent = startTvl * percent
                   let tvlPercent = game[0].dataValues.tvl * percent;
-
-                  console.log('game[0].dataValues.tvl', game[0].dataValues.tvl);
-                  console.log('startPercent', startPercent);
-                  console.log('tvlPercent', tvlPercent);
-                  console.log('tvlPercent < startPercent', tvlPercent < startPercent);
 
                   if(tvlPercent < startPercent) {
                     tvlPercent = startPercent;
                   }
-
-                  console.log('tvlPercent', tvlPercent);
 
                   const scaleArmor = await db.GameArtifact.findOne({
                     raw: true,
