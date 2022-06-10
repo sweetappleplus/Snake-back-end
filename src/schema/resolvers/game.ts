@@ -1517,7 +1517,7 @@ const resolvers = {
                     },
                   })
 
-                  if (burger !== null) preyPrice = yesterdayData.preyPrice * 2
+                  if (burger !== null) preyPrice = preyPrice * 2
 
                   const deaths = game[0].dataValues.death
 
