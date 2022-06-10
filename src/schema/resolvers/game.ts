@@ -139,9 +139,6 @@ const resolvers = {
     checkPreviousUnsavedGames: async (parent: any, args: any, ctx: any) => {
       const {address, chainId, snake_id} = args
 
-      console.log('snake_id', snake_id);
-      console.log('args', args);
-
       const now = new Date().getTime()
 
       const newDay = new Date().setUTCHours(12, 0, 0, 0)
@@ -181,7 +178,7 @@ const resolvers = {
         raw: true,
         where: condition,
       })
-      console.log('games', games);
+
       return games
     },
 
