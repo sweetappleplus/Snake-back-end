@@ -564,6 +564,7 @@ const resolvers = {
               })
 
               const dailyGamesPlayed = todayUnsavedGames.length
+              console.log('dailyGamesPlayed', dailyGamesPlayed);
 
               let tvl
               let game_balance
@@ -572,8 +573,12 @@ const resolvers = {
 
               if (!previousGame[0] || dailyGamesPlayed === 0) {
                 const stats = await getSnakeStats(snake_id)
+                console.log('stats', stats);
                 tvl = stats.StakeAmount / 10 ** 18
                 game_balance = stats.GameBalance / 10 ** 18
+
+                console.log('tvl', tvl);
+                console.log('game_balance', game_balance);
               } else {
                 tvl = previousGame[0].tvl
                 game_balance = previousGame[0].game_balance
