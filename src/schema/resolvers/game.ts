@@ -1,4 +1,6 @@
 //@ts-nocheck
+import {checkServerIdentity} from "tls";
+
 require("dotenv").config()
 import { Sequelize, Op } from "sequelize"
 import db from "../../database/models"
@@ -169,6 +171,36 @@ const resolvers = {
           chainId,
           confirmed: 0,
           start_time: { [Op.lt]: today },
+        },
+      })
+
+      return games
+    },
+
+    checkPreviousUnsavedGamesBySnake: async (parent: any, args: any, ctx: any) => {
+      const { snake_id, chainId } = args
+
+      const now = new Date().getTime()
+
+      const newDay = new Date().setUTCHours(12, 0, 0, 0)
+
+      const dif = newDay - now
+
+      let today
+
+      if (dif < 0) {
+        today = newDay
+      } else {
+        today = newDay - 86400000
+      }
+
+      const games = await db.Game.findAll({
+        order: [["id", "DESC"]],
+        where: {
+          snake_id,
+          chainId,
+          confirmed: 0,
+          start_time: { [Op.gte]: today },
         },
       })
 
@@ -521,21 +553,20 @@ const resolvers = {
                 },
               })
 
-              const todayGames = await db.Game.findAll({
+              const todayUnsavedGames = await db.Game.findAll({
                 order: [["id", "DESC"]],
                 where: {
                   snake_id,
                   chainId,
+                  confirmed: 0,
                   start_time: { [Op.gte]: today },
                 },
               })
 
-              const dailyGamesPlayed = todayGames.length
+              const dailyGamesPlayed = todayUnsavedGames.length
 
               let tvl
               let game_balance
-
-              // console.log(previousGame[0])
 
               if (!previousGame[0] || dailyGamesPlayed === 0) {
                 const stats = await getSnakeStats(snake_id)
@@ -1140,11 +1171,11 @@ const resolvers = {
 
               if (duration <= sessionTime) {
                 if (dailyGamesPlayed <= gamesQuantityLimit + extraGames) {
-                  let preyPrice = yesterdayData.preyPrice
+                  // let preyPrice = yesterdayData.preyPrice
 
                   const newSnakesId = process.env.NEW_SNAKE_ID
 
-                  if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = yesterdayData.preyPrice * 0.25
+                  // if (snakeType === 5 && +snake_id > +newSnakesId) preyPrice = preyPrice * 0.25
 
                   const burger = await db.GameArtifact.findOne({
                     raw: true,
@@ -1158,7 +1189,7 @@ const resolvers = {
                     },
                   })
 
-                  if (burger !== null) preyPrice = preyPrice * 2
+                  // if (burger !== null) preyPrice = preyPrice * 2
 
                   const deaths = game[0].dataValues.death
 
@@ -1178,7 +1209,12 @@ const resolvers = {
 
                   if (+snake_id < +newSnakesId) startTvl = oldTvl
 
-                  let tvlPercent = startTvl * percent
+                  let startPercent = startTvl * percent
+                  let tvlPercent = game[0].dataValues.tvl * percent;
+
+                  if(tvlPercent < startPercent) {
+                    tvlPercent = startPercent;
+                  }
 
                   const scaleArmor = await db.GameArtifact.findOne({
                     raw: true,
@@ -1209,7 +1245,7 @@ const resolvers = {
                     }
                   }
 
-                  const change_game_balance = score * preyPrice
+                  // const change_game_balance = score * preyPrice
 
                   const change_tvl = game[0].dataValues.change_tvl + tvlPercent
 
@@ -1218,13 +1254,15 @@ const resolvers = {
                   const death = game[0].dataValues.death + 1
 
                   const updateGame = await db.Game.update(
-                    { change_tvl, tvl, change_game_balance, duration, received_score, death },
+                    { change_tvl, tvl, change_game_balance: 0, duration, received_score: 0, death },
                     {
                       where: { id: game[0].dataValues.id },
+                      returning: true,
+                      plain: true,
                     }
                   )
 
-                  return updateGame
+                  return updateGame[1];
                 } else {
                   await db.Game.update(
                     { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
