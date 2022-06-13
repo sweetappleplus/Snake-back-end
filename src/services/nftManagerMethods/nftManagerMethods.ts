@@ -122,7 +122,7 @@ export async function getSnakeStats(snakeId) {
   return stats
 }
 
-// getSnakeStats(68).then(console.log)
+getSnakeStats(390).then(console.log)
 
 export async function isStakeAmountGraterThanRequired(snakeId) {
   const snake = await NFTManager.methods.isStakeAmountGraterThanRequired(snakeId).call()
