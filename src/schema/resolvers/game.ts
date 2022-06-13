@@ -573,7 +573,7 @@ const resolvers = {
 
               if (!previousGame[0] || dailyGamesPlayed === 0) {
                 const stats = await getSnakeStats(snake_id)
-                console.log('stats', stats);
+                console.log('stats ', stats);
                 tvl = stats.StakeAmount / 10 ** 18
                 game_balance = stats.GameBalance / 10 ** 18
 
