@@ -564,21 +564,14 @@ const resolvers = {
               })
 
               const dailyGamesPlayed = todayUnsavedGames.length
-              console.log('dailyGamesPlayed', dailyGamesPlayed);
 
               let tvl
               let game_balance
 
-              // console.log(previousGame[0])
-
               if (!previousGame[0] || dailyGamesPlayed === 0) {
                 const stats = await getSnakeStats(snake_id)
-                console.log('stats ', stats);
                 tvl = stats.StakeAmount / 10 ** 18
                 game_balance = stats.GameBalance / 10 ** 18
-
-                console.log('tvl', tvl);
-                console.log('game_balance', game_balance);
               } else {
                 tvl = previousGame[0].tvl
                 game_balance = previousGame[0].game_balance
@@ -1264,10 +1257,12 @@ const resolvers = {
                     { change_tvl, tvl, change_game_balance: 0, duration, received_score: 0, death },
                     {
                       where: { id: game[0].dataValues.id },
+                      returning: true,
+                      plain: true,
                     }
                   )
 
-                  return updateGame
+                  return updateGame[1];
                 } else {
                   await db.Game.update(
                     { score: 0, duration, change_game_balance: 0, received_score, rejection: 2 },
