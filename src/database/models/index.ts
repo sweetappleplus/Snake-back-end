@@ -42,9 +42,9 @@ const sequelize = new Sequelize(
     host: process.env.POSTGRES_HOST || "localhost",
     port: 5432,
     dialect: "postgres",
-    // ssl: true,
+    ssl: true,
     dialectOptions: {
-      // ssl: { require: true, rejectUnauthorized: false },
+      ssl: { require: true, rejectUnauthorized: false },
     },
     define: {
       freezeTableName: true,
