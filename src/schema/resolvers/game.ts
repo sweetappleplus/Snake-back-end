@@ -1254,7 +1254,7 @@ const resolvers = {
                   const death = game[0].dataValues.death + 1
 
                   const updateGame = await db.Game.update(
-                    { change_tvl, tvl, change_game_balance: 0, duration, received_score: 0, death },
+                    { change_tvl, tvl, change_game_balance: 0, duration, score: 0, received_score: 0, death },
                     {
                       where: { id: game[0].dataValues.id },
                       returning: true,
