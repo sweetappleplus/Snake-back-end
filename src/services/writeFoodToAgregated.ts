@@ -70,7 +70,7 @@ export const writeFoodToAgregated = async () => {
 
     const yesterdayBonusAmount = +yesterdayBonus[0].amount
 
-    let previousRemaindBonusBoxFund = lostTvl - yesterdayBonusAmount
+    let previousRemaindBonusBoxFund = (lostTvl / 2) - yesterdayBonusAmount
 
     if (yesterdayRemaindBonusBoxFund > 0) previousRemaindBonusBoxFund += yesterdayRemaindBonusBoxFund
 

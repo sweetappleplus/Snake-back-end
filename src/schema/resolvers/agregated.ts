@@ -337,7 +337,7 @@ const resolvers = {
 
       if (!todaySpentBonus) todaySpentBonus = 0
 
-      let bonusBoxFund = agregatedYesterday.lostTvl
+      let bonusBoxFund = agregatedYesterday.lostTvl / 2
 
       if (previousRemaindBonusBoxFund > 0) bonusBoxFund += previousRemaindBonusBoxFund
 

@@ -1749,7 +1749,7 @@ const resolvers = {
 
               const previousRemaindBonusBoxFund = yesterdayData.previousRemaindBonusBoxFund
 
-              let bonusBoxFund = yesterdayData.lostTvl
+              let bonusBoxFund = yesterdayData.lostTvl / 2
 
               if (previousRemaindBonusBoxFund > 0) bonusBoxFund += previousRemaindBonusBoxFund
 
@@ -1917,6 +1917,8 @@ const resolvers = {
                     } else {
                       k = (precision * (realTvl - nominalTvl)) / realTvl
                     }
+
+                    k = k * 0.5;
 
                     function randomInteger(min, max) {
                       // случайное число от min до max
