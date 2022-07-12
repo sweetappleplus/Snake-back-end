@@ -70,14 +70,9 @@ export const writeFoodToAgregated = async () => {
 
     const yesterdayBonusAmount = +yesterdayBonus[0].amount
 
-    console.log('lostTvl', lostTvl);
-    console.log('yesterdayBonusAmount', yesterdayBonusAmount);
     let previousRemaindBonusBoxFund = (lostTvl / 2) - yesterdayBonusAmount
-    console.log('previousRemaindBonusBoxFund - yesterdayBonusAmount', previousRemaindBonusBoxFund);
 
     if (yesterdayRemaindBonusBoxFund > 0) previousRemaindBonusBoxFund += yesterdayRemaindBonusBoxFund
-    console.log('yesterdayRemaindBonusBoxFund', yesterdayRemaindBonusBoxFund);
-    console.log('previousRemaindBonusBoxFund if yesterdayRemaindBonusBoxFund > 0', previousRemaindBonusBoxFund);
 
     await db.Agregated.findOne({
       where: { chainId: chain.chainId, time: startTime },
