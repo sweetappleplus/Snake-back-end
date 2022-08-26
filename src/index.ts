@@ -12,8 +12,7 @@ const PORT = process.env.PORT || 4000
 const app: Application = express()
 
 let allowedOrigins = [
-  "https://app.cryptosnake.game",
-  "https://dapp.cryptosnake.game",
+  "http://app.cryptosnake.games",
   "https://cryptosnake-fe.herokuapp.com",
   "https://cryptosnake-fe2.herokuapp.com",
   "https://devtechb.herokuapp.com",
