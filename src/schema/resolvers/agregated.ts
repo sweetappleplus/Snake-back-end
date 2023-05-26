@@ -170,35 +170,40 @@ const resolvers = {
         },
       })
 
-      const preyPrice = data.preyPrice
+      let preyPrice =  0.5;
+      let totalDailyRewardFund = 0;
 
-      const todayChangeGB = await db.Game.findAll({
-        attributes: [
-          [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"],
-          [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
-        ],
-        raw: true,
-        where: {
-          chainId: chainId,
-          start_time: {
-            [Op.gte]: today,
+      if(data) {
+        preyPrice = data.preyPrice;
+
+        const todayChangeGB = await db.Game.findAll({
+          attributes: [
+            [Sequelize.fn("SUM", Sequelize.col("change_game_balance")), "total"],
+            [Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "bonus_amount"],
+          ],
+          raw: true,
+          where: {
+            chainId: chainId,
+            start_time: {
+              [Op.gte]: today,
+            },
           },
-        },
-      })
+        })
 
-      // console.log("todayGames", todayChangeGB[0].total)
+        let totalChangeGB;
 
-      const totalChangeGB = todayChangeGB[0].total - todayChangeGB[0].bonus_amount
 
-      let totalDailyRewardFund
+        if(todayChangeGB?.length) {
+          totalChangeGB =  todayChangeGB[0].total - todayChangeGB[0].bonus_amount;
+          if (data.previousRemaindRewardFund > 0) {
+            totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB
+          } else {
+            totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
+          }
 
-      if (data.previousRemaindRewardFund > 0) {
-        totalDailyRewardFund = data.dailyRewardFund + data.previousRemaindRewardFund - totalChangeGB
-      } else {
-        totalDailyRewardFund = data.dailyRewardFund - totalChangeGB
+          if (totalDailyRewardFund <= 0) totalDailyRewardFund = 0
+        }
       }
-
-      if (totalDailyRewardFund <= 0) totalDailyRewardFund = 0
 
       return { preyPrice, totalDailyRewardFund }
     },
