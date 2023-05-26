@@ -54,7 +54,11 @@ export const writeFoodToAgregated = async () => {
       },
     })
 
-    const yesterdayRemaindBonusBoxFund = twoDaysAgoData[0].previousRemaindBonusBoxFund
+    let yesterdayRemaindBonusBoxFund = 0;
+
+    if(twoDaysAgoData?.length) {
+      yesterdayRemaindBonusBoxFund = twoDaysAgoData[0].previousRemaindBonusBoxFund
+    }
 
     const yesterdayBonus = await db.Game.findAll({
       attributes: [[Sequelize.fn("SUM", Sequelize.col("bonus_amount")), "amount"]],
@@ -68,9 +72,13 @@ export const writeFoodToAgregated = async () => {
       },
     })
 
-    const yesterdayBonusAmount = +yesterdayBonus[0].amount
+    let yesterdayBonusAmount = 0;
+    let previousRemaindBonusBoxFund = 0;
 
-    let previousRemaindBonusBoxFund = (lostTvl / 2) - yesterdayBonusAmount
+    if(yesterdayBonus?.length) {
+      yesterdayBonusAmount = +yesterdayBonus[0].amount;
+      previousRemaindBonusBoxFund = (lostTvl / 2) - yesterdayBonusAmount
+    }
 
     if (yesterdayRemaindBonusBoxFund > 0) previousRemaindBonusBoxFund += yesterdayRemaindBonusBoxFund
 
