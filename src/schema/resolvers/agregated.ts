@@ -190,8 +190,6 @@ const resolvers = {
           },
         })
 
-        // console.log("todayGames", todayChangeGB[0].total)
-
         let totalChangeGB;
 
 
